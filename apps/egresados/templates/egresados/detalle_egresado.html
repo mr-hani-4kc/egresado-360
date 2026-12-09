@@ -1,0 +1,214 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Detalle del egresado | Egresado 360{% endblock %}
+
+{% block content %}
+
+<!-- ENCABEZADO -->
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <a href="{% url 'egresados:listar' %}" class="text-decoration-none text-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Volver al listado
+        </a>
+        <h3 class="fw-bold mt-3 mb-1" style="color:#102747;">
+            Detalle del egresado
+        </h3>
+        <p class="text-secondary mb-0">
+            Información personal, académica y de contacto.
+        </p>
+    </div>
+
+    <a href="{% url 'egresados:editar' egresado.id %}"
+       class="btn text-white" style="background:#102747;">
+        <i class="bi bi-pencil-square me-2"></i>Editar información
+    </a>
+</div>
+
+<!-- PERFIL -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-center flex-wrap gap-3">
+            <div class="rounded-circle d-flex align-items-center justify-content-center"
+                 style="width:75px;height:75px;background:#E5F1FA;color:#173557;">
+                <i class="bi bi-person-fill" style="font-size:38px;"></i>
+            </div>
+
+            <div class="flex-grow-1">
+                <h4 class="fw-bold mb-1" style="color:#102747;">
+                    {{ egresado.apellidos }}, {{ egresado.nombres }}
+                </h4>
+                <div class="text-secondary">
+                    Código institucional:
+                    {{ egresado.codigo_institucional|default:"No registrado" }}
+                </div>
+            </div>
+
+            <div>
+                {% if egresado.activo %}
+                    <span class="badge rounded-pill px-3 py-2"
+                          style="background:#E4F5EF;color:#239B78;">
+                        <i class="bi bi-check-circle me-1"></i>Activo
+                    </span>
+                {% else %}
+                    <span class="badge rounded-pill px-3 py-2"
+                          style="background:#FCEAEA;color:#D95C5C;">
+                        <i class="bi bi-x-circle me-1"></i>Inactivo
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+
+    <!-- INFORMACIÓN PERSONAL -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4" style="color:#102747;">
+                    <i class="bi bi-person-vcard me-2"></i>Información personal
+                </h5>
+
+                <div class="mb-3">
+                    <small class="text-secondary">Tipo de documento</small>
+                    <div class="fw-semibold">{{ egresado.get_tipo_documento_display }}</div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-secondary">Número de documento</small>
+                    <div class="fw-semibold">{{ egresado.numero_documento }}</div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-secondary">Sexo</small>
+                    <div class="fw-semibold">{{ egresado.get_sexo_display|default:"No especificado" }}</div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-secondary">Fecha de nacimiento</small>
+                    <div class="fw-semibold">{{ egresado.fecha_nacimiento|date:"d/m/Y"|default:"No registrado" }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACTO -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4" style="color:#102747;">
+                    <i class="bi bi-telephone me-2"></i>Información de contacto
+                </h5>
+
+                <div class="mb-3">
+                    <small class="text-secondary">Correo electrónico</small>
+                    <div class="fw-semibold">
+                        {{ egresado.correo_electronico|default:"No registrado" }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-secondary">Teléfono</small>
+                    <div class="fw-semibold">
+                        {{ egresado.telefono|default:"No registrado" }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-secondary">Dirección</small>
+                    <div class="fw-semibold">
+                        {{ egresado.direccion|default:"No registrada" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INFORMACIÓN ACADÉMICA -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4" style="color:#102747;">
+                    <i class="bi bi-mortarboard me-2"></i>Información académica
+                </h5>
+
+                <div class="mb-3">
+                    <small class="text-secondary">Programa de estudio</small>
+                    <div class="fw-semibold">
+                        {% if egresado.promocion %}
+                            {{ egresado.promocion.programa.nombre }}
+                        {% else %}
+                            No asignado
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-secondary">Promoción</small>
+                    <div class="fw-semibold">
+                        {{ egresado.promocion|default:"No asignada" }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-secondary">Año de ingreso</small>
+                    <div class="fw-semibold">
+                        {% if egresado.promocion %}
+                            {{ egresado.promocion.anio_ingreso }}
+                        {% else %}
+                            No registrado
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-secondary">Año de egreso de la promoción</small>
+                    <div class="fw-semibold">
+                        {% if egresado.promocion %}
+                            {{ egresado.promocion.anio_egreso }}
+                        {% else %}
+                            No registrado
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-secondary">Fecha de egreso</small>
+                    <div class="fw-semibold">
+                        {{ egresado.fecha_egreso|date:"d/m/Y"|default:"No registrada" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INFORMACIÓN DEL SISTEMA -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-4" style="color:#102747;">
+                    <i class="bi bi-clock-history me-2"></i>Información del registro
+                </h5>
+
+                <div class="mb-3">
+                    <small class="text-secondary">Fecha de registro</small>
+                    <div class="fw-semibold">
+                        {{ egresado.fecha_registro|date:"d/m/Y H:i" }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-secondary">Última actualización</small>
+                    <div class="fw-semibold">
+                        {{ egresado.fecha_actualizacion|date:"d/m/Y H:i" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

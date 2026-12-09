@@ -1,0 +1,158 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Registrar egresado | Egresado 360{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <a href="{% url 'egresados:listar' %}" class="text-decoration-none text-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Volver al listado
+    </a>
+
+    <h3 class="fw-bold mt-3 mb-1" style="color:#102747;">
+        Registrar egresado
+    </h3>
+    <p class="text-secondary mb-0">
+        Completa la información personal y académica del egresado.
+    </p>
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <!-- DATOS PERSONALES -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-1" style="color:#102747;">
+                <i class="bi bi-person-vcard me-2"></i>Datos personales
+            </h5>
+            <p class="text-secondary small mb-4">
+                Información de identificación del egresado.
+            </p>
+
+            <div class="row g-3">
+
+                {% for field in form %}
+                    {% if field.name == 'codigo_institucional' or field.name == 'tipo_documento' or field.name == 'numero_documento' or field.name == 'nombres' or field.name == 'apellidos' or field.name == 'sexo' or field.name == 'fecha_nacimiento' %}
+                        <div class="col-md-6">
+                            {% if field.name == 'sexo' %}
+                                <label class="form-label fw-semibold">{{ field.label }}</label>
+                                {{ field }}
+                            {% else %}
+                                <label class="form-label fw-semibold">{{ field.label }}</label>
+                                {{ field }}
+                            {% endif %}
+
+                            {% if field.help_text %}
+                                <div class="form-text">{{ field.help_text }}</div>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACTO -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-1" style="color:#102747;">
+                <i class="bi bi-telephone me-2"></i>Información de contacto
+            </h5>
+            <p class="text-secondary small mb-4">
+                Datos para mantener comunicación con el egresado.
+            </p>
+
+            <div class="row g-3">
+                {% for field in form %}
+                    {% if field.name == 'correo_electronico' or field.name == 'telefono' or field.name == 'direccion' %}
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">{{ field.label }}</label>
+                            {{ field }}
+
+                            {% for error in field.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- INFORMACIÓN ACADÉMICA -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-1" style="color:#102747;">
+                <i class="bi bi-mortarboard me-2"></i>Información académica
+            </h5>
+            <p class="text-secondary small mb-4">
+                Programa de estudio, promoción y fecha de egreso.
+            </p>
+
+            <div class="row g-3">
+                {% for field in form %}
+                    {% if field.name == 'promocion' or field.name == 'fecha_egreso' %}
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">{{ field.label }}</label>
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <div class="form-text">{{ field.help_text }}</div>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- ESTADO -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            {% for field in form %}
+                {% if field.name == 'activo' %}
+                    <div class="form-check">
+                        {{ field }}
+                        <label class="form-check-label fw-semibold">
+                            {{ field.label }}
+                        </label>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- BOTONES -->
+    <div class="d-flex justify-content-end gap-2 mb-4">
+        <a href="{% url 'egresados:listar' %}" class="btn btn-light border">
+            Cancelar
+        </a>
+
+        <button type="submit" class="btn text-white" style="background:#102747;">
+            <i class="bi bi-save me-2"></i>Guardar egresado
+        </button>
+    </div>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,97 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Detalle de experiencia laboral{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <a href="{% url 'seguimiento:listar_experiencias' %}"
+           class="text-decoration-none">
+            <i class="bi bi-arrow-left"></i> Volver a experiencias
+        </a>
+
+        <h2 class="fw-bold mt-3">Detalle de experiencia laboral</h2>
+        <p class="text-muted">Información registrada del egresado.</p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">Información del egresado</h5>
+            <p><strong>Egresado:</strong> {{ experiencia.egresado }}</p>
+
+            <hr>
+
+            <h5 class="fw-bold mb-3">Información laboral</h5>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <strong>Empresa:</strong>
+                    {% if experiencia.empresa %}
+                        {{ experiencia.empresa }}
+                    {% else %}
+                        {{ experiencia.nombre_empresa|default:"—" }}
+                    {% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Cargo:</strong> {{ experiencia.cargo }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Relacionado con la carrera:</strong>
+                    {% if experiencia.relacionado_carrera == True %}
+                        Sí
+                    {% elif experiencia.relacionado_carrera == False %}
+                        No
+                    {% else %}
+                        No especificado
+                    {% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Tipo de contrato:</strong>
+                    {{ experiencia.get_tipo_contrato_display|default:"—" }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Fecha de inicio:</strong>
+                    {{ experiencia.fecha_inicio|date:"d/m/Y" }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Fecha de fin:</strong>
+                    {% if experiencia.fecha_fin %}
+                        {{ experiencia.fecha_fin|date:"d/m/Y" }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Situación actual:</strong>
+                    {% if experiencia.actualmente_trabaja %}
+                        <span class="badge bg-success">Trabajando actualmente</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Experiencia finalizada</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="d-flex justify-content-end">
+                <a href="{% url 'seguimiento:editar_experiencia' experiencia.pk %}"
+                   class="btn btn-primary">
+                    <i class="bi bi-pencil-square me-1"></i>
+                    Editar experiencia
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

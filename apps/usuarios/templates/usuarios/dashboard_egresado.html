@@ -1,0 +1,189 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Mi Dashboard | Egresado 360{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2 class="fw-bold" style="color:#102747;">
+            ¡Bienvenido, {{ egresado.nombres }}!
+        </h2>
+        <p class="text-muted">
+            Este es tu espacio personal de seguimiento como egresado.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-xl-4">
+        <div class="card border-0 shadow-sm mt-4">
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0" style="color:#102747;">
+                        Mi información personal
+                    </h5>
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Nombres y apellidos</small>
+                        <p class="fw-semibold mb-0">
+                            {{ egresado.nombres }} {{ egresado.apellidos }}
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Documento</small>
+                        <p class="fw-semibold mb-0">
+                            {{ egresado.numero_documento }}
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Correo electrónico</small>
+                        <p class="fw-semibold mb-0">
+                            {{ egresado.correo_electronico|default:"No registrado" }}
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Teléfono</small>
+                        <p class="fw-semibold mb-0">
+                            {{ egresado.telefono|default:"No registrado" }}
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Programa de estudios</small>
+                        <p class="fw-semibold mb-0">
+                            {{ programa|default:"No registrado" }}
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Promoción</small>
+                        <p class="fw-semibold mb-0">
+                            {{ promocion|default:"No registrada" }}
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Fecha de egreso</small>
+                        <p class="fw-semibold mb-0">
+                            {{ egresado.fecha_egreso|date:"d/m/Y"|default:"No registrada" }}
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        </div>
+
+        
+        <div class="col-md-6 col-xl-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="rounded-3 p-3"
+                            style="background:#E5F5EF;color:#239B78;">
+                            <i class="bi bi-briefcase-fill fs-3"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted">Situación laboral</small>
+                            <h5 class="fw-bold mb-0">Mi experiencia</h5>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h3 class="fw-bold text-primary">
+                            {{ total_experiencias }}
+                        </h3>
+                        <small class="text-muted">Experiencias registradas</small>
+                    </div>
+
+                    <div class="mt-3">
+                        {% if trabaja_actualmente %}
+                            <span class="badge bg-success">
+                                Actualmente trabajando
+                            </span>
+                        {% elif total_experiencias > 0 %}
+                            <span class="badge bg-secondary">
+                                Sin empleo actual registrado
+                            </span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">
+                                Sin experiencias registradas
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    {% if ultimo_seguimiento %}
+                        <p class="text-muted small mt-3 mb-0">
+                            Último seguimiento:
+                            {{ ultimo_seguimiento.get_situacion_laboral_display }}
+                        </p>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+
+
+        
+        <div class="col-md-6 col-xl-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="rounded-3 p-3"
+                            style="background:#FFF3DD;color:#D9A441;">
+                            <i class="bi bi-ui-checks fs-3"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted">Participación</small>
+                            <h5 class="fw-bold mb-0">Mis encuestas</h5>
+                        </div>
+                    </div>
+
+                    <div class="row text-center mt-4">
+                        <div class="col-4">
+                            <h4 class="fw-bold text-primary">{{ total_encuestas }}</h4>
+                            <small class="text-muted">Disponibles</small>
+                        </div>
+
+                        <div class="col-4">
+                            <h4 class="fw-bold text-success">{{ total_completadas }}</h4>
+                            <small class="text-muted">Completadas</small>
+                        </div>
+
+                        <div class="col-4">
+                            <h4 class="fw-bold text-warning">{{ total_pendientes }}</h4>
+                            <small class="text-muted">Pendientes</small>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'encuestas:listar_encuestas' %}"
+                    class="btn btn-sm btn-outline-primary mt-4">
+                        Ver encuestas
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    
+
+</div>
+
+{% endblock %}

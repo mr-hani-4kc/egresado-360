@@ -1,0 +1,105 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <span class="badge bg-primary mb-2">
+            <i class="bi bi-clipboard-check me-1"></i>
+            Encuestas institucionales
+        </span>
+        <h3 class="fw-bold">Tu opinión es importante</h3>
+        <p class="text-secondary">
+            Comparte tu experiencia y ayúdanos a mejorar la formación profesional.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <small class="text-secondary fw-bold">ENCUESTA DISPONIBLE</small>
+
+            <h4 class="fw-bold mt-2">
+                {{ encuesta.titulo }}
+            </h4>
+
+            <p class="text-secondary mb-2">
+                {{ encuesta.descripcion }}
+            </p>
+
+            <span class="badge bg-light text-primary border">
+                <i class="bi bi-calendar-event me-1"></i>
+                Fecha límite: {{ encuesta.fecha_fin|date:"d/m/Y" }}
+            </span>
+        </div>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for item in formularios %}
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body p-4">
+
+                    <div class="d-flex align-items-start gap-3 mb-3">
+                        <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                             style="width:36px;height:36px;background:#eaf3fa;color:#173557;font-weight:bold;">
+                            {{ forloop.counter }}
+                        </div>
+
+                        <div>
+                            <h6 class="fw-bold mb-1">
+                                {{ item.pregunta.enunciado }}
+                            </h6>
+
+                            {% if item.pregunta.obligatoria %}
+                                <small class="text-danger">
+                                    <i class="bi bi-asterisk"></i> Obligatoria
+                                </small>
+                            {% else %}
+                                <small class="text-secondary">Opcional</small>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% for field in item.formulario %}
+                        {{ field }}
+
+                        {% if field.errors %}
+                            <div class="text-danger small mt-2">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+
+                </div>
+            </div>
+
+        {% empty %}
+            <div class="alert alert-info">
+                Esta encuesta todavía no tiene preguntas registradas.
+            </div>
+        {% endfor %}
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <strong class="d-block">Gracias por participar</strong>
+                    <small class="text-secondary">
+                        Tu opinión contribuye a mejorar nuestra institución.
+                    </small>
+                </div>
+
+                <button class="btn btn-primary" type="submit">
+                    <i class="bi bi-send me-2"></i>
+                    Enviar respuestas
+                </button>
+            </div>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,149 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Reportes{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">Reportes del sistema</h2>
+        <p class="text-muted">
+            Resumen general del seguimiento de egresados.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-1">Total de egresados</p>
+                            <h2 class="fw-bold">{{ total_egresados }}</h2>
+                        </div>
+                        <i class="bi bi-people fs-1 text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-1">Egresados trabajando</p>
+                            <h2 class="fw-bold">{{ total_trabajando }}</h2>
+                        </div>
+                        <i class="bi bi-briefcase fs-1 text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-1">Seguimientos realizados</p>
+                            <h2 class="fw-bold">{{ total_seguimientos }}</h2>
+                        </div>
+                        <i class="bi bi-clipboard-check fs-1 text-info"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-1">Experiencias laborales</p>
+                            <h2 class="fw-bold">{{ total_experiencias }}</h2>
+                        </div>
+                        <i class="bi bi-building fs-1 text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <div class="row g-4 mt-2">
+
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-1">Situación laboral</h5>
+                    <p class="text-muted small">
+                        Último seguimiento registrado por egresado.
+                    </p>
+
+                    <div style="height: 280px; position: relative;">
+                        <canvas id="graficoSituacion"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Resumen general</h5>
+                    <p class="text-muted mb-0">
+                        Los indicadores se actualizan automáticamente
+                        según los registros almacenados en el sistema.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    {{ situaciones|json_script:"datos-situacion" }}
+
+    <script>
+        const datosSituacion = JSON.parse(
+            document.getElementById('datos-situacion').textContent
+        );
+
+        const etiquetas = datosSituacion.map(item => item.nombre);
+        const cantidades = datosSituacion.map(item => item.cantidad);
+
+        new Chart(document.getElementById('graficoSituacion'), {
+            type: 'doughnut',
+            data: {
+                labels: etiquetas,
+                datasets: [{
+                    data: cantidades,
+                    backgroundColor: [
+                        '#173557',
+                        '#239B78',
+                        '#D95C5C',
+                        '#D9A441'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    </script>
+
+
+</div>
+{% endblock %}

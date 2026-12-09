@@ -1,0 +1,93 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold">Crear usuario</h3>
+            <p class="text-muted mb-0">
+                Registra una cuenta de acceso y vincúlala con un egresado.
+            </p>
+        </div>
+
+        <a href="{% url 'usuarios:listar_usuarios' %}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="alert alert-danger">
+                        {{ form.errors }}
+                    </div>
+                {% endif %}
+
+                <h5 class="fw-bold mb-3">Datos de la cuenta</h5>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">
+                            {{ form.username.label }}
+                        </label>
+                        {{ form.username }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">
+                            {{ form.email.label }}
+                        </label>
+                        {{ form.email }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">
+                            {{ form.first_name.label }}
+                        </label>
+                        {{ form.first_name }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">
+                            {{ form.last_name.label }}
+                        </label>
+                        {{ form.last_name }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">
+                            {{ form.password.label }}
+                        </label>
+                        {{ form.password }}
+                    </div>
+                </div>
+
+                <hr>
+
+                <h5 class="fw-bold mb-3">Vincular perfil de egresado</h5>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">
+                        {{ form.egresado.label }}
+                    </label>
+                    {{ form.egresado }}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-person-check me-1"></i>
+                    Registrar usuario
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold">Crear notificación</h3>
+            <p class="text-muted mb-0">
+                Envía comunicados a uno o varios egresados.
+            </p>
+        </div>
+
+        <a href="{% url 'notificaciones:listar_notificaciones' %}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="alert alert-danger">
+                        {{ form.errors }}
+                    </div>
+                {% endif %}
+
+                <h5 class="fw-bold mb-3">Destinatarios</h5>
+
+                <div class="form-check mb-3">
+                    {{ form.enviar_a_todos }}
+                    <label class="form-check-label fw-semibold"
+                           for="{{ form.enviar_a_todos.id_for_label }}">
+                        Enviar a todos los egresados
+                    </label>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">
+                        {{ form.destinatarios.label }}
+                    </label>
+
+                    {{ form.destinatarios }}
+
+                    <small class="text-muted">
+                        Puedes seleccionar uno o varios egresados.
+                        Para seleccionar varios, mantén presionada la tecla
+                        Ctrl mientras haces clic.
+                    </small>
+                </div>
+
+                <hr>
+
+                <h5 class="fw-bold mb-3">Contenido del mensaje</h5>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        {{ form.titulo.label }}
+                    </label>
+                    {{ form.titulo }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        {{ form.mensaje.label }}
+                    </label>
+                    {{ form.mensaje }}
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">
+                        {{ form.tipo.label }}
+                    </label>
+                    {{ form.tipo }}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-send me-1"></i>
+                    Enviar notificación
+                </button>
+
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,117 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Experiencias laborales{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Experiencias laborales</h2>
+            <p class="text-muted mb-0">
+                Historial laboral de los egresados.
+            </p>
+        </div>
+
+        <a href="{% url 'seguimiento:crear_experiencia' %}"
+           class="btn btn-primary">
+            <i class="bi bi-plus-circle me-1"></i>
+            Nueva experiencia
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Egresado</th>
+                            <th>Empresa</th>
+                            <th>Cargo</th>
+                            <th>Relacionado con la carrera</th>
+                            <th>Tipo de contrato</th>
+                            <th>Fecha de inicio</th>
+                            <th>Fecha de fin</th>
+                            <th>Situación</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for experiencia in experiencias %}
+                        <tr>
+                            <td>{{ experiencia.egresado }}</td>
+                            <td>
+                                {% if experiencia.empresa %}
+                                    {{ experiencia.empresa }}
+                                {% else %}
+                                    {{ experiencia.nombre_empresa|default:"—" }}
+                                {% endif %}
+                            </td>
+                            <td>{{ experiencia.cargo }}</td>
+                            <td>
+                                {% if experiencia.relacionado_carrera == True %}
+                                    Sí
+                                {% elif experiencia.relacionado_carrera == False %}
+                                    No
+                                {% else %}
+                                    No especificado
+                                {% endif %}
+                            </td>
+                            <td>{{ experiencia.get_tipo_contrato_display|default:"—" }}</td>
+                            <td>{{ experiencia.fecha_inicio|date:"d/m/Y" }}</td>
+                            <td>
+                                {% if experiencia.fecha_fin %}
+                                    {{ experiencia.fecha_fin|date:"d/m/Y" }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if experiencia.actualmente_trabaja %}
+                                    <span class="badge bg-success">Trabajando</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Finalizado</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-2">
+
+                                    <a href="{% url 'seguimiento:ver_experiencia' experiencia.pk %}"
+                                    class="btn btn-sm btn-outline-info"
+                                    title="Ver">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+
+                                    <a href="{% url 'seguimiento:editar_experiencia' experiencia.pk %}"
+                                    class="btn btn-sm btn-outline-primary"
+                                    title="Editar">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+
+                                    <a href="{% url 'seguimiento:eliminar_experiencia' experiencia.pk %}"
+                                    class="btn btn-sm btn-outline-danger"
+                                    title="Eliminar">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="9" class="text-center text-muted py-4">
+                                No hay experiencias laborales registradas.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

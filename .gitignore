@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Archivos locales y credenciales
+.env.*
+!.env.example
+
+# Archivos de configuración local
+local_settings.py
+
+# Archivos temporales de Windows
+Thumbs.db
+Desktop.ini
