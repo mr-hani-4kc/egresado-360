@@ -1,298 +1,1478 @@
-
 {% extends 'base.html' %}
 
 {% block title %}Gestión de Egresados | Egresado 360{% endblock %}
 
 {% block content %}
 
-<!-- ENCABEZADO -->
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-    <div>
-        <h3 class="fw-bold mb-1" style="color:#102747;">
-            Gestión de Egresados
-        </h3>
-        <p class="text-secondary mb-0">
-            Administra y consulta la información de los egresados del instituto.
-        </p>
-    </div>
+<style>
 
-    <a href="{% url 'egresados:crear' %}" class="btn text-white"
-       style="background:#102747;">
-        <i class="bi bi-person-plus-fill me-2"></i>
-        Registrar egresado
-    </a>
+    /* =============================================
+       GESTIÓN DE EGRESADOS - EGRESADO 360
+       ============================================= */
 
-    <a href="{% url 'egresados:exportar_todos' %}"
-    class="btn btn-success">
-        <i class="bi bi-file-earmark-excel"></i>
-        Exportar todos
-    </a>
+    .graduates-page {
+        max-width: 1600px;
+        margin: 0 auto;
+        min-width: 0;
+    }
 
-    <a href="{% url 'egresados:exportar_filtrados' %}?buscar={{ busqueda|urlencode }}&estado={{ estado_seleccionado }}&programa={{ programa_seleccionado }}"
-    class="btn btn-outline-success">
-        <i class="bi bi-funnel"></i>
-        Exportar filtrados
-    </a>
+    /* ENCABEZADO */
 
-</div>
+    .graduates-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 26px;
+    }
 
-<!-- INDICADORES -->
-<div class="row g-3 mb-4">
+    .graduates-heading h1 {
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        color: #192437;
+        margin-bottom: 7px;
+    }
 
-    <div class="col-md-6 col-xl-4">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body d-flex align-items-center justify-content-between">
-                <div>
-                    <p class="text-secondary mb-1">Total de egresados</p>
-                    <h3 class="fw-bold mb-0">{{ total_egresados }}</h3>
-                </div>
-                <div class="rounded-3 p-3" style="background:#E5F1FA; color:#173557;">
-                    <i class="bi bi-people-fill fs-3"></i>
-                </div>
-            </div>
+    .graduates-heading p {
+        font-size: 13px;
+        font-weight: 400;
+        color: #69738A;
+        margin-bottom: 0;
+        line-height: 1.7;
+    }
+
+    .graduates-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 19px;
+        border-radius: 10px;
+        white-space: nowrap;
+    }
+
+    .graduates-add i {
+        font-size: 17px;
+    }
+
+    /* =============================================
+       INDICADORES
+       ============================================= */
+
+    .graduates-stat {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        height: 100%;
+        min-height: 125px;
+        padding: 23px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 16px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .graduates-stat:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 22px rgba(40, 35, 90, .06);
+    }
+
+    .graduates-stat-label {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        margin-bottom: 9px;
+    }
+
+    .graduates-stat-value {
+        color: #192437;
+        font-size: 30px;
+        font-weight: 500;
+        letter-spacing: -1px;
+        line-height: 1.2;
+        margin-bottom: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .graduates-stat-icon {
+        width: 55px;
+        height: 55px;
+        min-width: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        font-size: 25px;
+    }
+
+    .graduates-icon-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .graduates-icon-green {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .graduates-icon-pink {
+        background: #FCE3E7;
+        color: #A53C51;
+    }
+
+    /* =============================================
+       PANELES
+       ============================================= */
+
+    .graduates-panel {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        min-width: 0;
+    }
+
+    .graduates-panel-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .graduates-panel-title {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .graduates-panel-description {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       BUSCADOR Y FILTROS
+       ============================================= */
+
+    .graduates-filters {
+        padding: 23px;
+        margin-bottom: 24px;
+    }
+
+    .graduates-filter-heading {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 20px;
+    }
+
+    .graduates-filter-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #F0EDFC;
+        color: #6860EF;
+        font-size: 17px;
+    }
+
+    .graduates-filters .form-label {
+        color: #192437;
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .graduates-filters .form-control,
+    .graduates-filters .form-select {
+        min-height: 44px;
+        border-radius: 9px;
+        font-size: 13px;
+    }
+
+    .graduates-search {
+        position: relative;
+    }
+
+    .graduates-search > i {
+        position: absolute;
+        top: 50%;
+        left: 14px;
+        transform: translateY(-50%);
+        font-size: 15px;
+        color: #87909F;
+        pointer-events: none;
+    }
+
+    .graduates-search .form-control {
+        padding-left: 40px;
+    }
+
+    .graduates-filter-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .graduates-clear {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 15px;
+        color: #69738A;
+        border: 1px solid #E8E6F0;
+        border-radius: 9px;
+        background: #FFFFFF;
+        font-size: 12px;
+        font-weight: 500;
+        transition: .2s ease;
+    }
+
+    .graduates-clear:hover {
+        background: #F5F4FC;
+        color: #5063DF;
+        border-color: #D6D2F0;
+    }
+
+    .graduates-search-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 20px;
+        min-height: 40px;
+        font-size: 12px;
+    }
+
+    /* =============================================
+       LISTADO Y EXPORTACIÓN
+       ============================================= */
+
+    .graduates-list {
+        overflow: hidden;
+    }
+
+    .graduates-list-header {
+        padding: 23px;
+    }
+
+    .graduates-export-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 9px;
+    }
+
+    .graduates-export {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 9px 13px;
+        font-size: 12px;
+        font-weight: 500;
+        border-radius: 9px;
+        white-space: nowrap;
+        transition: .2s ease;
+    }
+
+    .graduates-export-all {
+        background: #DCF5E7;
+        color: #246747;
+        border: 1px solid #DCF5E7;
+    }
+
+    .graduates-export-all:hover {
+        background: #C7EAD6;
+        color: #205B40;
+    }
+
+    .graduates-export-filtered {
+        background: #FFFFFF;
+        color: #69738A;
+        border: 1px solid #E8E6F0;
+    }
+
+    .graduates-export-filtered:hover {
+        background: #E5E1FA;
+        color: #5063DF;
+        border-color: #E5E1FA;
+    }
+
+    /* =============================================
+       TABLA DE EGRESADOS
+       ============================================= */
+
+    .graduates-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #DDD9ED transparent;
+    }
+
+    .graduates-table {
+        width: 100%;
+        min-width: 950px;
+        margin-bottom: 0;
+        font-size: 12px;
+    }
+
+    .graduates-table thead th {
+        padding: 15px 17px;
+        background: #F7F6FC;
+        border-top: 1px solid #EFEDF5;
+        border-bottom: 1px solid #E8E6F0;
+        color: #69738A;
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .graduates-table tbody td {
+        padding: 17px;
+        vertical-align: middle;
+        border-bottom: 1px solid #EFEDF5;
+        color: #192437;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .graduates-table tbody tr:hover td {
+        background: #FAF9FD;
+    }
+
+    /* CÓDIGO INSTITUCIONAL */
+
+    .graduate-code {
+        color: #69738A;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    /* DOCUMENTO DE IDENTIDAD */
+
+    .graduate-document-type {
+        color: #192437;
+        font-size: 12px;
+        font-weight: 500;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .graduate-document-number {
+        color: #69738A;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    /* IDENTIDAD DEL EGRESADO */
+
+    .graduate-person {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 180px;
+    }
+
+    .graduate-avatar {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: .2px;
+    }
+
+    .graduate-name {
+        color: #192437;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.6;
+    }
+
+    .graduate-email {
+        color: #69738A;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+        min-width: 145px;
+    }
+
+    .graduate-program {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.6;
+        min-width: 140px;
+    }
+
+    /* =============================================
+       ETIQUETAS DE ESTADO
+       ============================================= */
+
+    .graduate-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 500;
+        padding: 6px 11px;
+        border-radius: 7px;
+        white-space: nowrap;
+    }
+
+    .graduate-status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .graduate-status-active {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .graduate-status-inactive {
+        background: #FCE3E7;
+        color: #A53C51;
+    }
+
+    /* =============================================
+       BOTONES DE ACCIONES
+       ============================================= */
+
+    .graduate-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        white-space: nowrap;
+    }
+
+    .graduate-action {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font-size: 15px;
+        transition: .2s ease;
+    }
+
+    .graduate-action-edit {
+        background: #EDE9FC;
+        color: #6860EF;
+    }
+
+    .graduate-action-edit:hover {
+        background: #6860EF;
+        color: #FFFFFF;
+    }
+
+    .graduate-action-view {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .graduate-action-view:hover {
+        background: #285C96;
+        color: #FFFFFF;
+    }
+
+    .graduate-action:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 2px;
+    }
+
+    /* =============================================
+       ESTADO SIN REGISTROS
+       ============================================= */
+
+    .graduates-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 46px 20px;
+        min-height: 240px;
+    }
+
+    .graduates-empty-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 20px;
+        background: #F0EDFC;
+        color: #6860EF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 31px;
+        margin-bottom: 19px;
+    }
+
+    .graduates-empty h3 {
+        font-size: 16px;
+        font-weight: 500;
+        color: #192437;
+        margin-bottom: 8px;
+    }
+
+    .graduates-empty p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        max-width: 340px;
+        margin-bottom: 17px;
+        line-height: 1.7;
+    }
+
+    /* =============================================
+       PAGINACIÓN
+       ============================================= */
+
+    .graduates-pagination {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 19px 23px;
+    }
+
+    .graduates-pagination-info {
+        color: #69738A;
+        font-size: 12px;
+    }
+
+    .graduates-pagination-info strong {
+        color: #192437;
+        font-weight: 500;
+    }
+
+    .graduates-pagination .pagination {
+        gap: 6px;
+        margin-bottom: 0;
+    }
+
+    .graduates-pagination .page-link {
+        padding: 8px 13px;
+        border-radius: 8px !important;
+        font-size: 12px;
+    }
+
+    .graduates-pagination .page-item.disabled .page-link {
+        background: #F7F6FC;
+        color: #87909F;
+        border-color: #EFEDF5;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 1200px) {
+
+        .graduates-stat {
+            padding: 20px;
+        }
+
+        .graduates-stat-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            font-size: 22px;
+        }
+
+    }
+
+    @media (max-width: 768px) {
+
+        .graduates-heading h1 {
+            font-size: 23px;
+        }
+
+        .graduates-heading {
+            margin-bottom: 20px;
+        }
+
+        .graduates-stat {
+            min-height: 110px;
+            padding: 18px;
+        }
+
+        .graduates-stat-value {
+            font-size: 27px;
+        }
+
+        .graduates-filters,
+        .graduates-list-header {
+            padding: 18px;
+        }
+
+        .graduates-pagination {
+            padding: 17px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .graduates-heading > .btn {
+            width: 100%;
+        }
+
+        .graduates-stat {
+            padding: 17px;
+        }
+
+        .graduates-stat-label {
+            font-size: 12px;
+        }
+
+        .graduates-filter-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .graduates-export-actions {
+            width: 100%;
+        }
+
+        .graduates-export {
+            flex: 1;
+            font-size: 11px;
+            padding: 10px;
+        }
+
+        .graduates-pagination {
+            justify-content: center;
+        }
+
+        .graduates-pagination-info {
+            width: 100%;
+            text-align: center;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .graduates-stat,
+        .graduate-action,
+        .graduates-export,
+        .graduates-clear {
+            transition: none;
+        }
+
+        .graduates-stat:hover {
+            transform: none;
+        }
+
+    }
+
+</style>
+
+<div class="graduates-page">
+
+    <!-- =============================================
+         ENCABEZADO
+         ============================================= -->
+
+    <div class="graduates-heading">
+
+        <div>
+
+            <h1>Gestión de egresados</h1>
+
+            <p>
+                Administra y consulta la información de los
+                egresados del instituto.
+            </p>
+
         </div>
+
+        <a href="{% url 'egresados:crear' %}"
+           class="btn btn-primary graduates-add">
+
+            <i class="bi bi-person-plus"
+               aria-hidden="true"></i>
+
+            Registrar egresado
+
+        </a>
+
     </div>
 
-    <div class="col-md-6 col-xl-4">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body d-flex align-items-center justify-content-between">
+    <!-- =============================================
+         INDICADORES GENERALES
+         ============================================= -->
+
+    <div class="row g-3 g-xl-4 mb-4">
+
+        <!-- TOTAL DE EGRESADOS -->
+
+        <div class="col-12 col-md-6 col-xl-4">
+
+            <div class="graduates-stat">
+
                 <div>
-                    <p class="text-secondary mb-1">Egresados activos</p>
-                    <h3 class="fw-bold mb-0">{{ egresados_activos }}</h3>
-                </div>
-                <div class="rounded-3 p-3" style="background:#E4F5EF; color:#239B78;">
-                    <i class="bi bi-person-check-fill fs-3"></i>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <div class="col-md-6 col-xl-4">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body d-flex align-items-center justify-content-between">
+                    <p class="graduates-stat-label">
+                        Total de egresados
+                    </p>
+
+                    <h2 class="graduates-stat-value">
+                        {{ total_egresados }}
+                    </h2>
+
+                </div>
+
+                <div class="graduates-stat-icon graduates-icon-purple">
+
+                    <i class="bi bi-people"
+                       aria-hidden="true"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- EGRESADOS ACTIVOS -->
+
+        <div class="col-12 col-md-6 col-xl-4">
+
+            <div class="graduates-stat">
+
                 <div>
-                    <p class="text-secondary mb-1">Egresados inactivos</p>
-                    <h3 class="fw-bold mb-0">{{ egresados_inactivos }}</h3>
+
+                    <p class="graduates-stat-label">
+                        Egresados activos
+                    </p>
+
+                    <h2 class="graduates-stat-value">
+                        {{ egresados_activos }}
+                    </h2>
+
                 </div>
-                <div class="rounded-3 p-3" style="background:#FCEAEA; color:#D95C5C;">
-                    <i class="bi bi-person-x-fill fs-3"></i>
+
+                <div class="graduates-stat-icon graduates-icon-green">
+
+                    <i class="bi bi-person-check"
+                       aria-hidden="true"></i>
+
                 </div>
+
             </div>
+
         </div>
+
+        <!-- EGRESADOS INACTIVOS -->
+
+        <div class="col-12 col-md-6 col-xl-4">
+
+            <div class="graduates-stat">
+
+                <div>
+
+                    <p class="graduates-stat-label">
+                        Egresados inactivos
+                    </p>
+
+                    <h2 class="graduates-stat-value">
+                        {{ egresados_inactivos }}
+                    </h2>
+
+                </div>
+
+                <div class="graduates-stat-icon graduates-icon-pink">
+
+                    <i class="bi bi-person-x"
+                       aria-hidden="true"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
 
-</div>
+    <!-- =============================================
+         BÚSQUEDA Y FILTROS
+         ============================================= -->
 
+    <section class="graduates-panel graduates-filters"
+             aria-labelledby="filters-title">
 
-<!-- BÚSQUEDA Y FILTROS -->
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-body">
-        <form method="GET" action="{% url 'egresados:listar' %}">
+        <div class="graduates-filter-heading">
+
+            <div class="graduates-filter-icon">
+
+                <i class="bi bi-funnel"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div>
+
+                <h2 class="graduates-panel-title"
+                    id="filters-title">
+
+                    Búsqueda y filtros
+
+                </h2>
+
+                <p class="graduates-panel-description">
+
+                    Encuentra rápidamente la información que necesitas.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- FORMULARIO ORIGINAL DE BÚSQUEDA -->
+
+        <form method="GET"
+              action="{% url 'egresados:listar' %}">
+
             <div class="row g-3 align-items-end">
 
-                <div class="col-md-5">
-                    <label class="form-label">Buscar egresado</label>
-                    <input
-                        type="text"
-                        name="buscar"
-                        class="form-control"
-                        placeholder="Nombre, apellido, DNI o código..."
-                        value="{{ busqueda }}"
-                    >
+                <!-- BUSCAR EGRESADO -->
+
+                <div class="col-12 col-lg-6">
+
+                    <label class="form-label"
+                           for="buscar">
+
+                        Buscar egresado
+
+                    </label>
+
+                    <div class="graduates-search">
+
+                        <i class="bi bi-search"
+                           aria-hidden="true"></i>
+
+                        <input
+                            type="text"
+                            id="buscar"
+                            name="buscar"
+                            class="form-control"
+                            placeholder="Nombre, apellido, DNI o código..."
+                            value="{{ busqueda }}">
+
+                    </div>
+
                 </div>
 
-                <div class="col-md-3">
-                    <label class="form-label">Estado</label>
-                    <select name="estado" class="form-select">
-                        <option value="">Todos los estados</option>
-                        <option value="activo" {% if estado_seleccionado == 'activo' %}selected{% endif %}>Activo</option>
-                        <option value="inactivo" {% if estado_seleccionado == 'inactivo' %}selected{% endif %}>Inactivo</option>
+                <!-- FILTRO POR ESTADO -->
+
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <label class="form-label"
+                           for="estado">
+
+                        Estado
+
+                    </label>
+
+                    <select name="estado"
+                            id="estado"
+                            class="form-select">
+
+                        <option value="">
+                            Todos los estados
+                        </option>
+
+                        <option value="activo"
+                            {% if estado_seleccionado == 'activo' %}
+                                selected
+                            {% endif %}>
+
+                            Activo
+
+                        </option>
+
+                        <option value="inactivo"
+                            {% if estado_seleccionado == 'inactivo' %}
+                                selected
+                            {% endif %}>
+
+                            Inactivo
+
+                        </option>
+
                     </select>
+
                 </div>
 
-                <div class="col-md-3">
-                    <label class="form-label">Programa de estudios</label>
-                    <select name="programa" class="form-select">
-                        <option value="">Todos los programas</option>
+                <!-- FILTRO POR PROGRAMA -->
+
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <label class="form-label"
+                           for="programa">
+
+                        Programa de estudios
+
+                    </label>
+
+                    <select name="programa"
+                            id="programa"
+                            class="form-select">
+
+                        <option value="">
+                            Todos los programas
+                        </option>
+
                         {% for programa in programas %}
+
                             <option value="{{ programa.id }}"
-                                {% if programa_seleccionado == programa.id|stringformat:"s" %}selected{% endif %}>
+
+                                {% if programa_seleccionado == programa.id|stringformat:"s" %}
+                                    selected
+                                {% endif %}>
+
                                 {{ programa.nombre }}
+
                             </option>
+
                         {% endfor %}
+
                     </select>
-                </div>
 
-                <div class="col-md-1 d-grid">
-                    <button type="submit" class="btn btn-primary" title="Buscar">
-                        <i class="bi bi-search"></i>
-                    </button>
-                </div>
-
-                <div class="col-12">
-                    <a href="{% url 'egresados:listar' %}" class="btn btn-sm btn-outline-secondary">
-                        <i class="bi bi-x-circle"></i> Limpiar filtros
-                    </a>
                 </div>
 
             </div>
+
+            <!-- ACCIONES DEL FORMULARIO -->
+
+            <div class="graduates-filter-actions">
+
+                <a href="{% url 'egresados:listar' %}"
+                   class="graduates-clear">
+
+                    <i class="bi bi-x-circle"
+                       aria-hidden="true"></i>
+
+                    Limpiar filtros
+
+                </a>
+
+                <button type="submit"
+                        class="btn btn-primary graduates-search-button">
+
+                    <i class="bi bi-search"
+                       aria-hidden="true"></i>
+
+                    Buscar
+
+                </button>
+
+            </div>
+
         </form>
-    </div>
-</div>
 
+    </section>
 
+    <!-- =============================================
+         LISTADO DE EGRESADOS
+         ============================================= -->
 
+    <section class="graduates-panel graduates-list"
+             aria-labelledby="graduates-list-title">
 
-<!-- TABLA -->
-<div class="card border-0 shadow-sm">
-    <div class="card-body">
+        <!-- ENCABEZADO DEL LISTADO -->
 
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <div>
-                <h5 class="fw-bold mb-1" style="color:#102747;">
-                    Listado de egresados
-                </h5>
-                <small class="text-secondary">
-                    Información registrada en el sistema.
-                </small>
+        <div class="graduates-list-header">
+
+            <div class="graduates-panel-heading mb-0">
+
+                <div>
+
+                    <h2 class="graduates-panel-title"
+                        id="graduates-list-title">
+
+                        Listado de egresados
+
+                    </h2>
+
+                    <p class="graduates-panel-description">
+
+                        Información registrada en el sistema.
+
+                    </p>
+
+                </div>
+
+                <!-- EXPORTACIÓN ORIGINAL -->
+
+                <div class="graduates-export-actions">
+
+                    <a href="{% url 'egresados:exportar_todos' %}"
+                       class="graduates-export graduates-export-all">
+
+                        <i class="bi bi-file-earmark-excel"
+                           aria-hidden="true"></i>
+
+                        Exportar todos
+
+                    </a>
+
+                    <a href="{% url 'egresados:exportar_filtrados' %}?buscar={{ busqueda|urlencode }}&amp;estado={{ estado_seleccionado }}&amp;programa={{ programa_seleccionado }}"
+                       class="graduates-export graduates-export-filtered">
+
+                        <i class="bi bi-funnel"
+                           aria-hidden="true"></i>
+
+                        Exportar filtrados
+
+                    </a>
+
+                </div>
+
             </div>
+
         </div>
 
-        <div class="table-responsive">
-            <table class="table table-hover align-middle">
-                <thead style="background:#F4F7FB;">
+        <!-- =============================================
+             TABLA DE DATOS
+             ============================================= -->
+
+        <div class="graduates-table-wrapper">
+
+            <table class="table align-middle graduates-table">
+
+                <thead>
+
                     <tr>
-                        <th>Código</th>
-                        <th>Documento</th>
-                        <th>Apellidos y nombres</th>
-                        <th>Correo electrónico</th>
-                        <th>Programa / promoción</th>
-                        <th>Estado</th>
-                        <th class="text-center">Acciones</th>
+
+                        <th scope="col">
+                            Código
+                        </th>
+
+                        <th scope="col">
+                            Documento
+                        </th>
+
+                        <th scope="col">
+                            Apellidos y nombres
+                        </th>
+
+                        <th scope="col">
+                            Correo electrónico
+                        </th>
+
+                        <th scope="col">
+                            Programa / promoción
+                        </th>
+
+                        <th scope="col">
+                            Estado
+                        </th>
+
+                        <th scope="col" class="text-center">
+                            Acciones
+                        </th>
+
                     </tr>
+
                 </thead>
 
                 <tbody>
+
                     {% for egresado in egresados %}
-                    <tr>
-                        <td>{{ egresado.codigo_institucional|default:"—" }}</td>
 
-                        <td>
-                            <span class="fw-semibold">{{ egresado.tipo_documento }}</span>
-                            <br>
-                            <small class="text-secondary">{{ egresado.numero_documento }}</small>
-                        </td>
+                        <tr>
 
-                        <td class="fw-semibold">
-                            {{ egresado.apellidos }}, {{ egresado.nombres }}
-                        </td>
+                            <!-- CÓDIGO INSTITUCIONAL -->
 
-                        <td>{{ egresado.correo_electronico|default:"—" }}</td>
+                            <td>
 
-                        <td>
-                            {% if egresado.promocion %}
-                                {{ egresado.promocion }}
-                            {% else %}
-                                —
-                            {% endif %}
-                        </td>
+                                <span class="graduate-code">
 
-                        <td>
-                            {% if egresado.activo %}
-                                <span class="badge rounded-pill"
-                                      style="background:#E4F5EF; color:#239B78;">
-                                    Activo
+                                    {{ egresado.codigo_institucional|default:"—" }}
+
                                 </span>
-                            {% else %}
-                                <span class="badge rounded-pill"
-                                      style="background:#FCEAEA; color:#D95C5C;">
-                                    Inactivo
-                                </span>
-                            {% endif %}
-                        </td>
 
-                        <td class="text-center">
-                            <a href="{% url 'egresados:editar' egresado.id %}"
-                               class="btn btn-sm btn-outline-primary"
-                               title="Editar egresado">
-                                <i class="bi bi-pencil-square"></i>
-                            </a>
-                            <a href="{% url 'egresados:detalle' egresado.id %}"
-                                class="btn btn-sm btn-outline-success"
-                                title="Ver detalle">
-                                    <i class="bi bi-eye"></i>
-                            </a>
-                        </td>
-                    </tr>
+                            </td>
+
+                            <!-- DOCUMENTO -->
+
+                            <td>
+
+                                <span class="graduate-document-type">
+
+                                    {{ egresado.tipo_documento }}
+
+                                </span>
+
+                                <span class="graduate-document-number">
+
+                                    {{ egresado.numero_documento }}
+
+                                </span>
+
+                            </td>
+
+                            <!-- NOMBRE Y AVATAR -->
+
+                            <td>
+
+                                <div class="graduate-person">
+
+                                    <div class="graduate-avatar"
+                                         aria-hidden="true">
+
+                                        {{ egresado.nombres|first|upper }}{{ egresado.apellidos|first|upper }}
+
+                                    </div>
+
+                                    <div class="graduate-name">
+
+                                        {{ egresado.apellidos }}, {{ egresado.nombres }}
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <!-- CORREO -->
+
+                            <td>
+
+                                <div class="graduate-email">
+
+                                    {{ egresado.correo_electronico|default:"—" }}
+
+                                </div>
+
+                            </td>
+
+                            <!-- PROGRAMA Y PROMOCIÓN -->
+
+                            <td>
+
+                                <div class="graduate-program">
+
+                                    {% if egresado.promocion %}
+
+                                        {{ egresado.promocion }}
+
+                                    {% else %}
+
+                                        —
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+                            <!-- ESTADO DEL EGRESADO -->
+
+                            <td>
+
+                                {% if egresado.activo %}
+
+                                    <span class="graduate-status graduate-status-active">
+
+                                        <span class="graduate-status-dot"
+                                              aria-hidden="true"></span>
+
+                                        Activo
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="graduate-status graduate-status-inactive">
+
+                                        <span class="graduate-status-dot"
+                                              aria-hidden="true"></span>
+
+                                        Inactivo
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- ACCIONES EXISTENTES -->
+
+                            <td>
+
+                                <div class="graduate-actions">
+
+                                    <!-- VER DETALLE -->
+
+                                    <a href="{% url 'egresados:detalle' egresado.id %}"
+                                       class="graduate-action graduate-action-view"
+                                       title="Ver detalle"
+                                       aria-label="Ver detalle de {{ egresado.nombres }} {{ egresado.apellidos }}">
+
+                                        <i class="bi bi-eye"
+                                           aria-hidden="true"></i>
+
+                                    </a>
+
+                                    <!-- EDITAR EGRESADO -->
+
+                                    <a href="{% url 'egresados:editar' egresado.id %}"
+                                       class="graduate-action graduate-action-edit"
+                                       title="Editar egresado"
+                                       aria-label="Editar a {{ egresado.nombres }} {{ egresado.apellidos }}">
+
+                                        <i class="bi bi-pencil-square"
+                                           aria-hidden="true"></i>
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
 
                     {% empty %}
-                    <tr>
-                        <td colspan="7" class="text-center py-5">
-                            <i class="bi bi-people fs-1 text-secondary"></i>
-                            <p class="fw-semibold mt-2 mb-1">
-                                No hay egresados registrados
-                            </p>
-                            <small class="text-secondary">
-                                Registra un nuevo egresado para comenzar.
-                            </small>
-                        </td>
-                    </tr>
+
+                        <!-- ESTADO VACÍO -->
+
+                        <tr>
+
+                            <td colspan="7" class="p-0">
+
+                                <div class="graduates-empty">
+
+                                    <div class="graduates-empty-icon">
+
+                                        <i class="bi bi-people"
+                                           aria-hidden="true"></i>
+
+                                    </div>
+
+                                    {% if busqueda or estado_seleccionado or programa_seleccionado %}
+
+                                        <h3>
+
+                                            No se encontraron resultados
+
+                                        </h3>
+
+                                        <p>
+
+                                            No hay egresados que coincidan con
+                                            los filtros seleccionados. Intenta
+                                            realizar una nueva búsqueda.
+
+                                        </p>
+
+                                        <a href="{% url 'egresados:listar' %}"
+                                           class="graduates-clear">
+
+                                            <i class="bi bi-x-circle"
+                                               aria-hidden="true"></i>
+
+                                            Limpiar filtros
+
+                                        </a>
+
+                                    {% else %}
+
+                                        <h3>
+
+                                            No hay egresados registrados
+
+                                        </h3>
+
+                                        <p>
+
+                                            Registra un nuevo egresado para
+                                            comenzar a gestionar su información
+                                            y seguimiento institucional.
+
+                                        </p>
+
+                                        <a href="{% url 'egresados:crear' %}"
+                                           class="btn btn-primary">
+
+                                            <i class="bi bi-person-plus me-2"
+                                               aria-hidden="true"></i>
+
+                                            Registrar egresado
+
+                                        </a>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
                     {% endfor %}
+
                 </tbody>
+
             </table>
+
         </div>
 
-    </div>
+        <!-- =============================================
+             PAGINACIÓN ORIGINAL
+             ============================================= -->
 
+        <div class="graduates-pagination">
 
+            <div class="graduates-pagination-info">
 
-    <!-- PAGINACIÓN -->
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-4">
+                Mostrando
 
-        <div class="text-muted small">
-            Mostrando {{ egresados.start_index }} al
-            {{ egresados.end_index }} de {{ egresados.paginator.count }} egresados
+                <strong>
+                    {{ egresados.start_index }}
+                </strong>
+
+                al
+
+                <strong>
+                    {{ egresados.end_index }}
+                </strong>
+
+                de
+
+                <strong>
+                    {{ egresados.paginator.count }}
+                </strong>
+
+                egresados
+
+            </div>
+
+            <nav aria-label="Paginación de egresados">
+
+                <ul class="pagination pagination-sm">
+
+                    <!-- PÁGINA ANTERIOR -->
+
+                    {% if egresados.has_previous %}
+
+                        <li class="page-item">
+
+                            <a class="page-link"
+                               aria-label="Página anterior"
+                               href="?{% if busqueda %}buscar={{ busqueda|urlencode }}&amp;{% endif %}{% if estado_seleccionado %}estado={{ estado_seleccionado }}&amp;{% endif %}{% if programa_seleccionado %}programa={{ programa_seleccionado }}&amp;{% endif %}page={{ egresados.previous_page_number }}">
+
+                                <i class="bi bi-chevron-left"
+                                   aria-hidden="true"></i>
+
+                            </a>
+
+                        </li>
+
+                    {% else %}
+
+                        <li class="page-item disabled">
+
+                            <span class="page-link"
+                                  aria-disabled="true">
+
+                                <i class="bi bi-chevron-left"
+                                   aria-hidden="true"></i>
+
+                            </span>
+
+                        </li>
+
+                    {% endif %}
+
+                    <!-- PÁGINA ACTUAL -->
+
+                    <li class="page-item active"
+                        aria-current="page">
+
+                        <span class="page-link">
+
+                            {{ egresados.number }}
+                            de
+                            {{ egresados.paginator.num_pages }}
+
+                        </span>
+
+                    </li>
+
+                    <!-- PÁGINA SIGUIENTE -->
+
+                    {% if egresados.has_next %}
+
+                        <li class="page-item">
+
+                            <a class="page-link"
+                               aria-label="Página siguiente"
+                               href="?{% if busqueda %}buscar={{ busqueda|urlencode }}&amp;{% endif %}{% if estado_seleccionado %}estado={{ estado_seleccionado }}&amp;{% endif %}{% if programa_seleccionado %}programa={{ programa_seleccionado }}&amp;{% endif %}page={{ egresados.next_page_number }}">
+
+                                <i class="bi bi-chevron-right"
+                                   aria-hidden="true"></i>
+
+                            </a>
+
+                        </li>
+
+                    {% else %}
+
+                        <li class="page-item disabled">
+
+                            <span class="page-link"
+                                  aria-disabled="true">
+
+                                <i class="bi bi-chevron-right"
+                                   aria-hidden="true"></i>
+
+                            </span>
+
+                        </li>
+
+                    {% endif %}
+
+                </ul>
+
+            </nav>
+
         </div>
 
-        <nav aria-label="Paginación de egresados">
-            <ul class="pagination pagination-sm mb-0">
-
-                {% if egresados.has_previous %}
-                    <li class="page-item">
-                        <a class="page-link"
-                        href="?{% if busqueda %}buscar={{ busqueda|urlencode }}&{% endif %}{% if estado_seleccionado %}estado={{ estado_seleccionado }}&{% endif %}{% if programa_seleccionado %}programa={{ programa_seleccionado }}&{% endif %}page={{ egresados.previous_page_number }}">
-                            <i class="bi bi-chevron-left"></i>
-                        </a>
-                    </li>
-                {% else %}
-                    <li class="page-item disabled">
-                        <span class="page-link"><i class="bi bi-chevron-left"></i></span>
-                    </li>
-                {% endif %}
-
-                <li class="page-item active">
-                    <span class="page-link">
-                        {{ egresados.number }} de {{ egresados.paginator.num_pages }}
-                    </span>
-                </li>
-
-                {% if egresados.has_next %}
-                    <li class="page-item">
-                        <a class="page-link"
-                        href="?{% if busqueda %}buscar={{ busqueda|urlencode }}&{% endif %}{% if estado_seleccionado %}estado={{ estado_seleccionado }}&{% endif %}{% if programa_seleccionado %}programa={{ programa_seleccionado }}&{% endif %}page={{ egresados.next_page_number }}">
-                            <i class="bi bi-chevron-right"></i>
-                        </a>
-                    </li>
-                {% else %}
-                    <li class="page-item disabled">
-                        <span class="page-link"><i class="bi bi-chevron-right"></i></span>
-                    </li>
-                {% endif %}
-
-            </ul>
-        </nav>
-
-    </div>
+    </section>
 
 </div>
 

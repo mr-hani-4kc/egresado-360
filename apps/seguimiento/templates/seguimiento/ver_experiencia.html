@@ -1,97 +1,1176 @@
-
 {% extends 'base.html' %}
 
-{% block title %}Detalle de experiencia laboral{% endblock %}
+{% block title %}Detalle de experiencia laboral | Egresado 360{% endblock %}
 
 {% block content %}
-<div class="container-fluid">
 
-    <div class="mb-4">
+<style>
+
+    /* =============================================
+       DETALLE DE EXPERIENCIA LABORAL - EGRESADO 360
+       ============================================= */
+
+    .experience-detail-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* ENCABEZADO */
+
+    .experience-detail-heading {
+        margin-bottom: 26px;
+    }
+
+    .experience-detail-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        margin-bottom: 18px;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .experience-detail-back i {
+        font-size: 16px;
+    }
+
+    .experience-detail-back:hover {
+        color: #5063DF;
+    }
+
+    .experience-detail-heading-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .experience-detail-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .experience-detail-heading p {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .experience-detail-edit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 20px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .experience-detail-edit i {
+        font-size: 16px;
+    }
+
+    /* =============================================
+       PORTADA DE EXPERIENCIA LABORAL
+       ============================================= */
+
+    .experience-detail-cover {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 23px;
+        min-height: 185px;
+        padding: 32px;
+        margin-bottom: 25px;
+        background: linear-gradient(
+            115deg,
+            #5063DF 0%,
+            #6860EF 65%,
+            #8067EF 100%
+        );
+        border-radius: 18px;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    .experience-detail-cover::before {
+        content: "";
+        position: absolute;
+        top: -140px;
+        right: -40px;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .07);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .experience-detail-cover::after {
+        content: "";
+        position: absolute;
+        bottom: -150px;
+        right: 150px;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .06);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .experience-cover-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100px;
+        height: 100px;
+        min-width: 100px;
+        border-radius: 23px;
+        background: rgba(255, 255, 255, .18);
+        border: 1px solid rgba(255, 255, 255, .24);
+        color: #FFFFFF;
+        font-size: 44px;
+    }
+
+    .experience-cover-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .experience-cover-eyebrow {
+        display: block;
+        color: #E5E1FA;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 9px;
+    }
+
+    .experience-cover-title {
+        color: #FFFFFF;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.6px;
+        line-height: 1.4;
+        margin-bottom: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .experience-cover-company {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #F0EDFC;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 14px;
+    }
+
+    .experience-cover-company i {
+        flex-shrink: 0;
+    }
+
+    .experience-cover-company span {
+        overflow-wrap: anywhere;
+    }
+
+    /* =============================================
+       ETIQUETAS DE ESTADO
+       ============================================= */
+
+    .experience-detail-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    .experience-detail-dot {
+        width: 6px;
+        height: 6px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .experience-detail-green {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .experience-detail-gray {
+        background: #EEEDF2;
+        color: #626878;
+    }
+
+    .experience-detail-pink {
+        background: #FCE3E7;
+        color: #A53C51;
+    }
+
+    /* =============================================
+       TARJETAS DE INFORMACIÓN
+       ============================================= */
+
+    .experience-detail-card {
+        height: 100%;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        overflow: hidden;
+    }
+
+    .experience-detail-card-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 22px 25px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .experience-detail-card-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .experience-detail-icon-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .experience-detail-icon-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .experience-detail-icon-yellow {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    .experience-detail-icon-green {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .experience-detail-card-header h2 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .experience-detail-card-header p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .experience-detail-card-body {
+        padding: 25px;
+    }
+
+    /* =============================================
+       IDENTIFICACIÓN DEL EGRESADO
+       ============================================= */
+
+    .experience-detail-graduate {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        min-width: 0;
+    }
+
+    .experience-detail-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+        border-radius: 50%;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 19px;
+        font-weight: 500;
+    }
+
+    .experience-detail-graduate-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .experience-detail-graduate-name {
+        color: #192437;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.6;
+        margin-bottom: 5px;
+        overflow-wrap: anywhere;
+    }
+
+    .experience-detail-graduate-label {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       FILAS DE INFORMACIÓN
+       ============================================= */
+
+    .experience-detail-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 16px 0;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .experience-detail-item:first-child {
+        padding-top: 0;
+    }
+
+    .experience-detail-item:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+
+    .experience-data-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 37px;
+        height: 37px;
+        min-width: 37px;
+        border-radius: 9px;
+        background: #F5F4FC;
+        color: #6860EF;
+        font-size: 17px;
+    }
+
+    .experience-data-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .experience-data-label {
+        display: block;
+        color: #69738A;
+        font-size: 11px;
+        font-weight: 400;
+        margin-bottom: 6px;
+    }
+
+    .experience-data-value {
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+        margin-bottom: 0;
+    }
+
+    .experience-data-date {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* =============================================
+       RELACIÓN CON LA CARRERA
+       ============================================= */
+
+    .experience-career-panel {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 18px;
+        background: #F7F6FC;
+        border: 1px solid #EFEDF5;
+        border-radius: 12px;
+    }
+
+    .experience-career-label {
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       PIE INFORMATIVO
+       ============================================= */
+
+    .experience-detail-footer {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        margin: 24px 0;
+        padding: 17px 20px;
+        background: #F0EDFC;
+        border: 1px solid #E5E1FA;
+        border-radius: 11px;
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .experience-detail-footer i {
+        flex-shrink: 0;
+        color: #6860EF;
+        font-size: 16px;
+    }
+
+    .experience-detail-back:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 3px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .experience-detail-heading {
+            margin-bottom: 22px;
+        }
+
+        .experience-detail-heading h1 {
+            font-size: 23px;
+        }
+
+        .experience-detail-cover {
+            min-height: 165px;
+            padding: 25px;
+            gap: 18px;
+        }
+
+        .experience-cover-icon {
+            width: 78px;
+            height: 78px;
+            min-width: 78px;
+            font-size: 35px;
+            border-radius: 18px;
+        }
+
+        .experience-cover-title {
+            font-size: 22px;
+        }
+
+        .experience-detail-card-header,
+        .experience-detail-card-body {
+            padding: 19px;
+        }
+
+        .experience-detail-card-header h2 {
+            font-size: 16px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .experience-detail-edit {
+            width: 100%;
+        }
+
+        .experience-detail-cover {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 22px;
+            border-radius: 15px;
+        }
+
+        .experience-cover-icon {
+            width: 65px;
+            height: 65px;
+            min-width: 65px;
+            font-size: 29px;
+        }
+
+        .experience-cover-title {
+            font-size: 20px;
+        }
+
+        .experience-cover-eyebrow {
+            font-size: 9px;
+        }
+
+        .experience-detail-card {
+            border-radius: 14px;
+        }
+
+        .experience-detail-card-header,
+        .experience-detail-card-body {
+            padding: 17px;
+        }
+
+        .experience-detail-card-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            font-size: 18px;
+        }
+
+        .experience-detail-avatar {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            font-size: 16px;
+        }
+
+        .experience-detail-graduate-name {
+            font-size: 14px;
+        }
+
+        .experience-career-panel {
+            padding: 14px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .experience-detail-back,
+        .experience-detail-edit {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="experience-detail-page">
+
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
+
+    <div class="experience-detail-heading">
+
         <a href="{% url 'seguimiento:listar_experiencias' %}"
-           class="text-decoration-none">
-            <i class="bi bi-arrow-left"></i> Volver a experiencias
+           class="experience-detail-back">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver a experiencias
+
         </a>
 
-        <h2 class="fw-bold mt-3">Detalle de experiencia laboral</h2>
-        <p class="text-muted">Información registrada del egresado.</p>
-    </div>
+        <div class="experience-detail-heading-row">
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-4">
+            <div>
 
-            <h5 class="fw-bold mb-3">Información del egresado</h5>
-            <p><strong>Egresado:</strong> {{ experiencia.egresado }}</p>
+                <h1>Detalle de experiencia laboral</h1>
 
-            <hr>
+                <p>
+                    Información registrada del egresado.
+                </p>
 
-            <h5 class="fw-bold mb-3">Información laboral</h5>
-
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <strong>Empresa:</strong>
-                    {% if experiencia.empresa %}
-                        {{ experiencia.empresa }}
-                    {% else %}
-                        {{ experiencia.nombre_empresa|default:"—" }}
-                    {% endif %}
-                </div>
-
-                <div class="col-md-6 mb-3">
-                    <strong>Cargo:</strong> {{ experiencia.cargo }}
-                </div>
-
-                <div class="col-md-6 mb-3">
-                    <strong>Relacionado con la carrera:</strong>
-                    {% if experiencia.relacionado_carrera == True %}
-                        Sí
-                    {% elif experiencia.relacionado_carrera == False %}
-                        No
-                    {% else %}
-                        No especificado
-                    {% endif %}
-                </div>
-
-                <div class="col-md-6 mb-3">
-                    <strong>Tipo de contrato:</strong>
-                    {{ experiencia.get_tipo_contrato_display|default:"—" }}
-                </div>
-
-                <div class="col-md-6 mb-3">
-                    <strong>Fecha de inicio:</strong>
-                    {{ experiencia.fecha_inicio|date:"d/m/Y" }}
-                </div>
-
-                <div class="col-md-6 mb-3">
-                    <strong>Fecha de fin:</strong>
-                    {% if experiencia.fecha_fin %}
-                        {{ experiencia.fecha_fin|date:"d/m/Y" }}
-                    {% else %}
-                        —
-                    {% endif %}
-                </div>
-
-                <div class="col-md-6 mb-3">
-                    <strong>Situación actual:</strong>
-                    {% if experiencia.actualmente_trabaja %}
-                        <span class="badge bg-success">Trabajando actualmente</span>
-                    {% else %}
-                        <span class="badge bg-secondary">Experiencia finalizada</span>
-                    {% endif %}
-                </div>
             </div>
 
-            <hr>
+            <a href="{% url 'seguimiento:editar_experiencia' experiencia.pk %}"
+               class="btn btn-primary experience-detail-edit">
 
-            <div class="d-flex justify-content-end">
-                <a href="{% url 'seguimiento:editar_experiencia' experiencia.pk %}"
-                   class="btn btn-primary">
-                    <i class="bi bi-pencil-square me-1"></i>
-                    Editar experiencia
-                </a>
-            </div>
+                <i class="bi bi-pencil-square"
+                   aria-hidden="true"></i>
+
+                Editar experiencia
+
+            </a>
 
         </div>
+
+    </div>
+
+    <!-- =============================================
+         PORTADA DE EXPERIENCIA LABORAL
+         ============================================= -->
+
+    <section class="experience-detail-cover"
+             aria-labelledby="experience-cover-title">
+
+        <div class="experience-cover-icon">
+
+            <i class="bi bi-briefcase"
+               aria-hidden="true"></i>
+
+        </div>
+
+        <div class="experience-cover-content">
+
+            <span class="experience-cover-eyebrow">
+                Experiencia laboral
+            </span>
+
+            <h2 class="experience-cover-title"
+                id="experience-cover-title">
+
+                {{ experiencia.cargo }}
+
+            </h2>
+
+            <div class="experience-cover-company">
+
+                <i class="bi bi-building"
+                   aria-hidden="true"></i>
+
+                <span>
+
+                    {% if experiencia.empresa %}
+
+                        {{ experiencia.empresa }}
+
+                    {% else %}
+
+                        {{ experiencia.nombre_empresa|default:"—" }}
+
+                    {% endif %}
+
+                </span>
+
+            </div>
+
+            <!-- SITUACIÓN ACTUAL -->
+
+            {% if experiencia.actualmente_trabaja %}
+
+                <span class="experience-detail-status experience-detail-green">
+
+                    <span class="experience-detail-dot"
+                          aria-hidden="true"></span>
+
+                    Trabajando actualmente
+
+                </span>
+
+            {% else %}
+
+                <span class="experience-detail-status experience-detail-gray">
+
+                    <span class="experience-detail-dot"
+                          aria-hidden="true"></span>
+
+                    Experiencia finalizada
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <!-- =============================================
+         TARJETAS DE INFORMACIÓN
+         ============================================= -->
+
+    <div class="row g-4">
+
+        <!-- =========================================
+             INFORMACIÓN DEL EGRESADO
+             ========================================= -->
+
+        <div class="col-12">
+
+            <section class="experience-detail-card"
+                     aria-labelledby="experience-graduate-title">
+
+                <div class="experience-detail-card-header">
+
+                    <div class="experience-detail-card-icon experience-detail-icon-purple">
+
+                        <i class="bi bi-person-vcard"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2 id="experience-graduate-title">
+                            Información del egresado
+                        </h2>
+
+                        <p>
+                            Identificación del egresado vinculado.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="experience-detail-card-body">
+
+                    <div class="experience-detail-graduate">
+
+                        <div class="experience-detail-avatar"
+                             aria-hidden="true">
+
+                            {% if experiencia.egresado.nombres and experiencia.egresado.apellidos %}
+
+                                {{ experiencia.egresado.nombres|first|upper }}{{ experiencia.egresado.apellidos|first|upper }}
+
+                            {% else %}
+
+                                <i class="bi bi-person"></i>
+
+                            {% endif %}
+
+                        </div>
+
+                        <div class="experience-detail-graduate-content">
+
+                            <p class="experience-detail-graduate-name">
+
+                                {{ experiencia.egresado }}
+
+                            </p>
+
+                            <p class="experience-detail-graduate-label">
+                                Egresado
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- =========================================
+             INFORMACIÓN LABORAL
+             ========================================= -->
+
+        <div class="col-12 col-lg-6">
+
+            <section class="experience-detail-card"
+                     aria-labelledby="experience-employment-title">
+
+                <div class="experience-detail-card-header">
+
+                    <div class="experience-detail-card-icon experience-detail-icon-blue">
+
+                        <i class="bi bi-briefcase"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2 id="experience-employment-title">
+                            Información laboral
+                        </h2>
+
+                        <p>
+                            Datos de la empresa y del puesto de trabajo.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="experience-detail-card-body">
+
+                    <!-- EMPRESA -->
+
+                    <div class="experience-detail-item">
+
+                        <div class="experience-data-icon">
+
+                            <i class="bi bi-building"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="experience-data-content">
+
+                            <span class="experience-data-label">
+                                Empresa
+                            </span>
+
+                            <p class="experience-data-value">
+
+                                {% if experiencia.empresa %}
+
+                                    {{ experiencia.empresa }}
+
+                                {% else %}
+
+                                    {{ experiencia.nombre_empresa|default:"—" }}
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CARGO -->
+
+                    <div class="experience-detail-item">
+
+                        <div class="experience-data-icon">
+
+                            <i class="bi bi-person-workspace"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="experience-data-content">
+
+                            <span class="experience-data-label">
+                                Cargo
+                            </span>
+
+                            <p class="experience-data-value">
+
+                                {{ experiencia.cargo }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TIPO DE CONTRATO -->
+
+                    <div class="experience-detail-item">
+
+                        <div class="experience-data-icon">
+
+                            <i class="bi bi-file-earmark-text"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="experience-data-content">
+
+                            <span class="experience-data-label">
+                                Tipo de contrato
+                            </span>
+
+                            <p class="experience-data-value">
+
+                                {{ experiencia.get_tipo_contrato_display|default:"—" }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- =========================================
+             PERIODO LABORAL
+             ========================================= -->
+
+        <div class="col-12 col-lg-6">
+
+            <section class="experience-detail-card"
+                     aria-labelledby="experience-period-title">
+
+                <div class="experience-detail-card-header">
+
+                    <div class="experience-detail-card-icon experience-detail-icon-yellow">
+
+                        <i class="bi bi-calendar-range"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2 id="experience-period-title">
+                            Periodo laboral
+                        </h2>
+
+                        <p>
+                            Fechas y situación de la experiencia laboral.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="experience-detail-card-body">
+
+                    <!-- FECHA DE INICIO -->
+
+                    <div class="experience-detail-item">
+
+                        <div class="experience-data-icon">
+
+                            <i class="bi bi-calendar-event"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="experience-data-content">
+
+                            <span class="experience-data-label">
+                                Fecha de inicio
+                            </span>
+
+                            <p class="experience-data-value experience-data-date">
+
+                                {{ experiencia.fecha_inicio|date:"d/m/Y" }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- FECHA DE FIN -->
+
+                    <div class="experience-detail-item">
+
+                        <div class="experience-data-icon">
+
+                            <i class="bi bi-calendar-check"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="experience-data-content">
+
+                            <span class="experience-data-label">
+                                Fecha de fin
+                            </span>
+
+                            <p class="experience-data-value experience-data-date">
+
+                                {% if experiencia.fecha_fin %}
+
+                                    {{ experiencia.fecha_fin|date:"d/m/Y" }}
+
+                                {% else %}
+
+                                    —
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SITUACIÓN ACTUAL -->
+
+                    <div class="experience-detail-item">
+
+                        <div class="experience-data-icon">
+
+                            <i class="bi bi-clipboard-check"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="experience-data-content">
+
+                            <span class="experience-data-label">
+                                Situación actual
+                            </span>
+
+                            {% if experiencia.actualmente_trabaja %}
+
+                                <span class="experience-detail-status experience-detail-green">
+
+                                    <span class="experience-detail-dot"
+                                          aria-hidden="true"></span>
+
+                                    Trabajando actualmente
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="experience-detail-status experience-detail-gray">
+
+                                    <span class="experience-detail-dot"
+                                          aria-hidden="true"></span>
+
+                                    Experiencia finalizada
+
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- =========================================
+             RELACIÓN CON LA CARRERA
+             ========================================= -->
+
+        <div class="col-12">
+
+            <section class="experience-detail-card"
+                     aria-labelledby="experience-career-title">
+
+                <div class="experience-detail-card-header">
+
+                    <div class="experience-detail-card-icon experience-detail-icon-green">
+
+                        <i class="bi bi-mortarboard"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2 id="experience-career-title">
+                            Relación con la carrera
+                        </h2>
+
+                        <p>
+                            Vinculación de la experiencia laboral
+                            con la formación profesional del egresado.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="experience-detail-card-body">
+
+                    <div class="experience-career-panel">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="experience-data-icon">
+
+                                <i class="bi bi-patch-check"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                            <p class="experience-career-label">
+
+                                Relacionado con la carrera
+
+                            </p>
+
+                        </div>
+
+                        <!-- CONDICIONES ORIGINALES -->
+
+                        {% if experiencia.relacionado_carrera == True %}
+
+                            <span class="experience-detail-status experience-detail-green">
+
+                                <i class="bi bi-check-circle"
+                                   aria-hidden="true"></i>
+
+                                Sí
+
+                            </span>
+
+                        {% elif experiencia.relacionado_carrera == False %}
+
+                            <span class="experience-detail-status experience-detail-pink">
+
+                                <i class="bi bi-x-circle"
+                                   aria-hidden="true"></i>
+
+                                No
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="experience-detail-status experience-detail-gray">
+
+                                <i class="bi bi-dash-circle"
+                                   aria-hidden="true"></i>
+
+                                No especificado
+
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <!-- =============================================
+         PIE INFORMATIVO
+         ============================================= -->
+
+    <div class="experience-detail-footer">
+
+        <i class="bi bi-info-circle"
+           aria-hidden="true"></i>
+
+        <span>
+
+            Información correspondiente al historial
+            laboral del egresado registrado en Egresado 360.
+
+        </span>
+
     </div>
 
 </div>
+
 {% endblock %}

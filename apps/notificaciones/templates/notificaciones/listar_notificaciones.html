@@ -1,83 +1,1031 @@
-
 {% extends 'base.html' %}
 
-{% block content %}
-<div class="container-fluid">
+{% block title %}Notificaciones | Egresado 360{% endblock %}
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+{% block content %}
+
+<style>
+
+    /* =============================================
+       NOTIFICACIONES - EGRESADO 360
+       ============================================= */
+
+    .notifications-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* ENCABEZADO PRINCIPAL */
+
+    .notifications-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 26px;
+    }
+
+    .notifications-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .notifications-heading p {
+        color: #69738A;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .notifications-create {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 19px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .notifications-create i {
+        font-size: 17px;
+    }
+
+    /* =============================================
+       MENSAJES DE DJANGO
+       ============================================= */
+
+    .notifications-message {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        padding: 16px 19px;
+        margin-bottom: 22px;
+        background: #DCF5E7;
+        border: 1px solid #C9EBDD;
+        border-radius: 11px;
+        color: #246747;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .notifications-message i {
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    /* =============================================
+       BANNER DEL CENTRO DE NOTIFICACIONES
+       ============================================= */
+
+    .notifications-banner {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 170px;
+        padding: 27px 32px;
+        margin-bottom: 26px;
+        background: linear-gradient(
+            115deg,
+            #5063DF 0%,
+            #6860EF 100%
+        );
+        border-radius: 18px;
+        overflow: hidden;
+        color: #FFFFFF;
+    }
+
+    .notifications-banner-content {
+        position: relative;
+        z-index: 2;
+        max-width: 650px;
+    }
+
+    .notifications-banner-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 12px;
+        padding: 6px 11px;
+        background: rgba(255, 255, 255, .15);
+        border: 1px solid rgba(255, 255, 255, .18);
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 400;
+    }
+
+    .notifications-banner h2 {
+        color: #FFFFFF;
+        font-size: 25px;
+        font-weight: 500;
+        letter-spacing: -.5px;
+        margin-bottom: 10px;
+    }
+
+    .notifications-banner p {
+        max-width: 510px;
+        color: rgba(255, 255, 255, .88);
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .notifications-banner-art {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 150px;
+        height: 120px;
+        flex-shrink: 0;
+        z-index: 1;
+    }
+
+    .notifications-banner-art > i {
+        color: rgba(255, 255, 255, .92);
+        font-size: 75px;
+        transform: rotate(-12deg);
+    }
+
+    .notifications-banner::before {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .06);
+        right: -35px;
+        top: -75px;
+    }
+
+    .notifications-banner::after {
+        content: "";
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, .13);
+        right: 85px;
+        bottom: -150px;
+    }
+
+    /* =============================================
+       ENCABEZADO DEL LISTADO
+       ============================================= */
+
+    .notifications-list-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 19px;
+    }
+
+    .notifications-list-heading h2 {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .notifications-list-heading p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .notifications-list-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 12px;
+        background: #E5E1FA;
+        color: #5063DF;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    /* =============================================
+       TARJETAS DE NOTIFICACIONES
+       ============================================= */
+
+    .notification-item {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 24px;
+        margin-bottom: 16px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 15px;
+        box-shadow: 0 3px 12px rgba(40, 35, 90, .025);
+        transition: border-color .2s ease,
+                    box-shadow .2s ease;
+    }
+
+    .notification-item:hover {
+        border-color: #DAD4F6;
+        box-shadow: 0 5px 18px rgba(40, 35, 90, .05);
+    }
+
+    /* NOTIFICACIONES NUEVAS */
+
+    .notification-item.is-unread {
+        background: #FAF9FF;
+        border-color: #DAD4F6;
+        border-left: 3px solid #6860EF;
+    }
+
+    .notification-item.is-read {
+        background: #FFFFFF;
+    }
+
+    /* =============================================
+       ICONOS SEGÚN TIPO
+       ============================================= */
+
+    .notification-type-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 51px;
+        height: 51px;
+        min-width: 51px;
+        border-radius: 13px;
+        font-size: 23px;
+    }
+
+    .notification-type-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .notification-type-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .notification-type-yellow {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    .notification-type-green {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    /* =============================================
+       CONTENIDO DE LA NOTIFICACIÓN
+       ============================================= */
+
+    .notification-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .notification-badges {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 10px;
+    }
+
+    .notification-type-badge,
+    .notification-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 7px;
+        font-size: 10px;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    .notification-status-new {
+        background: #EDE3FC;
+        color: #6D43A8;
+    }
+
+    .notification-status-read {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .notification-status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: currentColor;
+    }
+
+    .notification-status i {
+        font-size: 13px;
+    }
+
+    .notification-title {
+        color: #192437;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: -.2px;
+        line-height: 1.6;
+        margin-bottom: 7px;
+        overflow-wrap: anywhere;
+    }
+
+    .notification-description {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.9;
+        margin-bottom: 12px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .notification-date {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #69738A;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .notification-date i {
+        color: #87909F;
+        font-size: 13px;
+    }
+
+    /* =============================================
+       INDICADOR DE NOTIFICACIÓN NUEVA
+       ============================================= */
+
+    .notification-unread-dot {
+        width: 8px;
+        height: 8px;
+        flex-shrink: 0;
+        margin-top: 7px;
+        border-radius: 50%;
+        background: #6860EF;
+    }
+
+    /* =============================================
+       ACCIÓN MARCAR COMO LEÍDA
+       ============================================= */
+
+    .notification-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .notification-actions form {
+        margin: 0;
+    }
+
+    .notification-read-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 37px;
+        padding: 9px 13px;
+        background: #E5E1FA;
+        border: 1px solid #DAD4F6;
+        border-radius: 9px;
+        color: #5063DF;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: background-color .2s ease,
+                    border-color .2s ease;
+    }
+
+    .notification-read-button i {
+        font-size: 16px;
+    }
+
+    .notification-read-button:hover {
+        color: #5063DF;
+        background: #DAD4F6;
+        border-color: #CCC5F0;
+    }
+
+    .notification-read-button:focus-visible,
+    .notifications-create:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 3px;
+    }
+
+    /* =============================================
+       ESTADO SIN NOTIFICACIONES
+       ============================================= */
+
+    .notifications-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 300px;
+        padding: 42px 25px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        text-align: center;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+    }
+
+    .notifications-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 83px;
+        height: 83px;
+        margin-bottom: 19px;
+        background: #E5E1FA;
+        color: #6860EF;
+        border-radius: 24px;
+        font-size: 36px;
+    }
+
+    .notifications-empty h3 {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+
+    .notifications-empty p {
+        max-width: 400px;
+        color: #69738A;
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       NOTA INFORMATIVA
+       ============================================= */
+
+    .notifications-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 17px 19px;
+        margin: 24px 0;
+        background: #F0EDFC;
+        border: 1px solid #E5E1FA;
+        border-radius: 12px;
+    }
+
+    .notifications-note > i {
+        color: #6860EF;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .notifications-note h3 {
+        color: #5063DF;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    .notifications-note p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .notifications-heading {
+            margin-bottom: 22px;
+        }
+
+        .notifications-heading h1 {
+            font-size: 23px;
+        }
+
+        .notifications-banner {
+            padding: 23px;
+            min-height: 155px;
+        }
+
+        .notifications-banner h2 {
+            font-size: 22px;
+        }
+
+        .notifications-banner-art {
+            width: 90px;
+            height: 100px;
+        }
+
+        .notifications-banner-art > i {
+            font-size: 57px;
+        }
+
+        .notification-item {
+            padding: 19px;
+            gap: 13px;
+        }
+
+        .notification-type-icon {
+            width: 45px;
+            height: 45px;
+            min-width: 45px;
+            font-size: 20px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .notifications-create {
+            width: 100%;
+        }
+
+        .notifications-banner {
+            padding: 20px;
+            border-radius: 14px;
+        }
+
+        .notifications-banner-art {
+            display: none;
+        }
+
+        .notifications-banner h2 {
+            font-size: 20px;
+        }
+
+        .notifications-banner p {
+            font-size: 12px;
+        }
+
+        .notifications-list-heading h2 {
+            font-size: 17px;
+        }
+
+        .notification-item {
+            padding: 16px;
+            gap: 10px;
+            border-radius: 13px;
+        }
+
+        .notification-type-icon {
+            width: 37px;
+            height: 37px;
+            min-width: 37px;
+            font-size: 18px;
+            border-radius: 10px;
+        }
+
+        .notification-title {
+            font-size: 14px;
+        }
+
+        .notification-description {
+            font-size: 12px;
+        }
+
+        .notification-actions {
+            justify-content: flex-start;
+        }
+
+        .notification-actions form {
+            width: 100%;
+        }
+
+        .notification-read-button {
+            width: 100%;
+            font-size: 11px;
+            white-space: normal;
+        }
+
+        .notification-unread-dot {
+            width: 6px;
+            height: 6px;
+        }
+
+        .notifications-empty {
+            min-height: 260px;
+            padding: 30px 19px;
+        }
+
+        .notifications-empty h3 {
+            font-size: 17px;
+        }
+
+        .notifications-note {
+            padding: 14px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .notification-item,
+        .notification-read-button {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="notifications-page">
+
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
+
+    <div class="notifications-heading">
+
         <div>
-            <h3 class="fw-bold">Mis notificaciones</h3>
-            <p class="text-muted mb-0">
-                Comunicados, encuestas y oportunidades para egresados.
+
+            <h1>Mis notificaciones</h1>
+
+            <p>
+                Comunicados, encuestas y oportunidades
+                para egresados.
             </p>
+
         </div>
+
+        <!-- PERMISOS ORIGINALES -->
 
         {% if request.user.is_staff or request.user.is_superuser %}
+
             <a href="{% url 'notificaciones:crear_notificacion' %}"
-            class="btn btn-primary">
-                <i class="bi bi-plus-circle me-1"></i>
+               class="btn btn-primary notifications-create">
+
+                <i class="bi bi-plus-circle"
+                   aria-hidden="true"></i>
+
                 Crear notificación
+
             </a>
+
         {% endif %}
+
     </div>
 
+    <!-- =============================================
+         MENSAJES ORIGINALES DE DJANGO
+         ============================================= -->
+
     {% if messages %}
+
         {% for message in messages %}
-            <div class="alert alert-success">{{ message }}</div>
+
+            <div class="notifications-message"
+                 role="alert">
+
+                <i class="bi bi-check-circle"
+                   aria-hidden="true"></i>
+
+                <span>{{ message }}</span>
+
+            </div>
+
         {% endfor %}
+
     {% endif %}
 
-    {% for notificacion in notificaciones %}
-        <div class="card shadow-sm border-0 mb-3">
-            <div class="card-body">
+    <!-- =============================================
+         BANNER DE NOTIFICACIONES
+         ============================================= -->
 
-                <div class="d-flex justify-content-between align-items-start">
-                    <div>
-                        <span class="badge bg-primary mb-2">
-                            {{ notificacion.get_tipo_display }}
-                        </span>
+    <section class="notifications-banner"
+             aria-labelledby="notifications-banner-title">
 
-                        {% if notificacion.leida %}
-                            <span class="badge bg-secondary mb-2">Leída</span>
-                        {% else %}
-                            <span class="badge bg-warning text-dark mb-2">Nueva</span>
+        <div class="notifications-banner-content">
+
+            <span class="notifications-banner-label">
+
+                <i class="bi bi-bell"
+                   aria-hidden="true"></i>
+
+                Egresado 360
+
+            </span>
+
+            <h2 id="notifications-banner-title">
+
+                Centro de notificaciones
+
+            </h2>
+
+            <p>
+
+                Mantente informado sobre los comunicados,
+                encuestas y oportunidades de nuestra
+                comunidad de egresados.
+
+            </p>
+
+        </div>
+
+        <div class="notifications-banner-art"
+             aria-hidden="true">
+
+            <i class="bi bi-bell-fill"></i>
+
+        </div>
+
+    </section>
+
+    <!-- =============================================
+         ENCABEZADO DEL LISTADO
+         ============================================= -->
+
+    <div class="notifications-list-heading">
+
+        <div>
+
+            <h2>Notificaciones recibidas</h2>
+
+            <p>
+
+                Consulta los avisos disponibles
+                en tu cuenta.
+
+            </p>
+
+        </div>
+
+        <span class="notifications-list-label">
+
+            <i class="bi bi-inbox"
+               aria-hidden="true"></i>
+
+            Bandeja de notificaciones
+
+        </span>
+
+    </div>
+
+    <!-- =============================================
+         LISTADO ORIGINAL DE DJANGO
+         ============================================= -->
+
+    <div class="notifications-list">
+
+        {% for notificacion in notificaciones %}
+
+            {% with tipo=notificacion.get_tipo_display|lower %}
+
+                <article class="notification-item {% if notificacion.leida %}is-read{% else %}is-unread{% endif %}">
+
+                    <!-- =================================
+                         ICONO SEGÚN EL TIPO REAL
+                         ================================= -->
+
+                    {% if 'encuesta' in tipo %}
+
+                        <div class="notification-type-icon notification-type-blue">
+
+                            <i class="bi bi-clipboard-check"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                    {% elif 'oportunidad' in tipo or 'empleo' in tipo %}
+
+                        <div class="notification-type-icon notification-type-purple">
+
+                            <i class="bi bi-briefcase"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                    {% elif 'comunicado' in tipo or 'aviso' in tipo %}
+
+                        <div class="notification-type-icon notification-type-yellow">
+
+                            <i class="bi bi-megaphone"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                    {% elif 'capacitaci' in tipo or 'curso' in tipo %}
+
+                        <div class="notification-type-icon notification-type-green">
+
+                            <i class="bi bi-mortarboard"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="notification-type-icon notification-type-purple">
+
+                            <i class="bi bi-bell"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                    {% endif %}
+
+                    <!-- =================================
+                         CONTENIDO DE LA NOTIFICACIÓN
+                         ================================= -->
+
+                    <div class="notification-content">
+
+                        <div class="notification-badges">
+
+                            <!-- TIPO ORIGINAL -->
+
+                            <span class="notification-type-badge {% if 'encuesta' in tipo %}notification-type-blue{% elif 'comunicado' in tipo or 'aviso' in tipo %}notification-type-yellow{% elif 'capacitaci' in tipo or 'curso' in tipo %}notification-type-green{% else %}notification-type-purple{% endif %}">
+
+                                {{ notificacion.get_tipo_display }}
+
+                            </span>
+
+                            <!-- ESTADO ORIGINAL -->
+
+                            {% if notificacion.leida %}
+
+                                <span class="notification-status notification-status-read">
+
+                                    <i class="bi bi-check2-all"
+                                       aria-hidden="true"></i>
+
+                                    Leída
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="notification-status notification-status-new">
+
+                                    <span class="notification-status-dot"
+                                          aria-hidden="true"></span>
+
+                                    Nueva
+
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <!-- TÍTULO ORIGINAL -->
+
+                        <h3 class="notification-title">
+
+                            {{ notificacion.titulo }}
+
+                        </h3>
+
+                        <!-- MENSAJE ORIGINAL -->
+
+                        <p class="notification-description">{{ notificacion.mensaje }}</p>
+
+                        <!-- FECHA ORIGINAL -->
+
+                        <div class="notification-date">
+
+                            <i class="bi bi-clock"
+                               aria-hidden="true"></i>
+
+                            <span>
+
+                                {{ notificacion.fecha_creacion|date:"d/m/Y H:i" }}
+
+                            </span>
+
+                        </div>
+
+                        <!-- =============================
+                             ACCIÓN ORIGINAL DE LECTURA
+                             ============================= -->
+
+                        {% if notificacion.leida == False %}
+
+                            <div class="notification-actions">
+
+                                <form method="POST"
+                                      action="{% url 'notificaciones:marcar_leida' notificacion.pk %}">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="notification-read-button">
+
+                                        <i class="bi bi-check2-all"
+                                           aria-hidden="true"></i>
+
+                                        Marcar como leída
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
                         {% endif %}
 
-                        <h5 class="fw-bold">
-                            {{ notificacion.titulo }}
-                        </h5>
-
-                        <p class="mb-2">{{ notificacion.mensaje }}</p>
-
-                        <small class="text-muted">
-                            {{ notificacion.fecha_creacion|date:"d/m/Y H:i" }}
-                        </small>
                     </div>
 
-                    {% if notificacion.leida == False %}
-                        <form method="POST"
-                              action="{% url 'notificaciones:marcar_leida' notificacion.pk %}">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-outline-primary btn-sm">
-                                Marcar como leída
-                            </button>
-                        </form>
+                    <!-- INDICADOR VISUAL DE NO LEÍDA -->
+
+                    {% if not notificacion.leida %}
+
+                        <span class="notification-unread-dot"
+                              aria-hidden="true"></span>
+
                     {% endif %}
+
+                </article>
+
+            {% endwith %}
+
+        {% empty %}
+
+            <!-- =====================================
+                 ESTADO SIN NOTIFICACIONES
+                 ===================================== -->
+
+            <div class="notifications-empty">
+
+                <div class="notifications-empty-icon">
+
+                    <i class="bi bi-bell-slash"
+                       aria-hidden="true"></i>
+
                 </div>
 
-            </div>
-        </div>
-    {% empty %}
-        <div class="card border-0 shadow-sm">
-            <div class="card-body text-center py-5">
-                <i class="bi bi-bell-slash fs-1 text-muted"></i>
-                <h5 class="mt-3">No tienes notificaciones</h5>
-                <p class="text-muted mb-0">
-                    Cuando recibas un comunicado, aparecerá aquí.
+                <h3>No tienes notificaciones</h3>
+
+                <p>
+
+                    Cuando recibas un comunicado,
+                    aparecerá aquí.
+
                 </p>
+
             </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- =============================================
+         NOTA INFORMATIVA
+         ============================================= -->
+
+    <div class="notifications-note">
+
+        <i class="bi bi-info-circle"
+           aria-hidden="true"></i>
+
+        <div>
+
+            <h3>Mantente informado</h3>
+
+            <p>
+
+                Revisa periódicamente tus notificaciones
+                para conocer los comunicados y las
+                oportunidades disponibles para nuestra
+                comunidad de egresados.
+
+            </p>
+
         </div>
-    {% endfor %}
+
+    </div>
 
 </div>
+
 {% endblock %}

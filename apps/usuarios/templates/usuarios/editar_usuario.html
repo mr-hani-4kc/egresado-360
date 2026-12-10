@@ -1,65 +1,1467 @@
-
 {% extends 'base.html' %}
 
-{% block content %}
-<div class="container-fluid">
+{% block title %}Editar usuario | Egresado 360{% endblock %}
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h3 class="fw-bold">Editar usuario</h3>
-            <p class="text-muted mb-0">
-                Actualiza los datos de acceso del egresado.
-            </p>
-        </div>
+{% block content %}
+
+<style>
+
+    /* =============================================
+       EDITAR USUARIO - EGRESADO 360
+       ============================================= */
+
+    .user-edit-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* ENCABEZADO PRINCIPAL */
+
+    .user-edit-heading {
+        margin-bottom: 26px;
+    }
+
+    .user-edit-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #69738A;
+        font-size: 13px;
+        margin-bottom: 18px;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .user-edit-back i {
+        font-size: 16px;
+    }
+
+    .user-edit-back:hover {
+        color: #5063DF;
+    }
+
+    .user-edit-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .user-edit-heading p {
+        color: #69738A;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       IDENTIFICACIÓN DE LA CUENTA
+       ============================================= */
+
+    .user-edit-identity {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 18px;
+        padding: 25px 27px;
+        margin-bottom: 24px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+    }
+
+    .user-edit-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 76px;
+        height: 76px;
+        min-width: 76px;
+        border-radius: 50%;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 25px;
+        font-weight: 500;
+        text-transform: uppercase;
+    }
+
+    .user-edit-avatar i {
+        font-size: 34px;
+    }
+
+    .user-edit-identity-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .user-edit-identity-label {
+        display: block;
+        color: #69738A;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 7px;
+    }
+
+    .user-edit-name {
+        color: #192437;
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: -.5px;
+        line-height: 1.5;
+        margin-bottom: 5px;
+        overflow-wrap: anywhere;
+    }
+
+    .user-edit-username {
+        color: #69738A;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .user-edit-mode {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    /* =============================================
+       TARJETAS DEL FORMULARIO
+       ============================================= */
+
+    .user-edit-section {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        margin-bottom: 23px;
+        overflow: hidden;
+    }
+
+    .user-edit-section[hidden] {
+        display: none !important;
+    }
+
+    .user-edit-section-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 23px 26px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .user-edit-section-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .user-edit-icon-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .user-edit-icon-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .user-edit-icon-yellow {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    .user-edit-icon-green {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .user-edit-section-header h2 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .user-edit-section-header p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .user-edit-section-body {
+        padding: 26px;
+    }
+
+    /* =============================================
+       PERFIL DE EGRESADO VINCULADO
+       ============================================= */
+
+    .user-edit-linked-profile {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 18px;
+        background: #F5F4FC;
+        border: 1px solid #E8E6F0;
+        border-radius: 11px;
+    }
+
+    .user-edit-profile-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+        border-radius: 11px;
+        background: #DFEDFF;
+        color: #285C96;
+        font-size: 20px;
+    }
+
+    .user-edit-profile-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .user-edit-profile-label {
+        display: block;
+        color: #69738A;
+        font-size: 11px;
+        margin-bottom: 5px;
+    }
+
+    .user-edit-profile-name {
+        color: #192437;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.7;
+        margin-bottom: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .user-edit-profile-lock {
+        color: #69738A;
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .user-edit-profile-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin: 15px 0 0;
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .user-edit-profile-note i {
+        color: #285C96;
+        font-size: 15px;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    /* =============================================
+       CAMPOS ORIGINALES DEL FORMULARIO
+       ============================================= */
+
+    .user-edit-field {
+        min-width: 0;
+    }
+
+    .user-edit-field .form-label {
+        display: inline-block;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 9px;
+    }
+
+    .user-edit-required {
+        color: #B84D5C;
+        margin-left: 3px;
+    }
+
+    .user-edit-field input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+    .user-edit-field select,
+    .user-edit-field textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 11px 14px;
+        background-color: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #192437;
+        font-family: 'Manrope', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.6;
+        transition: border-color .2s ease,
+                    box-shadow .2s ease;
+    }
+
+    .user-edit-field select {
+        padding-right: 36px;
+    }
+
+    .user-edit-field textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .user-edit-field input::placeholder,
+    .user-edit-field textarea::placeholder {
+        color: #87909F;
+        font-size: 12px;
+    }
+
+    .user-edit-field input:focus,
+    .user-edit-field select:focus,
+    .user-edit-field textarea:focus {
+        outline: none;
+        border-color: #6860EF;
+        box-shadow: 0 0 0 3px rgba(104, 96, 239, .09);
+    }
+
+    .user-edit-field input:disabled,
+    .user-edit-field select:disabled,
+    .user-edit-field textarea:disabled {
+        background-color: #F3F2F7;
+        color: #69738A;
+        cursor: not-allowed;
+    }
+
+    .user-edit-field input[readonly],
+    .user-edit-field textarea[readonly] {
+        background-color: #F7F6FC;
+    }
+
+    /* =============================================
+       CASILLAS DE VERIFICACIÓN
+       ============================================= */
+
+    .user-edit-checkbox-panel {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 48px;
+        padding: 17px;
+        background: #F7F6FC;
+        border: 1px solid #E5E1FA;
+        border-radius: 11px;
+    }
+
+    .user-edit-field input[type="checkbox"],
+    .user-edit-field input[type="radio"] {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+        accent-color: #5063DF;
+        cursor: pointer;
+    }
+
+    .user-edit-checkbox-panel input[type="checkbox"] {
+        float: none;
+        margin: 0;
+    }
+
+    .user-edit-field input[type="checkbox"]:checked,
+    .user-edit-field input[type="radio"]:checked {
+        background-color: #5063DF;
+        border-color: #5063DF;
+    }
+
+    .user-edit-checkbox-panel label {
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.7;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    /* =============================================
+       TEXTOS DE AYUDA
+       ============================================= */
+
+    .user-edit-field-help {
+        color: #69738A;
+        font-size: 11px;
+        line-height: 1.8;
+        margin-top: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .user-edit-field-help ul {
+        padding-left: 17px;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       ERRORES Y VALIDACIONES
+       ============================================= */
+
+    .user-edit-error-summary {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 18px 20px;
+        margin-bottom: 24px;
+        background: #FCE3E7;
+        border: 1px solid #F4CDD5;
+        border-radius: 13px;
+        color: #A53C51;
+    }
+
+    .user-edit-error-summary > i {
+        font-size: 21px;
+        flex-shrink: 0;
+    }
+
+    .user-edit-error-summary h2 {
+        color: #A53C51;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 7px;
+    }
+
+    .user-edit-error-summary p {
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .user-edit-error-summary .errorlist {
+        padding-left: 17px;
+        margin-top: 8px;
+        margin-bottom: 0;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .user-edit-field.has-error input,
+    .user-edit-field.has-error select,
+    .user-edit-field.has-error textarea {
+        border-color: #D95C5C;
+    }
+
+    .user-edit-field.has-error .user-edit-checkbox-panel {
+        border-color: #EAB5C0;
+    }
+
+    .user-edit-field-error {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        color: #A53C51;
+        font-size: 11px;
+        line-height: 1.7;
+        margin-top: 7px;
+    }
+
+    .user-edit-field-error i {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    /* =============================================
+       NOTA DE SEGURIDAD
+       ============================================= */
+
+    .user-edit-security-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px 18px;
+        margin-top: 23px;
+        background: #FFF8E9;
+        border: 1px solid #F5E7C9;
+        border-radius: 11px;
+    }
+
+    .user-edit-security-note > i {
+        color: #805817;
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .user-edit-security-note h3 {
+        color: #805817;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    .user-edit-security-note p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       ACCIONES DEL FORMULARIO
+       ============================================= */
+
+    .user-edit-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 17px;
+        margin: 27px 0;
+    }
+
+    .user-edit-required-note {
+        color: #69738A;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .user-edit-required-note span {
+        color: #B84D5C;
+    }
+
+    .user-edit-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 11px;
+    }
+
+    .user-edit-cancel,
+    .user-edit-save {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 21px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .user-edit-cancel {
+        background: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        color: #69738A;
+        transition: .2s ease;
+    }
+
+    .user-edit-cancel:hover {
+        background: #F0EDFC;
+        border-color: #D6D2F0;
+        color: #5063DF;
+    }
+
+    .user-edit-save i,
+    .user-edit-cancel i {
+        font-size: 16px;
+    }
+
+    .user-edit-back:focus-visible,
+    .user-edit-cancel:focus-visible,
+    .user-edit-save:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 3px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .user-edit-heading h1 {
+            font-size: 23px;
+        }
+
+        .user-edit-identity {
+            padding: 21px;
+        }
+
+        .user-edit-avatar {
+            width: 65px;
+            height: 65px;
+            min-width: 65px;
+            font-size: 22px;
+        }
+
+        .user-edit-name {
+            font-size: 20px;
+        }
+
+        .user-edit-section-header {
+            padding: 19px;
+        }
+
+        .user-edit-section-body {
+            padding: 20px;
+        }
+
+        .user-edit-section-header h2 {
+            font-size: 16px;
+        }
+
+        .user-edit-section-icon {
+            width: 41px;
+            height: 41px;
+            min-width: 41px;
+            font-size: 19px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .user-edit-identity {
+            padding: 18px;
+            gap: 12px;
+            border-radius: 14px;
+        }
+
+        .user-edit-avatar {
+            width: 53px;
+            height: 53px;
+            min-width: 53px;
+            font-size: 18px;
+        }
+
+        .user-edit-name {
+            font-size: 17px;
+        }
+
+        .user-edit-mode {
+            margin-left: 65px;
+        }
+
+        .user-edit-section {
+            border-radius: 14px;
+        }
+
+        .user-edit-section-header {
+            padding: 16px;
+            gap: 10px;
+        }
+
+        .user-edit-section-body {
+            padding: 17px;
+        }
+
+        .user-edit-linked-profile {
+            padding: 13px;
+            gap: 10px;
+        }
+
+        .user-edit-profile-icon {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            font-size: 17px;
+        }
+
+        .user-edit-profile-name {
+            font-size: 12px;
+        }
+
+        .user-edit-checkbox-panel {
+            padding: 14px;
+        }
+
+        .user-edit-security-note {
+            padding: 13px;
+        }
+
+        .user-edit-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .user-edit-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .user-edit-cancel,
+        .user-edit-save {
+            width: 100%;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .user-edit-page *,
+        .user-edit-page *::before,
+        .user-edit-page *::after {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="user-edit-page">
+
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
+
+    <div class="user-edit-heading">
 
         <a href="{% url 'usuarios:listar_usuarios' %}"
-           class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left"></i> Volver
+           class="user-edit-back">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver a usuarios
+
         </a>
+
+        <h1>Editar usuario</h1>
+
+        <p>
+            Actualiza los datos de acceso del egresado.
+        </p>
+
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-4">
+    <!-- =============================================
+         IDENTIFICACIÓN DE LA CUENTA SELECCIONADA
+         ============================================= -->
 
-            <div class="alert alert-info">
-                <i class="bi bi-info-circle me-1"></i>
-                Egresado vinculado:
-                <strong>{{ usuario.perfil.egresado }}</strong>.
-                Esta vinculación no se modificará.
-            </div>
+    <section class="user-edit-identity"
+             aria-label="Cuenta seleccionada">
 
-            <form method="POST">
-                {% csrf_token %}
+        <div class="user-edit-avatar"
+             aria-hidden="true">
 
-                {% if form.errors %}
-                    <div class="alert alert-danger">
-                        {{ form.errors }}
-                    </div>
+            {% if usuario.first_name and usuario.last_name %}
+
+                {{ usuario.first_name|first|upper }}{{ usuario.last_name|first|upper }}
+
+            {% elif usuario.username %}
+
+                {{ usuario.username|first|upper }}
+
+            {% else %}
+
+                <i class="bi bi-person"></i>
+
+            {% endif %}
+
+        </div>
+
+        <div class="user-edit-identity-content">
+
+            <span class="user-edit-identity-label">
+
+                Cuenta seleccionada
+
+            </span>
+
+            <h2 class="user-edit-name">
+
+                {% if usuario.first_name or usuario.last_name %}
+
+                    {{ usuario.first_name }} {{ usuario.last_name }}
+
+                {% else %}
+
+                    {{ usuario.username }}
+
                 {% endif %}
 
-                <div class="row">
+            </h2>
 
-                    {% for field in form %}
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
-                                {{ field.label }}
-                            </label>
+            <p class="user-edit-username">
 
-                            {{ field }}
-                        </div>
+                <i class="bi bi-person me-1"
+                   aria-hidden="true"></i>
+
+                {{ usuario.username }}
+
+            </p>
+
+        </div>
+
+        <span class="user-edit-mode">
+
+            <i class="bi bi-pencil-square"
+               aria-hidden="true"></i>
+
+            Edición
+
+        </span>
+
+    </section>
+
+    <!-- =============================================
+         PERFIL VINCULADO
+
+         Se conserva como información de solo lectura.
+         No se agrega un selector de egresados.
+         ============================================= -->
+
+    <section class="user-edit-section"
+             aria-labelledby="user-edit-profile-title">
+
+        <div class="user-edit-section-header">
+
+            <div class="user-edit-section-icon user-edit-icon-blue">
+
+                <i class="bi bi-mortarboard"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="user-edit-profile-title">
+
+                    Perfil de egresado vinculado
+
+                </h2>
+
+                <p>
+
+                    Registro institucional asociado
+                    a esta cuenta de acceso.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="user-edit-section-body">
+
+            <div class="user-edit-linked-profile">
+
+                <div class="user-edit-profile-icon">
+
+                    <i class="bi bi-person-vcard"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div class="user-edit-profile-content">
+
+                    <span class="user-edit-profile-label">
+
+                        Egresado vinculado
+
+                    </span>
+
+                    <p class="user-edit-profile-name">
+
+                        {% if usuario.perfil.egresado %}
+
+                            {{ usuario.perfil.egresado }}
+
+                        {% else %}
+
+                            Sin vincular
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+                <i class="bi bi-lock user-edit-profile-lock"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <p class="user-edit-profile-note">
+
+                <i class="bi bi-info-circle"
+                   aria-hidden="true"></i>
+
+                <span>
+                    Esta vinculación no se modificará.
+                </span>
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =============================================
+         FORMULARIO ORIGINAL DE DJANGO
+         ============================================= -->
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <!-- CAMPOS OCULTOS ORIGINALES -->
+
+        {% for field in form.hidden_fields %}
+
+            {{ field }}
+
+        {% endfor %}
+
+        <!-- ERRORES GENERALES -->
+
+        {% if form.errors %}
+
+            <div class="user-edit-error-summary"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <h2>Revisa la información ingresada</h2>
+
+                    <p>
+
+                        Hay información que necesita
+                        corregirse antes de guardar
+                        los cambios.
+
+                    </p>
+
+                    {{ form.non_field_errors }}
+
+                    {% for field in form.hidden_fields %}
+
+                        {% for error in field.errors %}
+
+                            <div class="user-edit-field-error">
+
+                                {{ field.label }}: {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
                     {% endfor %}
 
                 </div>
 
-                <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-save me-1"></i>
+            </div>
+
+        {% endif %}
+
+        <!-- =========================================
+             INFORMACIÓN PERSONAL
+             ========================================= -->
+
+        <section class="user-edit-section"
+                 data-user-section="personal"
+                 aria-labelledby="user-edit-personal-title"
+                 hidden>
+
+            <div class="user-edit-section-header">
+
+                <div class="user-edit-section-icon user-edit-icon-purple">
+
+                    <i class="bi bi-person-vcard"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="user-edit-personal-title">
+
+                        Información personal
+
+                    </h2>
+
+                    <p>
+
+                        Actualiza los datos de
+                        identificación del usuario.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="user-edit-section-body">
+
+                <div class="row g-4"
+                     data-user-fields="personal">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             DATOS DE ACCESO
+             ========================================= -->
+
+        <section class="user-edit-section"
+                 data-user-section="credentials"
+                 aria-labelledby="user-edit-credentials-title"
+                 hidden>
+
+            <div class="user-edit-section-header">
+
+                <div class="user-edit-section-icon user-edit-icon-yellow">
+
+                    <i class="bi bi-shield-lock"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="user-edit-credentials-title">
+
+                        Datos de acceso
+
+                    </h2>
+
+                    <p>
+
+                        Actualiza la información de
+                        acceso disponible para esta cuenta.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="user-edit-section-body">
+
+                <div class="row g-4"
+                     data-user-fields="credentials">
+                </div>
+
+                <div class="user-edit-security-note">
+
+                    <i class="bi bi-shield-check"
+                       aria-hidden="true"></i>
+
+                    <div>
+
+                        <h3>Seguridad de la cuenta</h3>
+
+                        <p>
+
+                            Revisa los cambios en los datos
+                            de acceso y evita compartir
+                            las credenciales por medios
+                            públicos o no autorizados.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             ESTADO DE LA CUENTA
+
+             Solo se muestra cuando existen campos
+             de estado en el formulario original.
+             ========================================= -->
+
+        <section class="user-edit-section"
+                 data-user-section="status"
+                 aria-labelledby="user-edit-status-title"
+                 hidden>
+
+            <div class="user-edit-section-header">
+
+                <div class="user-edit-section-icon user-edit-icon-green">
+
+                    <i class="bi bi-person-check"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="user-edit-status-title">
+
+                        Estado de la cuenta
+
+                    </h2>
+
+                    <p>
+
+                        Consulta y actualiza la
+                        configuración disponible
+                        de la cuenta.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="user-edit-section-body">
+
+                <div class="row g-4"
+                     data-user-fields="status">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             CAMPOS DINÁMICOS ORIGINALES
+
+             Todos los campos visibles se renderizan
+             una sola vez.
+
+             Si JavaScript no se ejecuta, permanecen
+             disponibles en esta sección.
+             ========================================= -->
+
+        <section class="user-edit-section"
+                 data-user-section="additional"
+                 aria-labelledby="user-edit-additional-title">
+
+            <div class="user-edit-section-header">
+
+                <div class="user-edit-section-icon user-edit-icon-purple">
+
+                    <i class="bi bi-journal-text"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="user-edit-additional-title">
+
+                        Datos de la cuenta
+
+                    </h2>
+
+                    <p>
+
+                        Actualiza la información solicitada.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="user-edit-section-body">
+
+                <div class="row g-4"
+                     data-user-fields="additional">
+
+                    {% for field in form.visible_fields %}
+
+                        <div class="col-12 col-md-6 user-edit-field {% if field.errors %}has-error{% endif %}"
+                             data-field-name="{{ field.name }}">
+
+                            <!-- CHECKBOX ORIGINAL -->
+
+                            {% if field.field.widget.input_type == 'checkbox' %}
+
+                                <div class="user-edit-checkbox-panel">
+
+                                    {{ field }}
+
+                                    <label for="{{ field.id_for_label }}">
+
+                                        {{ field.label }}
+
+                                        {% if field.field.required %}
+
+                                            <span class="user-edit-required"
+                                                  aria-hidden="true">*</span>
+
+                                        {% endif %}
+
+                                    </label>
+
+                                </div>
+
+                            {% else %}
+
+                                <!-- OTROS CONTROLES -->
+
+                                <label class="form-label"
+                                       for="{{ field.id_for_label }}">
+
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+
+                                        <span class="user-edit-required"
+                                              aria-hidden="true">*</span>
+
+                                    {% endif %}
+
+                                </label>
+
+                                {{ field }}
+
+                            {% endif %}
+
+                            <!-- TEXTOS DE AYUDA -->
+
+                            {% if field.help_text %}
+
+                                <div class="user-edit-field-help"
+                                     id="{{ field.auto_id }}_helptext">
+
+                                    {{ field.help_text }}
+
+                                </div>
+
+                            {% endif %}
+
+                            <!-- ERRORES INDIVIDUALES -->
+
+                            {% if field.errors %}
+
+                                <div id="{{ field.auto_id }}_error">
+
+                                    {% for error in field.errors %}
+
+                                        <div class="user-edit-field-error">
+
+                                            <i class="bi bi-exclamation-circle"
+                                               aria-hidden="true"></i>
+
+                                            <span>{{ error }}</span>
+
+                                        </div>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             ACCIONES DEL FORMULARIO
+             ========================================= -->
+
+        <div class="user-edit-footer">
+
+            <p class="user-edit-required-note">
+
+                Los campos marcados con
+                <span>*</span>
+                son obligatorios.
+
+            </p>
+
+            <div class="user-edit-actions">
+
+                <!-- CANCELAR -->
+
+                <a href="{% url 'usuarios:listar_usuarios' %}"
+                   class="user-edit-cancel">
+
+                    <i class="bi bi-x-lg"
+                       aria-hidden="true"></i>
+
+                    Cancelar
+
+                </a>
+
+                <!-- GUARDAR CAMBIOS -->
+
+                <button type="submit"
+                        class="btn btn-primary user-edit-save">
+
+                    <i class="bi bi-save"
+                       aria-hidden="true"></i>
+
                     Guardar cambios
+
                 </button>
 
-            </form>
+            </div>
 
         </div>
-    </div>
+
+    </form>
 
 </div>
+
+<!-- =============================================
+     JAVASCRIPT EXCLUSIVAMENTE VISUAL
+
+     Organiza los campos existentes sin modificar
+     sus nombres, valores, atributos o validaciones.
+     ============================================= -->
+
+<script>
+
+    (function () {
+
+        const page = document.querySelector(
+            '.user-edit-page'
+        );
+
+        if (!page) {
+            return;
+        }
+
+        // Clasificación visual de campos existentes.
+
+        const fieldGroups = {
+
+            personal: [
+                'first_name',
+                'last_name',
+                'email'
+            ],
+
+            credentials: [
+                'username',
+                'password',
+                'password1',
+                'password2',
+                'new_password',
+                'new_password1',
+                'new_password2',
+                'password_confirm',
+                'confirm_password'
+            ],
+
+            status: [
+                'is_active',
+                'activo',
+                'activa',
+                'estado'
+            ]
+
+        };
+
+        const fields = page.querySelectorAll(
+            '.user-edit-field[data-field-name]'
+        );
+
+        fields.forEach(function (field) {
+
+            const fieldName = field.dataset.fieldName;
+
+            let targetGroup = 'additional';
+
+            Object.keys(fieldGroups).forEach(function (group) {
+
+                if (fieldGroups[group].includes(fieldName)) {
+
+                    targetGroup = group;
+
+                }
+
+            });
+
+            const target = page.querySelector(
+                '[data-user-fields="' + targetGroup + '"]'
+            );
+
+            // Reubicar solamente el contenedor visual.
+
+            if (target) {
+
+                target.appendChild(field);
+
+            }
+
+            // Campos que ocuparán el ancho completo.
+
+            if (
+                fieldName === 'email' ||
+                field.querySelector('textarea') ||
+                field.querySelector('.user-edit-checkbox-panel')
+            ) {
+
+                field.classList.remove('col-md-6');
+
+            }
+
+        });
+
+        // Mostrar solo secciones que contengan campos.
+
+        const sections = page.querySelectorAll(
+            '[data-user-section]'
+        );
+
+        sections.forEach(function (section) {
+
+            const sectionFields = section.querySelectorAll(
+                '.user-edit-field'
+            );
+
+            section.hidden = sectionFields.length === 0;
+
+        });
+
+        // Renombrar la sección de campos no clasificados.
+
+        const additionalTitle = page.querySelector(
+            '#user-edit-additional-title'
+        );
+
+        if (additionalTitle) {
+
+            additionalTitle.textContent =
+                'Información adicional';
+
+        }
+
+    })();
+
+</script>
+
 {% endblock %}

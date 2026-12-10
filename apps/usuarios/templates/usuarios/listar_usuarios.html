@@ -1,87 +1,945 @@
-
 {% extends 'base.html' %}
 
-{% block content %}
-<div class="container-fluid">
+{% block title %}Gestión de usuarios | Egresado 360{% endblock %}
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+{% block content %}
+
+<style>
+
+    /* =============================================
+       GESTIÓN DE USUARIOS - EGRESADO 360
+       ============================================= */
+
+    .users-page {
+        max-width: 1600px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* ENCABEZADO PRINCIPAL */
+
+    .users-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 26px;
+    }
+
+    .users-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .users-heading p {
+        color: #69738A;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .users-create {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 19px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .users-create i {
+        font-size: 17px;
+    }
+
+    /* =============================================
+       MENSAJES DE DJANGO
+       ============================================= */
+
+    .users-message {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 16px 19px;
+        margin-bottom: 22px;
+        background: #DCF5E7;
+        border: 1px solid #C9EBDD;
+        border-radius: 11px;
+        color: #246747;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .users-message i {
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    /* =============================================
+       TARJETA PRINCIPAL
+       ============================================= */
+
+    .users-card {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        margin-bottom: 25px;
+        overflow: hidden;
+    }
+
+    .users-card-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 25px 26px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .users-card-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        border-radius: 13px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 23px;
+    }
+
+    .users-card-header h2 {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 6px;
+    }
+
+    .users-card-header p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       TABLA DE USUARIOS
+       ============================================= */
+
+    .users-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #DDD9ED transparent;
+    }
+
+    .users-table {
+        width: 100%;
+        min-width: 940px;
+        margin-bottom: 0;
+        font-size: 13px;
+    }
+
+    .users-table thead th {
+        background: #F5F4FC;
+        color: #69738A;
+        padding: 15px 14px;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.6;
+        border-bottom: 1px solid #E8E6F0;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+
+    .users-table tbody td {
+        padding: 17px 14px;
+        color: #192437;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        vertical-align: middle;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .users-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .users-table tbody tr:hover td {
+        background: #FAF9FD;
+    }
+
+    /* =============================================
+       IDENTIFICACIÓN DEL USUARIO
+       ============================================= */
+
+    .users-identity {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 135px;
+    }
+
+    .users-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 39px;
+        height: 39px;
+        min-width: 39px;
+        border-radius: 50%;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 12px;
+        font-weight: 500;
+        text-transform: uppercase;
+    }
+
+    .users-avatar i {
+        font-size: 18px;
+    }
+
+    .users-username {
+        color: #192437;
+        font-size: 12px;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+    }
+
+    .users-personal-name {
+        color: #192437;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    /* =============================================
+       CORREO ELECTRÓNICO
+       ============================================= */
+
+    .users-email {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 130px;
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .users-email i {
+        color: #87909F;
+        font-size: 15px;
+        flex-shrink: 0;
+    }
+
+    /* =============================================
+       EGRESADO VINCULADO
+       ============================================= */
+
+    .users-linked-profile {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 145px;
+    }
+
+    .users-profile-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 33px;
+        height: 33px;
+        min-width: 33px;
+        border-radius: 8px;
+        background: #DFEDFF;
+        color: #285C96;
+        font-size: 16px;
+    }
+
+    .users-profile-name {
+        color: #192437;
+        font-size: 12px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .users-unlinked {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 10px;
+        background: #FFF0D5;
+        color: #805817;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .users-unlinked i {
+        font-size: 13px;
+    }
+
+    /* =============================================
+       ESTADOS DE LOS USUARIOS
+       ============================================= */
+
+    .users-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .users-status-dot {
+        width: 6px;
+        height: 6px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .users-status-active {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .users-status-inactive {
+        background: #FCE3E7;
+        color: #A53C51;
+    }
+
+    /* =============================================
+       BOTÓN EDITAR
+       ============================================= */
+
+    .users-edit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 36px;
+        padding: 8px 12px;
+        background: #E5E1FA;
+        border: 1px solid #DAD4F6;
+        border-radius: 9px;
+        color: #5063DF;
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color .2s ease,
+                    border-color .2s ease;
+    }
+
+    .users-edit i {
+        font-size: 15px;
+    }
+
+    .users-edit:hover {
+        background: #DAD4F6;
+        border-color: #CCC5F0;
+        color: #5063DF;
+    }
+
+    .users-edit:focus-visible,
+    .users-create:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 3px;
+    }
+
+    /* =============================================
+       ESTADO SIN USUARIOS REGISTRADOS
+       ============================================= */
+
+    .users-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 275px;
+        padding: 40px 25px;
+        text-align: center;
+    }
+
+    .users-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 72px;
+        height: 72px;
+        margin-bottom: 18px;
+        border-radius: 20px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 33px;
+    }
+
+    .users-empty h3 {
+        color: #192437;
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 9px;
+    }
+
+    .users-empty p {
+        max-width: 380px;
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    /* =============================================
+       PIE INFORMATIVO
+       ============================================= */
+
+    .users-card-footer {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 18px 26px;
+        border-top: 1px solid #EFEDF5;
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .users-card-footer i {
+        color: #6860EF;
+        font-size: 17px;
+        flex-shrink: 0;
+    }
+
+    /* =============================================
+       NOTA INFORMATIVA
+       ============================================= */
+
+    .users-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 17px 19px;
+        margin: 24px 0;
+        background: #F0EDFC;
+        border: 1px solid #E5E1FA;
+        border-radius: 12px;
+    }
+
+    .users-note > i {
+        color: #6860EF;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .users-note h3 {
+        color: #5063DF;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    .users-note p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .users-heading {
+            margin-bottom: 22px;
+        }
+
+        .users-heading h1 {
+            font-size: 23px;
+        }
+
+        .users-card-header {
+            padding: 19px;
+        }
+
+        .users-card-header h2 {
+            font-size: 17px;
+        }
+
+        .users-card-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            font-size: 20px;
+        }
+
+        .users-table thead th,
+        .users-table tbody td {
+            padding: 14px 12px;
+        }
+
+        .users-card-footer {
+            padding: 17px 19px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .users-heading > .users-create {
+            width: 100%;
+        }
+
+        .users-card {
+            border-radius: 14px;
+        }
+
+        .users-card-header {
+            padding: 17px;
+            gap: 11px;
+        }
+
+        .users-card-header h2 {
+            font-size: 16px;
+        }
+
+        .users-empty {
+            min-height: 240px;
+            padding: 30px 17px;
+        }
+
+        .users-empty h3 {
+            font-size: 16px;
+        }
+
+        .users-card-footer {
+            padding: 16px 17px;
+        }
+
+        .users-note {
+            padding: 14px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .users-edit,
+        .users-create {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="users-page">
+
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
+
+    <div class="users-heading">
+
         <div>
-            <h3 class="fw-bold">Gestión de usuarios</h3>
-            <p class="text-muted mb-0">
-                Administra las cuentas de acceso de los egresados.
+
+            <h1>Gestión de usuarios</h1>
+
+            <p>
+                Administra las cuentas de acceso
+                de los egresados.
             </p>
+
         </div>
 
         <a href="{% url 'usuarios:crear_usuario' %}"
-           class="btn btn-primary">
-            <i class="bi bi-person-plus me-1"></i>
+           class="btn btn-primary users-create">
+
+            <i class="bi bi-person-plus"
+               aria-hidden="true"></i>
+
             Crear usuario
+
         </a>
+
     </div>
 
+    <!-- =============================================
+         MENSAJES ORIGINALES DE DJANGO
+         ============================================= -->
+
     {% if messages %}
+
         {% for message in messages %}
-            <div class="alert alert-success">
-                {{ message }}
+
+            <div class="users-message"
+                 role="alert">
+
+                <i class="bi bi-check-circle"
+                   aria-hidden="true"></i>
+
+                <span>{{ message }}</span>
+
             </div>
+
         {% endfor %}
+
     {% endif %}
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body">
+    <!-- =============================================
+         TARJETA DE USUARIOS REGISTRADOS
+         ============================================= -->
 
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead>
-                        <tr>
-                            <th>Usuario</th>
-                            <th>Nombres</th>
-                            <th>Apellidos</th>
-                            <th>Correo</th>
-                            <th>Egresado vinculado</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
+    <section class="users-card"
+             aria-labelledby="users-card-title">
 
-                    <tbody>
-                        {% for usuario in usuarios %}
-                            <tr>
-                                <td>{{ usuario.username }}</td>
-                                <td>{{ usuario.first_name }}</td>
-                                <td>{{ usuario.last_name }}</td>
-                                <td>{{ usuario.email|default:"—" }}</td>
-                                <td>
-                                    {{ usuario.perfil.egresado }}
-                                </td>
-                                <td>
-                                    {% if usuario.is_active %}
-                                        <span class="badge bg-success">Activo</span>
-                                    {% else %}
-                                        <span class="badge bg-secondary">Inactivo</span>
-                                    {% endif %}
-                                </td>
-                                <td>
-                                    <a href="{% url 'usuarios:editar_usuario' usuario.pk %}"
-                                    class="btn btn-outline-primary btn-sm">
-                                        <i class="bi bi-pencil-square"></i> Editar
-                                    </a>
-                                </td>
+        <div class="users-card-header">
 
-                            </tr>
-                        {% empty %}
-                            <tr>
-                                <td colspan="7" class="text-center py-4 text-muted">
-                                    No hay cuentas de egresados registradas.
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+            <div class="users-card-icon">
+
+                <i class="bi bi-people"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="users-card-title">
+
+                    Cuentas registradas
+
+                </h2>
+
+                <p>
+
+                    Consulta los usuarios, sus estados
+                    y los perfiles de egresados vinculados.
+
+                </p>
+
             </div>
 
         </div>
+
+        <!-- =========================================
+             TABLA ORIGINAL DE USUARIOS
+             ========================================= -->
+
+        {% if usuarios %}
+
+            <div class="users-table-wrapper">
+
+                <table class="table align-middle users-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">Usuario</th>
+
+                            <th scope="col">Nombres</th>
+
+                            <th scope="col">Apellidos</th>
+
+                            <th scope="col">Correo</th>
+
+                            <th scope="col">Egresado vinculado</th>
+
+                            <th scope="col">Estado</th>
+
+                            <th scope="col" class="text-center">
+                                Acciones
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for usuario in usuarios %}
+
+                            <tr>
+
+                                <!-- USUARIO -->
+
+                                <td>
+
+                                    <div class="users-identity">
+
+                                        <div class="users-avatar"
+                                             aria-hidden="true">
+
+                                            {% if usuario.first_name and usuario.last_name %}
+
+                                                {{ usuario.first_name|first|upper }}{{ usuario.last_name|first|upper }}
+
+                                            {% elif usuario.username %}
+
+                                                {{ usuario.username|first|upper }}
+
+                                            {% else %}
+
+                                                <i class="bi bi-person"></i>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                        <span class="users-username">
+
+                                            {{ usuario.username }}
+
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- NOMBRES -->
+
+                                <td>
+
+                                    <span class="users-personal-name">
+
+                                        {{ usuario.first_name }}
+
+                                    </span>
+
+                                </td>
+
+                                <!-- APELLIDOS -->
+
+                                <td>
+
+                                    <span class="users-personal-name">
+
+                                        {{ usuario.last_name }}
+
+                                    </span>
+
+                                </td>
+
+                                <!-- CORREO ELECTRÓNICO -->
+
+                                <td>
+
+                                    <div class="users-email">
+
+                                        <i class="bi bi-envelope"
+                                           aria-hidden="true"></i>
+
+                                        <span>
+
+                                            {{ usuario.email|default:"—" }}
+
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- EGRESADO VINCULADO -->
+
+                                <td>
+
+                                    {% if usuario.perfil.egresado %}
+
+                                        <div class="users-linked-profile">
+
+                                            <div class="users-profile-icon">
+
+                                                <i class="bi bi-mortarboard"
+                                                   aria-hidden="true"></i>
+
+                                            </div>
+
+                                            <span class="users-profile-name">
+
+                                                {{ usuario.perfil.egresado }}
+
+                                            </span>
+
+                                        </div>
+
+                                    {% else %}
+
+                                        <span class="users-unlinked">
+
+                                            <i class="bi bi-person-exclamation"
+                                               aria-hidden="true"></i>
+
+                                            Sin vincular
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- ESTADO ORIGINAL -->
+
+                                <td>
+
+                                    {% if usuario.is_active %}
+
+                                        <span class="users-status users-status-active">
+
+                                            <span class="users-status-dot"
+                                                  aria-hidden="true"></span>
+
+                                            Activo
+
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="users-status users-status-inactive">
+
+                                            <span class="users-status-dot"
+                                                  aria-hidden="true"></span>
+
+                                            Inactivo
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- ACCIÓN ORIGINAL -->
+
+                                <td class="text-center">
+
+                                    <a href="{% url 'usuarios:editar_usuario' usuario.pk %}"
+                                       class="users-edit"
+                                       title="Editar usuario">
+
+                                        <i class="bi bi-pencil-square"
+                                           aria-hidden="true"></i>
+
+                                        Editar
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <!-- =====================================
+                 ESTADO SIN USUARIOS REGISTRADOS
+                 ===================================== -->
+
+            <div class="users-empty">
+
+                <div class="users-empty-icon">
+
+                    <i class="bi bi-people"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <h3>
+
+                    No hay cuentas de egresados registradas
+
+                </h3>
+
+                <p>
+
+                    Crea una cuenta para administrar
+                    el acceso de los egresados al sistema.
+
+                </p>
+
+                <a href="{% url 'usuarios:crear_usuario' %}"
+                   class="btn btn-primary users-create">
+
+                    <i class="bi bi-person-plus"
+                       aria-hidden="true"></i>
+
+                    Crear usuario
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+        <!-- =========================================
+             PIE INFORMATIVO
+             ========================================= -->
+
+        <div class="users-card-footer">
+
+            <i class="bi bi-shield-check"
+               aria-hidden="true"></i>
+
+            <span>
+
+                Gestión institucional de cuentas
+                de acceso a Egresado 360.
+
+            </span>
+
+        </div>
+
+    </section>
+
+    <!-- =============================================
+         NOTA INFORMATIVA
+         ============================================= -->
+
+    <div class="users-note">
+
+        <i class="bi bi-info-circle"
+           aria-hidden="true"></i>
+
+        <div>
+
+            <h3>Vinculación de cuentas</h3>
+
+            <p>
+
+                Verifica que cada cuenta esté asociada
+                al registro de egresado correspondiente
+                antes de gestionar su acceso a las
+                funcionalidades del portal.
+
+            </p>
+
+        </div>
+
     </div>
 
 </div>
+
 {% endblock %}

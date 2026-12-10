@@ -3,160 +3,1064 @@
 {% block title %}Empresas | Egresado 360{% endblock %}
 
 {% block content %}
-<div class="container-fluid py-4">
 
-    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+<style>
+
+    /* =============================================
+       GESTIÓN DE EMPRESAS - EGRESADO 360
+       ============================================= */
+
+    .companies-page {
+        max-width: 1600px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* =============================================
+       ENCABEZADO PRINCIPAL
+       ============================================= */
+
+    .companies-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 27px;
+    }
+
+    .companies-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .companies-heading p {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .companies-heading-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .companies-add,
+    .companies-export {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 12px 18px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .companies-add i,
+    .companies-export i {
+        font-size: 16px;
+    }
+
+    .companies-export {
+        background: #DCF5E7;
+        border: 1px solid #DCF5E7;
+        color: #246747;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .companies-export:hover {
+        background: #CBEEDD;
+        border-color: #CBEEDD;
+        color: #1D593B;
+    }
+
+    /* =============================================
+       INDICADORES GENERALES
+       ============================================= */
+
+    .companies-metrics {
+        margin-bottom: 27px;
+    }
+
+    .company-metric-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        height: 100%;
+        min-height: 155px;
+        padding: 22px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 16px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        transition:
+            box-shadow .2s ease,
+            transform .2s ease;
+    }
+
+    .company-metric-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(40, 35, 90, .06);
+    }
+
+    .company-metric-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        font-size: 21px;
+        margin-bottom: 17px;
+    }
+
+    .company-icon-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .company-icon-green {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .company-icon-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .company-metric-value {
+        color: #192437;
+        font-size: 29px;
+        font-weight: 500;
+        letter-spacing: -.6px;
+        line-height: 1.2;
+        margin-bottom: 8px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .company-metric-value.module-name {
+        font-size: 23px;
+        line-height: 1.5;
+    }
+
+    .company-metric-label {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       DIRECTORIO DE EMPRESAS
+       ============================================= */
+
+    .companies-directory {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        overflow: hidden;
+        margin-bottom: 25px;
+    }
+
+    .companies-directory-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        padding: 25px 26px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .companies-directory-header h2 {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 6px;
+    }
+
+    .companies-directory-header p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       BUSCADOR DE EMPRESAS
+       ============================================= */
+
+    .company-search {
+        position: relative;
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .company-search > i {
+        position: absolute;
+        top: 50%;
+        left: 15px;
+        transform: translateY(-50%);
+        font-size: 17px;
+        color: #87909F;
+        pointer-events: none;
+    }
+
+    .company-search input {
+        width: 100%;
+        min-height: 44px;
+        padding: 11px 14px 11px 42px;
+        background: #F8F7FC;
+        border: 1px solid #E8E6F0;
+        border-radius: 10px;
+        color: #192437;
+        font-family: 'Manrope', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        transition:
+            border-color .2s ease,
+            box-shadow .2s ease;
+    }
+
+    .company-search input::placeholder {
+        color: #87909F;
+        font-size: 12px;
+    }
+
+    .company-search input:focus {
+        outline: none;
+        background: #FFFFFF;
+        border-color: #6860EF;
+        box-shadow: 0 0 0 3px rgba(104, 96, 239, .09);
+    }
+
+    /* =============================================
+       TABLA DE EMPRESAS
+       ============================================= */
+
+    .companies-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #DDD9ED transparent;
+    }
+
+    .companies-table {
+        width: 100%;
+        min-width: 950px;
+        margin-bottom: 0;
+        font-size: 13px;
+    }
+
+    .companies-table thead th {
+        background: #F5F4FC;
+        color: #69738A;
+        padding: 17px 20px;
+        border-bottom: 1px solid #E8E6F0;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .companies-table tbody td {
+        padding: 19px 20px;
+        border-bottom: 1px solid #EFEDF5;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 400;
+        vertical-align: middle;
+    }
+
+    .companies-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .companies-table tbody tr:hover td {
+        background: #FAF9FD;
+    }
+
+    .company-ruc {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* =============================================
+       IDENTIDAD DE LA EMPRESA
+       ============================================= */
+
+    .company-identity {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 190px;
+    }
+
+    .company-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        background: #E5E1FA;
+        color: #5063DF;
+        border-radius: 11px;
+        font-size: 19px;
+    }
+
+    .company-name {
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .company-sector {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .company-address {
+        display: block;
+        max-width: 260px;
+        min-width: 140px;
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    /* =============================================
+       ESTADOS DE LAS EMPRESAS
+       ============================================= */
+
+    .company-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .company-status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .company-status-active {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .company-status-inactive {
+        background: #FCE3E7;
+        color: #A53C51;
+    }
+
+    /* =============================================
+       BOTONES DE ACCIÓN
+       ============================================= */
+
+    .company-row-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .company-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        font-size: 16px;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .company-action-view {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .company-action-view:hover {
+        background: #285C96;
+        color: #FFFFFF;
+    }
+
+    .company-action-edit {
+        background: #EDE9FC;
+        color: #6860EF;
+    }
+
+    .company-action-edit:hover {
+        background: #6860EF;
+        color: #FFFFFF;
+    }
+
+    .company-action:focus-visible,
+    .companies-export:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 2px;
+    }
+
+    /* =============================================
+       ESTADO SIN EMPRESAS
+       ============================================= */
+
+    .companies-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: 240px;
+        padding: 40px 25px;
+    }
+
+    .companies-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 68px;
+        height: 68px;
+        margin-bottom: 16px;
+        border-radius: 19px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 30px;
+    }
+
+    .companies-empty h3 {
+        color: #192437;
+        font-size: 16px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .companies-empty p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 17px;
+    }
+
+    /* =============================================
+       PIE DEL DIRECTORIO
+       ============================================= */
+
+    .companies-directory-footer {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 18px 26px;
+        border-top: 1px solid #EFEDF5;
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .companies-directory-footer i {
+        color: #6860EF;
+        font-size: 14px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 992px) {
+
+        .companies-directory-header {
+            padding: 21px;
+        }
+
+        .company-search {
+            max-width: 100%;
+        }
+
+    }
+
+    @media (max-width: 768px) {
+
+        .companies-heading {
+            margin-bottom: 22px;
+        }
+
+        .companies-heading h1 {
+            font-size: 23px;
+        }
+
+        .company-metric-card {
+            min-height: 145px;
+            padding: 19px;
+        }
+
+        .company-metric-value {
+            font-size: 26px;
+        }
+
+        .companies-directory-header {
+            padding: 19px;
+        }
+
+        .companies-directory-footer {
+            padding: 17px 19px;
+        }
+
+        .companies-table thead th,
+        .companies-table tbody td {
+            padding: 15px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .companies-heading-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            width: 100%;
+            gap: 9px;
+        }
+
+        .companies-add,
+        .companies-export {
+            width: 100%;
+            font-size: 12px;
+        }
+
+        .company-metric-card {
+            min-height: 130px;
+            padding: 17px;
+        }
+
+        .company-metric-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .companies-directory {
+            border-radius: 14px;
+        }
+
+        .companies-directory-header {
+            padding: 17px;
+        }
+
+        .companies-directory-header h2 {
+            font-size: 17px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .company-metric-card,
+        .companies-export,
+        .companies-add,
+        .company-action,
+        .company-search input {
+            transition: none;
+        }
+
+        .company-metric-card:hover {
+            transform: none;
+        }
+
+    }
+
+</style>
+
+<div class="companies-page">
+
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
+
+    <div class="companies-heading">
+
         <div>
-            <h2 class="fw-bold mb-1" style="color:#102747;">
-                Gestión de empresas
-            </h2>
-            <p class="text-secondary mb-0">
-                Administra y consulta las empresas registradas en el sistema.
+
+            <h1>Gestión de empresas</h1>
+
+            <p>
+
+                Administra y consulta las empresas
+                registradas en el sistema.
+
             </p>
+
         </div>
 
-        <div class="d-flex gap-2 flex-wrap">
+        <div class="companies-heading-actions">
+
+            <!-- EXPORTACIÓN ORIGINAL -->
 
             <a href="{% url 'empresas:exportar_excel' %}"
-            class="btn btn-success">
-                <i class="bi bi-file-earmark-excel"></i>
+               class="companies-export">
+
+                <i class="bi bi-file-earmark-excel"
+                   aria-hidden="true"></i>
+
                 Exportar Excel
+
             </a>
+
+            <!-- NUEVA EMPRESA -->
 
             <a href="{% url 'empresas:crear' %}"
-            class="btn btn-primary">
-                <i class="bi bi-plus-lg"></i>
+               class="btn btn-primary companies-add">
+
+                <i class="bi bi-plus-circle"
+                   aria-hidden="true"></i>
+
                 Nueva empresa
+
             </a>
 
         </div>
+
     </div>
 
-    <div class="row g-3 mb-4">
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm p-3">
-                <small class="text-secondary">Total de empresas</small>
-                <h3 class="fw-bold mb-0" style="color:#102747;">
+    <!-- =============================================
+         INDICADORES GENERALES
+         ============================================= -->
+
+    <div class="row g-3 companies-metrics">
+
+        <!-- TOTAL DE EMPRESAS -->
+
+        <div class="col-12 col-sm-6 col-lg-4">
+
+            <div class="company-metric-card">
+
+                <div class="company-metric-icon company-icon-purple">
+
+                    <i class="bi bi-buildings"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div class="company-metric-value">
+
                     {{ total_empresas }}
-                </h3>
+
+                </div>
+
+                <p class="company-metric-label">
+
+                    Total de empresas
+
+                </p>
+
             </div>
+
         </div>
 
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm p-3">
-                <small class="text-secondary">Empresas activas</small>
-                <h3 class="fw-bold mb-0 text-success">
+        <!-- EMPRESAS ACTIVAS -->
+
+        <div class="col-12 col-sm-6 col-lg-4">
+
+            <div class="company-metric-card">
+
+                <div class="company-metric-icon company-icon-green">
+
+                    <i class="bi bi-check-circle"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div class="company-metric-value">
+
                     {{ empresas_activas }}
-                </h3>
+
+                </div>
+
+                <p class="company-metric-label">
+
+                    Empresas activas
+
+                </p>
+
             </div>
+
         </div>
 
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm p-3">
-                <small class="text-secondary">Módulo</small>
-                <h3 class="fw-bold mb-0" style="color:#173557;">
+        <!-- MÓDULO ACTUAL -->
+
+        <div class="col-12 col-sm-6 col-lg-4">
+
+            <div class="company-metric-card">
+
+                <div class="company-metric-icon company-icon-blue">
+
+                    <i class="bi bi-briefcase"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div class="company-metric-value module-name">
+
                     Empresas
-                </h3>
+
+                </div>
+
+                <p class="company-metric-label">
+
+                    Módulo
+
+                </p>
+
             </div>
+
         </div>
+
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body">
+    <!-- =============================================
+         DIRECTORIO DE EMPRESAS
+         ============================================= -->
 
-            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                <h5 class="fw-bold mb-0" style="color:#102747;">
+    <section class="companies-directory"
+             aria-labelledby="companies-directory-title">
+
+        <!-- ENCABEZADO DEL DIRECTORIO -->
+
+        <div class="companies-directory-header">
+
+            <div>
+
+                <h2 id="companies-directory-title">
+
                     Directorio de empresas
-                </h5>
+
+                </h2>
+
+                <p>
+
+                    Consulta la información de las
+                    empresas registradas.
+
+                </p>
+
+            </div>
+
+            <!-- BUSCADOR ORIGINAL -->
+
+            <div class="company-search">
+
+                <i class="bi bi-search"
+                   aria-hidden="true"></i>
 
                 <input type="text"
                        id="buscarEmpresa"
                        class="form-control"
                        placeholder="Buscar empresa o RUC..."
-                       style="max-width:300px;">
-            </div>
+                       aria-label="Buscar empresa o RUC"
+                       autocomplete="off">
 
-            <div class="table-responsive">
-                <table class="table table-hover align-middle" id="tablaEmpresas">
-                    <thead style="background:#F4F7FB;">
-                        <tr>
-                            <th>RUC</th>
-                            <th>Razón social</th>
-                            <th>Sector económico</th>
-                            <th>Dirección</th>
-                            <th>Estado</th>
-                            <th class="text-center">Acciones</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        {% for empresa in empresas %}
-                        <tr>
-                            <td>{{ empresa.ruc }}</td>
-                            <td class="fw-semibold">{{ empresa.razon_social }}</td>
-                            <td>{{ empresa.sector_economico|default:"No especificado" }}</td>
-                            <td>{{ empresa.direccion|default:"No registrada" }}</td>
-                            <td>
-                                {% if empresa.estado %}
-                                    <span class="badge bg-success-subtle text-success">
-                                        Activa
-                                    </span>
-                                {% else %}
-                                    <span class="badge bg-danger-subtle text-danger">
-                                        Inactiva
-                                    </span>
-                                {% endif %}
-                            </td>
-                            
-                            <td class="text-center">
-                                <div class="d-flex justify-content-center gap-2">
-
-                                    <!-- Ver detalles -->
-                                    <a href="{% url 'empresas:detalle' empresa.id %}"
-                                    class="btn btn-sm btn-outline-info"
-                                    title="Ver detalles">
-                                        <i class="bi bi-eye"></i>
-                                    </a>
-
-                                    <!-- Editar empresa -->
-                                    <a href="{% url 'empresas:editar' empresa.id %}"
-                                    class="btn btn-sm btn-outline-primary"
-                                    title="Editar empresa">
-                                        <i class="bi bi-pencil-square"></i>
-                                    </a>
-
-                                </div>
-                            </td>
-
-                        </tr>
-
-                        {% empty %}
-                        <tr>
-                            <td colspan="6" class="text-center py-5 text-secondary">
-                                <i class="bi bi-building fs-1 d-block mb-2"></i>
-                                No hay empresas registradas.
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
             </div>
 
         </div>
-    </div>
+
+        <!-- =========================================
+             TABLA DE EMPRESAS
+             ========================================= -->
+
+        <div class="companies-table-wrapper">
+
+            <table class="table align-middle companies-table"
+                   id="tablaEmpresas">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">
+                            RUC
+                        </th>
+
+                        <th scope="col">
+                            Razón social
+                        </th>
+
+                        <th scope="col">
+                            Sector económico
+                        </th>
+
+                        <th scope="col">
+                            Dirección
+                        </th>
+
+                        <th scope="col">
+                            Estado
+                        </th>
+
+                        <th scope="col" class="text-center">
+                            Acciones
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for empresa in empresas %}
+
+                        <tr>
+
+                            <!-- RUC -->
+
+                            <td>
+
+                                <span class="company-ruc">
+
+                                    {{ empresa.ruc }}
+
+                                </span>
+
+                            </td>
+
+                            <!-- RAZÓN SOCIAL -->
+
+                            <td>
+
+                                <div class="company-identity">
+
+                                    <div class="company-avatar">
+
+                                        <i class="bi bi-building"
+                                           aria-hidden="true"></i>
+
+                                    </div>
+
+                                    <span class="company-name">
+
+                                        {{ empresa.razon_social }}
+
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+                            <!-- SECTOR ECONÓMICO -->
+
+                            <td>
+
+                                <span class="company-sector">
+
+                                    {{ empresa.sector_economico|default:"No especificado" }}
+
+                                </span>
+
+                            </td>
+
+                            <!-- DIRECCIÓN -->
+
+                            <td>
+
+                                <span class="company-address">
+
+                                    {{ empresa.direccion|default:"No registrada" }}
+
+                                </span>
+
+                            </td>
+
+                            <!-- ESTADO ORIGINAL -->
+
+                            <td>
+
+                                {% if empresa.estado %}
+
+                                    <span class="company-status company-status-active">
+
+                                        <span class="company-status-dot"
+                                              aria-hidden="true"></span>
+
+                                        Activa
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="company-status company-status-inactive">
+
+                                        <span class="company-status-dot"
+                                              aria-hidden="true"></span>
+
+                                        Inactiva
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- ACCIONES -->
+
+                            <td class="text-center">
+
+                                <div class="company-row-actions">
+
+                                    <!-- VER DETALLES -->
+
+                                    <a href="{% url 'empresas:detalle' empresa.id %}"
+                                       class="company-action company-action-view"
+                                       title="Ver detalles"
+                                       aria-label="Ver detalles de {{ empresa.razon_social }}">
+
+                                        <i class="bi bi-eye"
+                                           aria-hidden="true"></i>
+
+                                    </a>
+
+                                    <!-- EDITAR EMPRESA -->
+
+                                    <a href="{% url 'empresas:editar' empresa.id %}"
+                                       class="company-action company-action-edit"
+                                       title="Editar empresa"
+                                       aria-label="Editar {{ empresa.razon_social }}">
+
+                                        <i class="bi bi-pencil-square"
+                                           aria-hidden="true"></i>
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <!-- ESTADO SIN EMPRESAS -->
+
+                        <tr>
+
+                            <td colspan="6" class="p-0">
+
+                                <div class="companies-empty">
+
+                                    <div class="companies-empty-icon">
+
+                                        <i class="bi bi-building"
+                                           aria-hidden="true"></i>
+
+                                    </div>
+
+                                    <h3>
+
+                                        No hay empresas registradas
+
+                                    </h3>
+
+                                    <p>
+
+                                        Registra una empresa para
+                                        comenzar a organizar el
+                                        directorio institucional.
+
+                                    </p>
+
+                                    <a href="{% url 'empresas:crear' %}"
+                                       class="btn btn-primary companies-add">
+
+                                        <i class="bi bi-plus-circle"
+                                           aria-hidden="true"></i>
+
+                                        Nueva empresa
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PIE INFORMATIVO DEL DIRECTORIO -->
+
+        <div class="companies-directory-footer">
+
+            <i class="bi bi-info-circle"
+               aria-hidden="true"></i>
+
+            Directorio institucional de empresas.
+
+        </div>
+
+    </section>
 
 </div>
 
-<script>
-document.getElementById('buscarEmpresa').addEventListener('keyup', function () {
-    const filtro = this.value.toLowerCase();
-    const filas = document.querySelectorAll('#tablaEmpresas tbody tr');
+<!-- =============================================
+     BUSCADOR ORIGINAL DE EMPRESAS
+     ============================================= -->
 
-    filas.forEach(function (fila) {
-        fila.style.display = fila.innerText.toLowerCase().includes(filtro)
-            ? ''
-            : 'none';
+<script>
+
+    document.getElementById('buscarEmpresa').addEventListener('keyup', function () {
+
+        const filtro = this.value.toLowerCase();
+
+        const filas = document.querySelectorAll('#tablaEmpresas tbody tr');
+
+        filas.forEach(function (fila) {
+
+            fila.style.display = fila.innerText.toLowerCase().includes(filtro)
+                ? ''
+                : 'none';
+
+        });
+
     });
-});
+
 </script>
+
 {% endblock %}

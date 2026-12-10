@@ -1,211 +1,1490 @@
-
 {% extends 'base.html' %}
 
 {% block title %}Detalle de empresa | Egresado 360{% endblock %}
 
 {% block content %}
-<div class="container-fluid py-4">
 
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-        <div>
-            <h2 class="fw-bold mb-1" style="color:#102747;">
-                Detalle de empresa
+<style>
+
+    /* =============================================
+       FICHA EMPRESARIAL - EGRESADO 360
+       ============================================= */
+
+    .company-detail-page {
+        max-width: 1600px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* =============================================
+       ENCABEZADO
+       ============================================= */
+
+    .company-detail-heading {
+        margin-bottom: 26px;
+    }
+
+    .company-detail-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        margin-bottom: 18px;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .company-detail-back i {
+        font-size: 16px;
+    }
+
+    .company-detail-back:hover {
+        color: #5063DF;
+    }
+
+    .company-detail-heading-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .company-detail-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .company-detail-heading p {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .company-detail-edit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 20px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .company-detail-edit i {
+        font-size: 16px;
+    }
+
+    /* =============================================
+       PORTADA EMPRESARIAL
+       ============================================= */
+
+    .company-profile-cover {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 23px;
+        min-height: 185px;
+        padding: 32px;
+        margin-bottom: 25px;
+        background: linear-gradient(
+            115deg,
+            #5063DF 0%,
+            #6860EF 65%,
+            #8067EF 100%
+        );
+        border-radius: 18px;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    .company-profile-cover::before {
+        content: "";
+        position: absolute;
+        top: -140px;
+        right: -40px;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .07);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .company-profile-cover::after {
+        content: "";
+        position: absolute;
+        bottom: -150px;
+        right: 150px;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .06);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .company-profile-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100px;
+        height: 100px;
+        min-width: 100px;
+        border-radius: 23px;
+        background: rgba(255, 255, 255, .18);
+        border: 1px solid rgba(255, 255, 255, .24);
+        color: #FFFFFF;
+        font-size: 44px;
+    }
+
+    .company-profile-information {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .company-profile-eyebrow {
+        display: block;
+        color: #E5E1FA;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 9px;
+    }
+
+    .company-profile-name {
+        color: #FFFFFF;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.6px;
+        line-height: 1.4;
+        margin-bottom: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .company-profile-ruc {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        color: #F0EDFC;
+        font-size: 12px;
+        font-weight: 400;
+        margin-bottom: 13px;
+    }
+
+    /* =============================================
+       ETIQUETAS DE ESTADO
+       ============================================= */
+
+    .company-detail-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .company-status-dot {
+        width: 6px;
+        height: 6px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .company-status-active {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .company-status-inactive {
+        background: #FCE3E7;
+        color: #A53C51;
+    }
+
+    .company-status-finished {
+        background: #EEEDF2;
+        color: #626878;
+    }
+
+    .company-status-pending {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    /* =============================================
+       TARJETAS DE INFORMACIÓN
+       ============================================= */
+
+    .company-detail-card {
+        height: 100%;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        overflow: hidden;
+    }
+
+    .company-detail-card-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 22px 25px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .company-detail-card-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .company-detail-icon-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .company-detail-icon-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .company-detail-icon-green {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .company-detail-icon-yellow {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    .company-detail-card-header h2 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .company-detail-card-header p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .company-detail-card-body {
+        padding: 25px;
+    }
+
+    /* =============================================
+       DATOS DE LA EMPRESA
+       ============================================= */
+
+    .company-data-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 16px 0;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .company-data-item:first-child {
+        padding-top: 0;
+    }
+
+    .company-data-item:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .company-data-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 37px;
+        height: 37px;
+        min-width: 37px;
+        background: #F5F4FC;
+        color: #6860EF;
+        border-radius: 9px;
+        font-size: 17px;
+    }
+
+    .company-data-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .company-data-label {
+        display: block;
+        color: #69738A;
+        font-size: 11px;
+        font-weight: 400;
+        margin-bottom: 6px;
+    }
+
+    .company-data-value {
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+        margin-bottom: 0;
+    }
+
+    .company-record-item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-width: 0;
+    }
+
+    /* =============================================
+       EGRESADOS VINCULADOS
+       ============================================= */
+
+    .company-graduates-card {
+        margin-top: 25px;
+        margin-bottom: 25px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        overflow: hidden;
+    }
+
+    .company-graduates-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 17px;
+        padding: 25px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .company-graduates-heading {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-width: 0;
+    }
+
+    .company-graduates-heading h2 {
+        color: #192437;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .company-graduates-heading p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .company-graduates-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 14px;
+        border-radius: 9px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    /* =============================================
+       TABLA DE EGRESADOS VINCULADOS
+       ============================================= */
+
+    .company-graduates-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #DDD9ED transparent;
+    }
+
+    .company-graduates-table {
+        width: 100%;
+        min-width: 1100px;
+        margin-bottom: 0;
+        font-size: 13px;
+    }
+
+    .company-graduates-table thead th {
+        background: #F5F4FC;
+        color: #69738A;
+        padding: 16px 19px;
+        font-size: 12px;
+        font-weight: 500;
+        border-bottom: 1px solid #E8E6F0;
+        white-space: nowrap;
+    }
+
+    .company-graduates-table tbody td {
+        padding: 18px 19px;
+        color: #192437;
+        font-size: 12px;
+        font-weight: 400;
+        vertical-align: middle;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .company-graduates-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .company-graduates-table tbody tr:hover td {
+        background: #FAF9FD;
+    }
+
+    .company-graduate-number {
+        color: #87909F;
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .company-graduate-identity {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 180px;
+    }
+
+    .company-graduate-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        border-radius: 50%;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 16px;
+    }
+
+    .company-graduate-name {
+        color: #192437;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .company-graduate-text {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+    }
+
+    .company-graduate-date {
+        color: #69738A;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* =============================================
+       ESTADO SIN EGRESADOS VINCULADOS
+       ============================================= */
+
+    .company-graduates-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: 240px;
+        padding: 40px 25px;
+    }
+
+    .company-graduates-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 68px;
+        height: 68px;
+        border-radius: 19px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 30px;
+        margin-bottom: 16px;
+    }
+
+    .company-graduates-empty h3 {
+        color: #192437;
+        font-size: 16px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .company-graduates-empty p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       PIE INFORMATIVO
+       ============================================= */
+
+    .company-graduates-footer {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 17px 25px;
+        border-top: 1px solid #EFEDF5;
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .company-graduates-footer i {
+        color: #6860EF;
+        flex-shrink: 0;
+        font-size: 15px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .company-detail-heading {
+            margin-bottom: 22px;
+        }
+
+        .company-detail-heading h1 {
+            font-size: 23px;
+        }
+
+        .company-profile-cover {
+            min-height: 165px;
+            padding: 25px;
+            gap: 18px;
+        }
+
+        .company-profile-avatar {
+            width: 78px;
+            height: 78px;
+            min-width: 78px;
+            font-size: 35px;
+            border-radius: 18px;
+        }
+
+        .company-profile-name {
+            font-size: 22px;
+        }
+
+        .company-detail-card-header,
+        .company-detail-card-body,
+        .company-graduates-header {
+            padding: 19px;
+        }
+
+        .company-detail-card-header h2 {
+            font-size: 16px;
+        }
+
+        .company-graduates-table thead th,
+        .company-graduates-table tbody td {
+            padding: 15px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .company-detail-edit {
+            width: 100%;
+        }
+
+        .company-profile-cover {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 22px;
+            border-radius: 15px;
+        }
+
+        .company-profile-avatar {
+            width: 65px;
+            height: 65px;
+            min-width: 65px;
+            font-size: 29px;
+        }
+
+        .company-profile-name {
+            font-size: 20px;
+        }
+
+        .company-profile-eyebrow {
+            font-size: 9px;
+        }
+
+        .company-detail-card,
+        .company-graduates-card {
+            border-radius: 14px;
+        }
+
+        .company-detail-card-header,
+        .company-detail-card-body,
+        .company-graduates-header {
+            padding: 17px;
+        }
+
+        .company-detail-card-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            font-size: 18px;
+        }
+
+        .company-graduates-heading h2 {
+            font-size: 16px;
+        }
+
+        .company-graduates-footer {
+            padding: 16px 17px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .company-detail-back,
+        .company-detail-edit {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="company-detail-page">
+
+    <!-- =============================================
+         ENCABEZADO
+         ============================================= -->
+
+    <div class="company-detail-heading">
+
+        <a href="{% url 'empresas:listar' %}"
+           class="company-detail-back">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver al listado
+
+        </a>
+
+        <div class="company-detail-heading-row">
+
+            <div>
+
+                <h1>Detalle de empresa</h1>
+
+                <p>
+
+                    Información general de la empresa registrada.
+
+                </p>
+
+            </div>
+
+            <a href="{% url 'empresas:editar' empresa.id %}"
+               class="btn btn-primary company-detail-edit">
+
+                <i class="bi bi-pencil-square"
+                   aria-hidden="true"></i>
+
+                Editar empresa
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- =============================================
+         PORTADA EMPRESARIAL
+         ============================================= -->
+
+    <section class="company-profile-cover"
+             aria-labelledby="company-profile-title">
+
+        <div class="company-profile-avatar">
+
+            <i class="bi bi-building"
+               aria-hidden="true"></i>
+
+        </div>
+
+        <div class="company-profile-information">
+
+            <span class="company-profile-eyebrow">
+
+                Directorio empresarial
+
+            </span>
+
+            <h2 class="company-profile-name"
+                id="company-profile-title">
+
+                {{ empresa.razon_social }}
+
             </h2>
-            <p class="text-secondary mb-0">
-                Información general de la empresa registrada.
-            </p>
-        </div>
 
-        <div class="d-flex gap-2">
-            <a href="{% url 'empresas:listar' %}" class="btn btn-outline-secondary">
-                <i class="bi bi-arrow-left"></i> Volver
-            </a>
+            <div class="company-profile-ruc">
 
-            <a href="{% url 'empresas:editar' empresa.id %}" class="btn btn-primary">
-                <i class="bi bi-pencil-square"></i> Editar empresa
-            </a>
-        </div>
-    </div>
+                <i class="bi bi-credit-card-2-front"
+                   aria-hidden="true"></i>
 
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-body p-4">
-
-            <div class="d-flex align-items-center gap-3 mb-4">
-                <div class="rounded-3 p-3" style="background:#EAF2F8;">
-                    <i class="bi bi-building fs-2" style="color:#173557;"></i>
-                </div>
-
-                <div>
-                    <h4 class="fw-bold mb-1" style="color:#102747;">
-                        {{ empresa.razon_social }}
-                    </h4>
-
-                    {% if empresa.estado %}
-                        <span class="badge bg-success-subtle text-success">
-                            Empresa activa
-                        </span>
-                    {% else %}
-                        <span class="badge bg-danger-subtle text-danger">
-                            Empresa inactiva
-                        </span>
-                    {% endif %}
-                </div>
-            </div>
-
-            <hr>
-
-            <h5 class="fw-bold mb-3" style="color:#102747;">
-                Información general
-            </h5>
-
-            <div class="row g-4">
-
-                <div class="col-md-6">
-                    <small class="text-secondary d-block">RUC</small>
-                    <strong>{{ empresa.ruc }}</strong>
-                </div>
-
-                <div class="col-md-6">
-                    <small class="text-secondary d-block">Razón social</small>
-                    <strong>{{ empresa.razon_social }}</strong>
-                </div>
-
-                <div class="col-md-6">
-                    <small class="text-secondary d-block">Sector económico</small>
-                    <strong>{{ empresa.sector_economico|default:"No especificado" }}</strong>
-                </div>
-
-                <div class="col-md-6">
-                    <small class="text-secondary d-block">Dirección</small>
-                    <strong>{{ empresa.direccion|default:"No registrada" }}</strong>
-                </div>
-
-                <div class="col-md-6">
-                    <small class="text-secondary d-block">Fecha de registro</small>
-                    <strong>{{ empresa.fecha_registro|date:"d/m/Y H:i" }}</strong>
-                </div>
-
-                <div class="col-md-6">
-                    <small class="text-secondary d-block">Última actualización</small>
-                    <strong>{{ empresa.fecha_actualizacion|date:"d/m/Y H:i" }}</strong>
-                </div>
+                RUC: {{ empresa.ruc }}
 
             </div>
-        </div>
-    </div>
 
+            <!-- ESTADO ORIGINAL -->
 
-    
-    <!-- Egresados vinculados -->
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-body p-4">
+            {% if empresa.estado %}
 
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-                <div>
-                    <h5 class="fw-bold mb-1" style="color:#102747;">
-                        <i class="bi bi-people me-2"></i>
-                        Egresados vinculados
-                    </h5>
-                    <p class="text-secondary mb-0">
-                        Información laboral de los egresados relacionados con esta empresa.
-                    </p>
-                </div>
+                <span class="company-detail-status company-status-active">
 
-                <span class="badge rounded-pill px-3 py-2"
-                      style="background:#EAF2F8; color:#173557;">
-                    {{ total_egresados }} egresados
+                    <span class="company-status-dot"
+                          aria-hidden="true"></span>
+
+                    Empresa activa
+
                 </span>
-            </div>
 
-            {% if egresados %}
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle">
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Egresado</th>
-                                <th>Cargo</th>
-                                <th>Tipo de contrato</th>
-                                <th>Fecha de inicio</th>
-                                <th>Situación laboral</th>
-                                <th>Estado de contacto</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            {% for item in egresados %}
-                                <tr>
-                                    <td>{{ forloop.counter }}</td>
-
-                                    <td class="fw-semibold">
-                                        {{ item.egresado }}
-                                    </td>
-
-                                    <td>
-                                        {% if item.experiencia %}
-                                            {{ item.experiencia.cargo }}
-                                        {% else %}
-                                            No registrado
-                                        {% endif %}
-                                    </td>
-
-                                    <td>
-                                        {% if item.experiencia %}
-                                            {{ item.experiencia.get_tipo_contrato_display|default:"No especificado" }}
-                                        {% else %}
-                                            No registrado
-                                        {% endif %}
-                                    </td>
-
-                                    <td>
-                                        {% if item.experiencia %}
-                                            {{ item.experiencia.fecha_inicio|date:"d/m/Y" }}
-                                        {% else %}
-                                            No registrada
-                                        {% endif %}
-                                    </td>
-
-                                    <td>
-                                        {% if item.situacion == "Actualmente trabaja" %}
-                                            <span class="badge bg-success-subtle text-success">
-                                                {{ item.situacion }}
-                                            </span>
-                                        {% elif item.situacion == "Finalizó" %}
-                                            <span class="badge bg-secondary-subtle text-secondary">
-                                                {{ item.situacion }}
-                                            </span>
-                                        {% else %}
-                                            <span class="badge bg-warning-subtle text-warning-emphasis">
-                                                {{ item.situacion }}
-                                            </span>
-                                        {% endif %}
-                                    </td>
-
-                                    <td>
-                                        {% if item.seguimiento %}
-                                            {{ item.seguimiento.get_estado_contacto_display }}
-                                        {% else %}
-                                            No registrado
-                                        {% endif %}
-                                    </td>
-                                </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
             {% else %}
-                <div class="text-center py-4">
-                    <i class="bi bi-people fs-1 text-secondary"></i>
-                    <p class="text-secondary mt-2 mb-0">
-                        Todavía no hay egresados vinculados a esta empresa.
-                    </p>
-                </div>
+
+                <span class="company-detail-status company-status-inactive">
+
+                    <span class="company-status-dot"
+                          aria-hidden="true"></span>
+
+                    Empresa inactiva
+
+                </span>
+
             {% endif %}
 
         </div>
+
+    </section>
+
+    <!-- =============================================
+         INFORMACIÓN GENERAL
+         ============================================= -->
+
+    <div class="row g-4">
+
+        <!-- INFORMACIÓN EMPRESARIAL -->
+
+        <div class="col-12 col-lg-6">
+
+            <section class="company-detail-card"
+                     aria-labelledby="company-general-title">
+
+                <div class="company-detail-card-header">
+
+                    <div class="company-detail-card-icon company-detail-icon-purple">
+
+                        <i class="bi bi-building"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2 id="company-general-title">
+
+                            Información empresarial
+
+                        </h2>
+
+                        <p>
+
+                            Datos de identificación de la empresa.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="company-detail-card-body">
+
+                    <!-- RUC -->
+
+                    <div class="company-data-item">
+
+                        <div class="company-data-icon">
+
+                            <i class="bi bi-credit-card-2-front"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="company-data-content">
+
+                            <span class="company-data-label">
+
+                                RUC
+
+                            </span>
+
+                            <p class="company-data-value">
+
+                                {{ empresa.ruc }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- RAZÓN SOCIAL -->
+
+                    <div class="company-data-item">
+
+                        <div class="company-data-icon">
+
+                            <i class="bi bi-buildings"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="company-data-content">
+
+                            <span class="company-data-label">
+
+                                Razón social
+
+                            </span>
+
+                            <p class="company-data-value">
+
+                                {{ empresa.razon_social }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SECTOR ECONÓMICO -->
+
+                    <div class="company-data-item">
+
+                        <div class="company-data-icon">
+
+                            <i class="bi bi-briefcase"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="company-data-content">
+
+                            <span class="company-data-label">
+
+                                Sector económico
+
+                            </span>
+
+                            <p class="company-data-value">
+
+                                {{ empresa.sector_economico|default:"No especificado" }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- =========================================
+             UBICACIÓN Y ESTADO
+             ========================================= -->
+
+        <div class="col-12 col-lg-6">
+
+            <section class="company-detail-card"
+                     aria-labelledby="company-location-title">
+
+                <div class="company-detail-card-header">
+
+                    <div class="company-detail-card-icon company-detail-icon-blue">
+
+                        <i class="bi bi-geo-alt"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2 id="company-location-title">
+
+                            Ubicación y estado
+
+                        </h2>
+
+                        <p>
+
+                            Dirección y estado del registro empresarial.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="company-detail-card-body">
+
+                    <!-- DIRECCIÓN -->
+
+                    <div class="company-data-item">
+
+                        <div class="company-data-icon">
+
+                            <i class="bi bi-geo-alt"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="company-data-content">
+
+                            <span class="company-data-label">
+
+                                Dirección
+
+                            </span>
+
+                            <p class="company-data-value">
+
+                                {{ empresa.direccion|default:"No registrada" }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ESTADO -->
+
+                    <div class="company-data-item">
+
+                        <div class="company-data-icon">
+
+                            <i class="bi bi-shield-check"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="company-data-content">
+
+                            <span class="company-data-label">
+
+                                Estado de la empresa
+
+                            </span>
+
+                            {% if empresa.estado %}
+
+                                <span class="company-detail-status company-status-active">
+
+                                    <span class="company-status-dot"
+                                          aria-hidden="true"></span>
+
+                                    Activa
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="company-detail-status company-status-inactive">
+
+                                    <span class="company-status-dot"
+                                          aria-hidden="true"></span>
+
+                                    Inactiva
+
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- =========================================
+             INFORMACIÓN DEL REGISTRO
+             ========================================= -->
+
+        <div class="col-12">
+
+            <section class="company-detail-card"
+                     aria-labelledby="company-record-title">
+
+                <div class="company-detail-card-header">
+
+                    <div class="company-detail-card-icon company-detail-icon-yellow">
+
+                        <i class="bi bi-clock-history"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2 id="company-record-title">
+
+                            Información del registro
+
+                        </h2>
+
+                        <p>
+
+                            Fechas de creación y actualización.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="company-detail-card-body">
+
+                    <div class="row g-4">
+
+                        <!-- FECHA DE REGISTRO -->
+
+                        <div class="col-12 col-md-6">
+
+                            <div class="company-record-item">
+
+                                <div class="company-data-icon">
+
+                                    <i class="bi bi-calendar-plus"
+                                       aria-hidden="true"></i>
+
+                                </div>
+
+                                <div class="company-data-content">
+
+                                    <span class="company-data-label">
+
+                                        Fecha de registro
+
+                                    </span>
+
+                                    <p class="company-data-value">
+
+                                        {{ empresa.fecha_registro|date:"d/m/Y H:i" }}
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ÚLTIMA ACTUALIZACIÓN -->
+
+                        <div class="col-12 col-md-6">
+
+                            <div class="company-record-item">
+
+                                <div class="company-data-icon">
+
+                                    <i class="bi bi-arrow-repeat"
+                                       aria-hidden="true"></i>
+
+                                </div>
+
+                                <div class="company-data-content">
+
+                                    <span class="company-data-label">
+
+                                        Última actualización
+
+                                    </span>
+
+                                    <p class="company-data-value">
+
+                                        {{ empresa.fecha_actualizacion|date:"d/m/Y H:i" }}
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
     </div>
 
+    <!-- =============================================
+         EGRESADOS VINCULADOS
+         ============================================= -->
 
+    <section class="company-graduates-card"
+             aria-labelledby="company-graduates-title">
+
+        <div class="company-graduates-header">
+
+            <div class="company-graduates-heading">
+
+                <div class="company-detail-card-icon company-detail-icon-green">
+
+                    <i class="bi bi-people"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="company-graduates-title">
+
+                        Egresados vinculados
+
+                    </h2>
+
+                    <p>
+
+                        Información laboral de los egresados
+                        relacionados con esta empresa.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- CONTADOR ORIGINAL -->
+
+            <span class="company-graduates-count">
+
+                <i class="bi bi-people"
+                   aria-hidden="true"></i>
+
+                {{ total_egresados }} egresados
+
+            </span>
+
+        </div>
+
+        <!-- =========================================
+             TABLA ORIGINAL DE EGRESADOS
+             ========================================= -->
+
+        {% if egresados %}
+
+            <div class="company-graduates-table-wrapper">
+
+                <table class="table align-middle company-graduates-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">#</th>
+
+                            <th scope="col">Egresado</th>
+
+                            <th scope="col">Cargo</th>
+
+                            <th scope="col">Tipo de contrato</th>
+
+                            <th scope="col">Fecha de inicio</th>
+
+                            <th scope="col">Situación laboral</th>
+
+                            <th scope="col">Estado de contacto</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in egresados %}
+
+                            <tr>
+
+                                <!-- NUMERACIÓN -->
+
+                                <td>
+
+                                    <span class="company-graduate-number">
+
+                                        {{ forloop.counter }}
+
+                                    </span>
+
+                                </td>
+
+                                <!-- EGRESADO -->
+
+                                <td>
+
+                                    <div class="company-graduate-identity">
+
+                                        <div class="company-graduate-avatar">
+
+                                            <i class="bi bi-person"
+                                               aria-hidden="true"></i>
+
+                                        </div>
+
+                                        <span class="company-graduate-name">
+
+                                            {{ item.egresado }}
+
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- CARGO -->
+
+                                <td>
+
+                                    <span class="company-graduate-text">
+
+                                        {% if item.experiencia %}
+
+                                            {{ item.experiencia.cargo }}
+
+                                        {% else %}
+
+                                            No registrado
+
+                                        {% endif %}
+
+                                    </span>
+
+                                </td>
+
+                                <!-- TIPO DE CONTRATO -->
+
+                                <td>
+
+                                    <span class="company-graduate-text">
+
+                                        {% if item.experiencia %}
+
+                                            {{ item.experiencia.get_tipo_contrato_display|default:"No especificado" }}
+
+                                        {% else %}
+
+                                            No registrado
+
+                                        {% endif %}
+
+                                    </span>
+
+                                </td>
+
+                                <!-- FECHA DE INICIO -->
+
+                                <td>
+
+                                    <span class="company-graduate-date">
+
+                                        {% if item.experiencia %}
+
+                                            {{ item.experiencia.fecha_inicio|date:"d/m/Y" }}
+
+                                        {% else %}
+
+                                            No registrada
+
+                                        {% endif %}
+
+                                    </span>
+
+                                </td>
+
+                                <!-- SITUACIÓN LABORAL -->
+
+                                <td>
+
+                                    {% if item.situacion == "Actualmente trabaja" %}
+
+                                        <span class="company-detail-status company-status-active">
+
+                                            <span class="company-status-dot"
+                                                  aria-hidden="true"></span>
+
+                                            {{ item.situacion }}
+
+                                        </span>
+
+                                    {% elif item.situacion == "Finalizó" %}
+
+                                        <span class="company-detail-status company-status-finished">
+
+                                            <span class="company-status-dot"
+                                                  aria-hidden="true"></span>
+
+                                            {{ item.situacion }}
+
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="company-detail-status company-status-pending">
+
+                                            <span class="company-status-dot"
+                                                  aria-hidden="true"></span>
+
+                                            {{ item.situacion }}
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- ESTADO DE CONTACTO -->
+
+                                <td>
+
+                                    <span class="company-graduate-text">
+
+                                        {% if item.seguimiento %}
+
+                                            {{ item.seguimiento.get_estado_contacto_display }}
+
+                                        {% else %}
+
+                                            No registrado
+
+                                        {% endif %}
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <!-- =====================================
+                 ESTADO SIN EGRESADOS VINCULADOS
+                 ===================================== -->
+
+            <div class="company-graduates-empty">
+
+                <div class="company-graduates-empty-icon">
+
+                    <i class="bi bi-people"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <h3>
+
+                    Sin egresados vinculados
+
+                </h3>
+
+                <p>
+
+                    Todavía no hay egresados vinculados
+                    a esta empresa.
+
+                </p>
+
+            </div>
+
+        {% endif %}
+
+        <!-- PIE INFORMATIVO -->
+
+        <div class="company-graduates-footer">
+
+            <i class="bi bi-info-circle"
+               aria-hidden="true"></i>
+
+            <span>
+
+                Información laboral y de seguimiento
+                de los egresados relacionados con esta empresa.
+
+            </span>
+
+        </div>
+
+    </section>
 
 </div>
+
 {% endblock %}

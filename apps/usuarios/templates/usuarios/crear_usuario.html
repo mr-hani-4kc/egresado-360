@@ -1,93 +1,1039 @@
-
 {% extends 'base.html' %}
 
-{% block content %}
-<div class="container-fluid">
+{% block title %}Crear usuario | Egresado 360{% endblock %}
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h3 class="fw-bold">Crear usuario</h3>
-            <p class="text-muted mb-0">
-                Registra una cuenta de acceso y vincúlala con un egresado.
-            </p>
-        </div>
+{% block content %}
+
+<style>
+
+    /* =============================================
+       CREAR USUARIO - EGRESADO 360
+       ============================================= */
+
+    .user-form-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* ENCABEZADO PRINCIPAL */
+
+    .user-form-heading {
+        margin-bottom: 26px;
+    }
+
+    .user-form-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #69738A;
+        font-size: 13px;
+        margin-bottom: 18px;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .user-form-back i {
+        font-size: 16px;
+    }
+
+    .user-form-back:hover {
+        color: #5063DF;
+    }
+
+    .user-form-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .user-form-heading p {
+        color: #69738A;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       TARJETAS DEL FORMULARIO
+       ============================================= */
+
+    .user-form-section {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        margin-bottom: 23px;
+        overflow: hidden;
+    }
+
+    .user-section-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 23px 26px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .user-section-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .user-icon-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .user-icon-yellow {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    .user-icon-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .user-section-header h2 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .user-section-header p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .user-section-body {
+        padding: 26px;
+    }
+
+    /* =============================================
+       CAMPOS DEL FORMULARIO
+       ============================================= */
+
+    .user-form-field {
+        min-width: 0;
+    }
+
+    .user-form-field .form-label {
+        display: inline-block;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 9px;
+    }
+
+    .user-form-required {
+        color: #B84D5C;
+        margin-left: 3px;
+    }
+
+    .user-form-field input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+    .user-form-field select,
+    .user-form-field textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 11px 14px;
+        background-color: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #192437;
+        font-family: 'Manrope', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.6;
+        transition: border-color .2s ease,
+                    box-shadow .2s ease;
+    }
+
+    .user-form-field select {
+        padding-right: 36px;
+    }
+
+    .user-form-field input::placeholder {
+        color: #87909F;
+        font-size: 12px;
+    }
+
+    .user-form-field input:focus,
+    .user-form-field select:focus,
+    .user-form-field textarea:focus {
+        outline: none;
+        border-color: #6860EF;
+        box-shadow: 0 0 0 3px rgba(104, 96, 239, .09);
+    }
+
+    .user-form-field input:disabled,
+    .user-form-field select:disabled {
+        background-color: #F3F2F7;
+        color: #69738A;
+        cursor: not-allowed;
+    }
+
+    .user-form-field input[readonly] {
+        background-color: #F7F6FC;
+    }
+
+    /* =============================================
+       TEXTOS DE AYUDA
+       ============================================= */
+
+    .user-field-help {
+        color: #69738A;
+        font-size: 11px;
+        line-height: 1.8;
+        margin-top: 8px;
+    }
+
+    .user-field-help ul {
+        padding-left: 17px;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       ERRORES Y VALIDACIONES
+       ============================================= */
+
+    .user-error-summary {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 18px 20px;
+        margin-bottom: 24px;
+        background: #FCE3E7;
+        border: 1px solid #F4CDD5;
+        border-radius: 13px;
+        color: #A53C51;
+    }
+
+    .user-error-summary > i {
+        font-size: 21px;
+        flex-shrink: 0;
+    }
+
+    .user-error-summary h2 {
+        color: #A53C51;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 7px;
+    }
+
+    .user-error-summary p {
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .user-error-summary .errorlist {
+        padding-left: 17px;
+        margin-top: 8px;
+        margin-bottom: 0;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .user-form-field.has-error input,
+    .user-form-field.has-error select {
+        border-color: #D95C5C;
+    }
+
+    .user-field-error {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        color: #A53C51;
+        font-size: 11px;
+        line-height: 1.7;
+        margin-top: 7px;
+    }
+
+    .user-field-error i {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    /* =============================================
+       NOTAS INFORMATIVAS
+       ============================================= */
+
+    .user-form-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px 18px;
+        margin-top: 23px;
+        background: #F5F4FC;
+        border: 1px solid #EAE6F9;
+        border-radius: 11px;
+    }
+
+    .user-form-note > i {
+        color: #6860EF;
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .user-form-note h3 {
+        color: #5063DF;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    .user-form-note p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .user-security-note {
+        background: #FFF8E9;
+        border-color: #F5E7C9;
+    }
+
+    .user-security-note > i,
+    .user-security-note h3 {
+        color: #805817;
+    }
+
+    /* =============================================
+       ACCIONES DEL FORMULARIO
+       ============================================= */
+
+    .user-form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 17px;
+        margin: 27px 0;
+    }
+
+    .user-required-note {
+        color: #69738A;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .user-required-note span {
+        color: #B84D5C;
+    }
+
+    .user-form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 11px;
+    }
+
+    .user-form-cancel,
+    .user-form-save {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 21px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .user-form-cancel {
+        background: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        color: #69738A;
+        transition: .2s ease;
+    }
+
+    .user-form-cancel:hover {
+        background: #F0EDFC;
+        border-color: #D6D2F0;
+        color: #5063DF;
+    }
+
+    .user-form-save i,
+    .user-form-cancel i {
+        font-size: 16px;
+    }
+
+    .user-form-back:focus-visible,
+    .user-form-cancel:focus-visible,
+    .user-form-save:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 3px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .user-form-heading h1 {
+            font-size: 23px;
+        }
+
+        .user-section-header {
+            padding: 19px;
+        }
+
+        .user-section-body {
+            padding: 20px;
+        }
+
+        .user-section-header h2 {
+            font-size: 16px;
+        }
+
+        .user-section-icon {
+            width: 41px;
+            height: 41px;
+            min-width: 41px;
+            font-size: 19px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .user-form-section {
+            border-radius: 14px;
+        }
+
+        .user-section-header {
+            padding: 16px;
+            gap: 10px;
+        }
+
+        .user-section-body {
+            padding: 17px;
+        }
+
+        .user-form-note {
+            padding: 13px;
+        }
+
+        .user-form-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .user-form-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .user-form-cancel,
+        .user-form-save {
+            width: 100%;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .user-form-page *,
+        .user-form-page *::before,
+        .user-form-page *::after {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="user-form-page">
+
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
+
+    <div class="user-form-heading">
 
         <a href="{% url 'usuarios:listar_usuarios' %}"
-           class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left"></i> Volver
+           class="user-form-back">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver a usuarios
+
         </a>
+
+        <h1>Crear usuario</h1>
+
+        <p>
+            Registra una cuenta de acceso y
+            vincúlala con un egresado.
+        </p>
+
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-4">
+    <!-- =============================================
+         FORMULARIO ORIGINAL DE DJANGO
+         ============================================= -->
 
-            <form method="POST">
-                {% csrf_token %}
+    <form method="POST">
 
-                {% if form.errors %}
-                    <div class="alert alert-danger">
-                        {{ form.errors }}
+        {% csrf_token %}
+
+        <!-- CAMPOS OCULTOS -->
+
+        {% for field in form.hidden_fields %}
+            {{ field }}
+        {% endfor %}
+
+        <!-- ERRORES GENERALES -->
+
+        {% if form.errors %}
+
+            <div class="user-error-summary"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <h2>Revisa la información ingresada</h2>
+
+                    <p>
+                        Hay información que necesita
+                        corregirse antes de registrar
+                        el usuario.
+                    </p>
+
+                    {{ form.non_field_errors }}
+
+                    {% for field in form.hidden_fields %}
+
+                        {% for error in field.errors %}
+
+                            <div class="user-field-error">
+
+                                {{ field.label }}: {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+        <!-- =========================================
+             INFORMACIÓN PERSONAL
+             ========================================= -->
+
+        <section class="user-form-section"
+                 aria-labelledby="user-personal-title">
+
+            <div class="user-section-header">
+
+                <div class="user-section-icon user-icon-purple">
+
+                    <i class="bi bi-person-vcard"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="user-personal-title">
+
+                        Información personal
+
+                    </h2>
+
+                    <p>
+
+                        Registra los datos de
+                        identificación del usuario.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="user-section-body">
+
+                <div class="row g-4">
+
+                    <!-- NOMBRES Y APELLIDOS -->
+
+                    {% for field in form.visible_fields %}
+
+                        {% if field.name == 'first_name' or field.name == 'last_name' %}
+
+                            <div class="col-12 col-md-6 user-form-field {% if field.errors %}has-error{% endif %}">
+
+                                <label class="form-label"
+                                       for="{{ field.id_for_label }}">
+
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+
+                                        <span class="user-form-required"
+                                              aria-hidden="true">*</span>
+
+                                    {% endif %}
+
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.help_text %}
+
+                                    <div class="user-field-help"
+                                         id="{{ field.auto_id }}_helptext">
+
+                                        {{ field.help_text }}
+
+                                    </div>
+
+                                {% endif %}
+
+                                {% if field.errors %}
+
+                                    <div id="{{ field.auto_id }}_error">
+
+                                        {% for error in field.errors %}
+
+                                            <div class="user-field-error">
+
+                                                <i class="bi bi-exclamation-circle"
+                                                   aria-hidden="true"></i>
+
+                                                <span>{{ error }}</span>
+
+                                            </div>
+
+                                        {% endfor %}
+
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                    <!-- CORREO ELECTRÓNICO -->
+
+                    <div class="col-12 user-form-field {% if form.email.errors %}has-error{% endif %}">
+
+                        <label class="form-label"
+                               for="{{ form.email.id_for_label }}">
+
+                            {{ form.email.label }}
+
+                            {% if form.email.field.required %}
+
+                                <span class="user-form-required"
+                                      aria-hidden="true">*</span>
+
+                            {% endif %}
+
+                        </label>
+
+                        {{ form.email }}
+
+                        {% if form.email.help_text %}
+
+                            <div class="user-field-help"
+                                 id="{{ form.email.auto_id }}_helptext">
+
+                                {{ form.email.help_text }}
+
+                            </div>
+
+                        {% endif %}
+
+                        {% if form.email.errors %}
+
+                            <div id="{{ form.email.auto_id }}_error">
+
+                                {% for error in form.email.errors %}
+
+                                    <div class="user-field-error">
+
+                                        <i class="bi bi-exclamation-circle"
+                                           aria-hidden="true"></i>
+
+                                        <span>{{ error }}</span>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
+
                     </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             CREDENCIALES DE ACCESO
+             ========================================= -->
+
+        <section class="user-form-section"
+                 aria-labelledby="user-credentials-title">
+
+            <div class="user-section-header">
+
+                <div class="user-section-icon user-icon-yellow">
+
+                    <i class="bi bi-shield-lock"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="user-credentials-title">
+
+                        Credenciales de acceso
+
+                    </h2>
+
+                    <p>
+
+                        Define los datos que utilizará
+                        el usuario para iniciar sesión.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="user-section-body">
+
+                <div class="row g-4">
+
+                    <!-- USUARIO Y CONTRASEÑA -->
+
+                    {% for field in form.visible_fields %}
+
+                        {% if field.name == 'username' or field.name == 'password' %}
+
+                            <div class="col-12 col-md-6 user-form-field {% if field.errors %}has-error{% endif %}">
+
+                                <label class="form-label"
+                                       for="{{ field.id_for_label }}">
+
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+
+                                        <span class="user-form-required"
+                                              aria-hidden="true">*</span>
+
+                                    {% endif %}
+
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.help_text %}
+
+                                    <div class="user-field-help"
+                                         id="{{ field.auto_id }}_helptext">
+
+                                        {{ field.help_text }}
+
+                                    </div>
+
+                                {% endif %}
+
+                                {% if field.errors %}
+
+                                    <div id="{{ field.auto_id }}_error">
+
+                                        {% for error in field.errors %}
+
+                                            <div class="user-field-error">
+
+                                                <i class="bi bi-exclamation-circle"
+                                                   aria-hidden="true"></i>
+
+                                                <span>{{ error }}</span>
+
+                                            </div>
+
+                                        {% endfor %}
+
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- ORIENTACIÓN DE SEGURIDAD -->
+
+                <div class="user-form-note user-security-note">
+
+                    <i class="bi bi-shield-check"
+                       aria-hidden="true"></i>
+
+                    <div>
+
+                        <h3>Seguridad de la cuenta</h3>
+
+                        <p>
+
+                            Utiliza una contraseña segura
+                            y evita compartir las credenciales
+                            de acceso por medios públicos
+                            o no autorizados.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             VINCULACIÓN DEL EGRESADO
+             ========================================= -->
+
+        <section class="user-form-section"
+                 aria-labelledby="user-profile-title">
+
+            <div class="user-section-header">
+
+                <div class="user-section-icon user-icon-blue">
+
+                    <i class="bi bi-mortarboard"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="user-profile-title">
+
+                        Vincular perfil de egresado
+
+                    </h2>
+
+                    <p>
+
+                        Asocia la cuenta con el registro
+                        institucional correspondiente.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="user-section-body">
+
+                <!-- CAMPO ORIGINAL EGRESADO -->
+
+                <div class="user-form-field {% if form.egresado.errors %}has-error{% endif %}">
+
+                    <label class="form-label"
+                           for="{{ form.egresado.id_for_label }}">
+
+                        {{ form.egresado.label }}
+
+                        {% if form.egresado.field.required %}
+
+                            <span class="user-form-required"
+                                  aria-hidden="true">*</span>
+
+                        {% endif %}
+
+                    </label>
+
+                    {{ form.egresado }}
+
+                    {% if form.egresado.help_text %}
+
+                        <div class="user-field-help"
+                             id="{{ form.egresado.auto_id }}_helptext">
+
+                            {{ form.egresado.help_text }}
+
+                        </div>
+
+                    {% endif %}
+
+                    {% if form.egresado.errors %}
+
+                        <div id="{{ form.egresado.auto_id }}_error">
+
+                            {% for error in form.egresado.errors %}
+
+                                <div class="user-field-error">
+
+                                    <i class="bi bi-exclamation-circle"
+                                       aria-hidden="true"></i>
+
+                                    <span>{{ error }}</span>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- NOTA INFORMATIVA -->
+
+                <div class="user-form-note">
+
+                    <i class="bi bi-info-circle"
+                       aria-hidden="true"></i>
+
+                    <div>
+
+                        <h3>Vinculación institucional</h3>
+
+                        <p>
+
+                            Verifica que el egresado
+                            seleccionado corresponda
+                            a la persona que utilizará
+                            esta cuenta de acceso.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ERRORES DE OTROS CAMPOS, SI EXISTEN -->
+
+        {% for field in form.visible_fields %}
+
+            {% if field.name != 'username' and field.name != 'password' and field.name != 'email' and field.name != 'first_name' and field.name != 'last_name' and field.name != 'egresado' %}
+
+                {% if field.errors %}
+
+                    <div class="user-error-summary"
+                         role="alert">
+
+                        <i class="bi bi-exclamation-circle"
+                           aria-hidden="true"></i>
+
+                        <div>
+
+                            <h2>{{ field.label }}</h2>
+
+                            {{ field.errors }}
+
+                        </div>
+
+                    </div>
+
                 {% endif %}
 
-                <h5 class="fw-bold mb-3">Datos de la cuenta</h5>
+            {% endif %}
 
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label fw-semibold">
-                            {{ form.username.label }}
-                        </label>
-                        {{ form.username }}
-                    </div>
+        {% endfor %}
 
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label fw-semibold">
-                            {{ form.email.label }}
-                        </label>
-                        {{ form.email }}
-                    </div>
+        <!-- =========================================
+             ACCIONES DEL FORMULARIO
+             ========================================= -->
 
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label fw-semibold">
-                            {{ form.first_name.label }}
-                        </label>
-                        {{ form.first_name }}
-                    </div>
+        <div class="user-form-footer">
 
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label fw-semibold">
-                            {{ form.last_name.label }}
-                        </label>
-                        {{ form.last_name }}
-                    </div>
+            <p class="user-required-note">
 
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label fw-semibold">
-                            {{ form.password.label }}
-                        </label>
-                        {{ form.password }}
-                    </div>
-                </div>
+                Los campos marcados con
+                <span>*</span>
+                son obligatorios.
 
-                <hr>
+            </p>
 
-                <h5 class="fw-bold mb-3">Vincular perfil de egresado</h5>
+            <div class="user-form-actions">
 
-                <div class="mb-4">
-                    <label class="form-label fw-semibold">
-                        {{ form.egresado.label }}
-                    </label>
-                    {{ form.egresado }}
-                </div>
+                <!-- CANCELAR -->
 
-                <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-person-check me-1"></i>
+                <a href="{% url 'usuarios:listar_usuarios' %}"
+                   class="user-form-cancel">
+
+                    <i class="bi bi-x-lg"
+                       aria-hidden="true"></i>
+
+                    Cancelar
+
+                </a>
+
+                <!-- REGISTRAR USUARIO -->
+
+                <button type="submit"
+                        class="btn btn-primary user-form-save">
+
+                    <i class="bi bi-person-check"
+                       aria-hidden="true"></i>
+
                     Registrar usuario
+
                 </button>
 
-            </form>
+            </div>
+
         </div>
-    </div>
+
+    </form>
 
 </div>
+
 {% endblock %}

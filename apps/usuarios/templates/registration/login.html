@@ -1,203 +1,1450 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Iniciar sesión | Egresado 360</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- BOOTSTRAP -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- BOOTSTRAP ICONS -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- TIPOGRAFÍA MANROPE -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&display=swap"
+          rel="stylesheet">
 
     <style>
+
+        /* =============================================
+           IDENTIDAD VISUAL - EGRESADO 360
+           ============================================= */
+
         :root {
-            --primary: #102747;
-            --secondary: #173557;
-            --light-blue: #B9DCF2;
-            --background: #F4F7FB;
-            --gold: #D9A441;
+
+            --primary: #5063DF;
+            --secondary: #6860EF;
+
+            --background: #F5F4FC;
+            --white: #FFFFFF;
+            --lavender: #E5E1FA;
+
+            --text-primary: #192437;
+            --text-secondary: #69738A;
+            --text-muted: #87909F;
+
+            --border-color: #E0DEEA;
+
+            --error-background: #FCE3E7;
+            --error-color: #A53C51;
+
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
+
             min-height: 100vh;
-            background: var(--background);
+            min-height: 100dvh;
+
+            margin: 0;
+            padding: 32px;
+
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: Arial, sans-serif;
+
+            background: var(--background);
+
+            font-family: 'Manrope', Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+
+            color: var(--text-primary);
+
+            -webkit-font-smoothing: antialiased;
+
         }
+
+        /* =============================================
+           CONTENEDOR PRINCIPAL
+           ============================================= */
 
         .login-container {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
             width: 100%;
-            max-width: 950px;
-            min-height: 540px;
-            background: white;
-            border-radius: 20px;
+            max-width: 1120px;
+            min-height: 640px;
+
+            background: var(--white);
+
+            border: 1px solid #E8E6F0;
+            border-radius: 24px;
+
             overflow: hidden;
-            box-shadow: 0 12px 40px rgba(16,39,71,.12);
+
+            box-shadow: 0 15px 55px
+                        rgba(47, 39, 100, .07);
+
         }
 
-        .login-info {
-            background: linear-gradient(145deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 55px 40px;
+        /* =============================================
+           COLUMNA DEL FORMULARIO
+           ============================================= */
+
+        .login-form-panel {
+
             display: flex;
             flex-direction: column;
-            justify-content: center;
+
+            padding: 36px 48px;
+
+            min-width: 0;
+
         }
 
-        .brand-icon {
-            width: 65px;
-            height: 65px;
-            background: rgba(185,220,242,.15);
-            border: 1px solid rgba(255,255,255,.25);
-            border-radius: 18px;
+        /* LOGOTIPO */
+
+        .login-brand {
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+        }
+
+        .login-brand-icon {
+
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 30px;
-            margin-bottom: 25px;
+
+            width: 47px;
+            height: 47px;
+            min-width: 47px;
+
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--secondary)
+            );
+
+            color: var(--white);
+
+            border-radius: 13px;
+
+            font-size: 25px;
+
         }
 
-        .login-form {
-            padding: 55px 45px;
+        .login-brand-name {
+
+            color: var(--text-primary);
+
+            font-size: 18px;
+            font-weight: 500;
+
+            letter-spacing: -.5px;
+
+            margin: 0 0 3px;
+
+        }
+
+        .login-brand-institution {
+
+            color: var(--text-secondary);
+
+            font-size: 11px;
+            font-weight: 400;
+
+            margin: 0;
+
+        }
+
+        /* =============================================
+           CONTENIDO DEL FORMULARIO
+           ============================================= */
+
+        .login-form-content {
+
             display: flex;
             flex-direction: column;
             justify-content: center;
+
+            flex: 1;
+
+            width: 100%;
+            max-width: 390px;
+
+            margin: 0 auto;
+            padding: 40px 0;
+
         }
 
-        .form-control {
-            padding: 13px;
-            border-radius: 10px;
+        .login-heading {
+
+            margin-bottom: 28px;
+
         }
 
-        .form-control:focus {
+        .login-heading-label {
+
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            margin-bottom: 14px;
+
+            color: var(--primary);
+
+            font-size: 12px;
+            font-weight: 500;
+
+        }
+
+        .login-heading-label i {
+
+            font-size: 16px;
+
+        }
+
+        .login-heading h1 {
+
+            color: var(--text-primary);
+
+            font-size: 30px;
+            font-weight: 500;
+
+            letter-spacing: -.9px;
+
+            line-height: 1.4;
+
+            margin: 0 0 12px;
+
+        }
+
+        .login-heading p {
+
+            color: var(--text-secondary);
+
+            font-size: 13px;
+            font-weight: 400;
+
+            line-height: 1.8;
+
+            margin: 0;
+
+        }
+
+        /* =============================================
+           CAMPOS DEL FORMULARIO
+           ============================================= */
+
+        .login-field {
+
+            margin-bottom: 22px;
+
+        }
+
+        .login-field label {
+
+            display: block;
+
+            color: var(--text-primary);
+
+            font-size: 13px;
+            font-weight: 500;
+
+            margin-bottom: 9px;
+
+        }
+
+        .login-input-wrapper {
+
+            position: relative;
+
+            display: flex;
+            align-items: center;
+
+        }
+
+        .login-input-icon {
+
+            position: absolute;
+
+            top: 50%;
+            left: 15px;
+
+            transform: translateY(-50%);
+
+            color: var(--text-muted);
+
+            font-size: 17px;
+
+            pointer-events: none;
+
+        }
+
+        .login-input {
+
+            display: block;
+
+            width: 100%;
+            min-height: 49px;
+
+            padding: 13px 15px 13px 44px;
+
+            background: var(--white);
+
+            border: 1px solid var(--border-color);
+            border-radius: 11px;
+
+            color: var(--text-primary);
+
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 400;
+
+            line-height: 1.6;
+
+            transition:
+                border-color .2s ease,
+                box-shadow .2s ease;
+
+        }
+
+        .login-input::placeholder {
+
+            color: var(--text-muted);
+
+            font-size: 12px;
+            font-weight: 400;
+
+        }
+
+        .login-input:focus {
+
+            outline: none;
+
             border-color: var(--secondary);
-            box-shadow: 0 0 0 3px rgba(23,53,87,.10);
+
+            box-shadow: 0 0 0 3px
+                        rgba(104, 96, 239, .09);
+
         }
 
-        .btn-login {
-            background: var(--primary);
-            color: white;
-            padding: 13px;
-            border-radius: 10px;
-            font-weight: bold;
+        .login-input-wrapper:focus-within
+        .login-input-icon {
+
+            color: var(--secondary);
+
+        }
+
+        .login-password-input {
+
+            padding-right: 48px;
+
+        }
+
+        /* =============================================
+           MOSTRAR U OCULTAR CONTRASEÑA
+           ============================================= */
+
+        .login-password-toggle {
+
+            position: absolute;
+
+            top: 50%;
+            right: 8px;
+
+            transform: translateY(-50%);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 34px;
+            height: 34px;
+
+            padding: 0;
+
+            background: transparent;
+
             border: none;
+            border-radius: 7px;
+
+            color: var(--text-muted);
+
+            font-size: 17px;
+
+            cursor: pointer;
+
+            transition:
+                color .2s ease,
+                background-color .2s ease;
+
         }
 
-        .btn-login:hover {
-            background: var(--secondary);
-            color: white;
+        .login-password-toggle[hidden] {
+
+            display: none;
+
         }
 
-        .gold-line {
-            width: 55px;
-            height: 4px;
-            background: var(--gold);
-            border-radius: 5px;
-            margin: 18px 0;
+        .login-password-toggle:hover {
+
+            background: var(--background);
+
+            color: var(--primary);
+
         }
 
-        @media(max-width: 768px) {
-            .login-info {
-                padding: 35px 25px;
+        .login-password-toggle:focus-visible {
+
+            outline: 2px solid var(--primary);
+
+            outline-offset: 2px;
+
+        }
+
+        /* =============================================
+           MENSAJES DE ERROR
+           ============================================= */
+
+        .login-error {
+
+            display: flex;
+            align-items: flex-start;
+
+            gap: 11px;
+
+            padding: 15px 16px;
+
+            margin-bottom: 23px;
+
+            background: var(--error-background);
+
+            border: 1px solid #F4CDD5;
+
+            border-radius: 11px;
+
+            color: var(--error-color);
+
+        }
+
+        .login-error > i {
+
+            flex-shrink: 0;
+
+            font-size: 19px;
+
+        }
+
+        .login-error h2 {
+
+            font-size: 13px;
+            font-weight: 500;
+
+            margin-bottom: 5px;
+
+        }
+
+        .login-error p {
+
+            font-size: 12px;
+            font-weight: 400;
+
+            line-height: 1.8;
+
+            margin: 0;
+
+        }
+
+        /* =============================================
+           BOTÓN INICIAR SESIÓN
+           ============================================= */
+
+        .login-submit {
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 10px;
+
+            width: 100%;
+            min-height: 49px;
+
+            padding: 13px 20px;
+
+            margin-top: 7px;
+
+            background: var(--primary);
+
+            border: 1px solid var(--primary);
+            border-radius: 11px;
+
+            color: var(--white);
+
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+
+            cursor: pointer;
+
+            transition:
+                background-color .2s ease,
+                border-color .2s ease,
+                box-shadow .2s ease;
+
+        }
+
+        .login-submit i {
+
+            font-size: 17px;
+
+        }
+
+        .login-submit:hover {
+
+            background: #4356CE;
+
+            border-color: #4356CE;
+
+            color: var(--white);
+
+            box-shadow: 0 4px 15px
+                        rgba(80, 99, 223, .18);
+
+        }
+
+        .login-submit:focus-visible {
+
+            outline: 2px solid var(--secondary);
+
+            outline-offset: 4px;
+
+        }
+
+        /* =============================================
+           ACCESO INSTITUCIONAL
+           ============================================= */
+
+        .login-access-note {
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            margin-top: 22px;
+
+            color: var(--text-secondary);
+
+            font-size: 11px;
+            font-weight: 400;
+
+        }
+
+        .login-access-note i {
+
+            color: var(--primary);
+
+            font-size: 16px;
+
+        }
+
+        /* =============================================
+           PIE DEL FORMULARIO
+           ============================================= */
+
+        .login-footer {
+
+            padding-top: 19px;
+
+            border-top: 1px solid #EFEDF5;
+
+            color: var(--text-muted);
+
+            font-size: 11px;
+
+            line-height: 1.8;
+
+            text-align: center;
+
+        }
+
+        .login-footer p {
+
+            margin: 0;
+
+        }
+
+        /* =============================================
+           COLUMNA INSTITUCIONAL
+           ============================================= */
+
+        .login-info-panel {
+
+            position: relative;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            gap: 20px;
+
+            min-width: 0;
+
+            margin: 12px;
+            padding: 34px;
+
+            background: linear-gradient(
+                145deg,
+                #5063DF 0%,
+                #6860EF 100%
+            );
+
+            border-radius: 19px;
+
+            color: var(--white);
+
+            overflow: hidden;
+
+            isolation: isolate;
+
+        }
+
+        /* ELEMENTOS DECORATIVOS */
+
+        .login-info-panel::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: -150px;
+            right: -140px;
+
+            width: 390px;
+            height: 390px;
+
+            border: 1px solid
+                    rgba(255, 255, 255, .16);
+
+            border-radius: 50%;
+
+            z-index: -1;
+
+        }
+
+        .login-info-panel::after {
+
+            content: "";
+
+            position: absolute;
+
+            bottom: -180px;
+            left: -150px;
+
+            width: 410px;
+            height: 410px;
+
+            background: rgba(255, 255, 255, .045);
+
+            border-radius: 50%;
+
+            z-index: -1;
+
+        }
+
+        .login-info-ring {
+
+            position: absolute;
+
+            top: 40px;
+            right: 40px;
+
+            width: 240px;
+            height: 240px;
+
+            border: 1px solid
+                    rgba(255, 255, 255, .10);
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            z-index: -1;
+
+        }
+
+        /* =============================================
+           ETIQUETA INSTITUCIONAL
+           ============================================= */
+
+        .login-info-label {
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 8px 13px;
+
+            background: rgba(255, 255, 255, .13);
+
+            border: 1px solid
+                    rgba(255, 255, 255, .19);
+
+            border-radius: 8px;
+
+            color: var(--white);
+
+            font-size: 11px;
+            font-weight: 400;
+
+        }
+
+        .login-info-label i {
+
+            font-size: 15px;
+
+        }
+
+        /* =============================================
+           ILUSTRACIÓN DE BIENVENIDA
+           ============================================= */
+
+        .login-illustration {
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 100%;
+
+            min-height: 220px;
+
+            margin: 3px auto;
+
+        }
+
+        .login-illustration img {
+
+            display: block;
+
+            width: 100%;
+            max-width: 410px;
+
+            height: auto;
+            max-height: 300px;
+
+            object-fit: contain;
+
+            -webkit-mask-image: linear-gradient(
+                to right,
+                transparent,
+                #000 12%,
+                #000 88%,
+                transparent
+            );
+
+            mask-image: linear-gradient(
+                to right,
+                transparent,
+                #000 12%,
+                #000 88%,
+                transparent
+            );
+
+        }
+
+        /* =============================================
+           MENSAJE INSTITUCIONAL
+           ============================================= */
+
+        .login-info-content {
+
+            position: relative;
+
+            width: 100%;
+            max-width: 380px;
+
+            text-align: center;
+
+        }
+
+        .login-info-content h2 {
+
+            color: var(--white);
+
+            font-size: 30px;
+            font-weight: 500;
+
+            line-height: 1.4;
+
+            letter-spacing: -.8px;
+
+            margin: 0 0 15px;
+
+        }
+
+        .login-info-content p {
+
+            color: rgba(255, 255, 255, .9);
+
+            font-size: 13px;
+            font-weight: 400;
+
+            line-height: 1.9;
+
+            margin: 0;
+
+        }
+
+        .login-info-divider {
+
+            width: 45px;
+            height: 3px;
+
+            margin: 2px auto;
+
+            background: #F5DF96;
+
+            border-radius: 4px;
+
+        }
+
+        .login-info-institution {
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            color: rgba(255, 255, 255, .88);
+
+            font-size: 11px;
+
+            text-align: center;
+
+        }
+
+        .login-info-institution i {
+
+            font-size: 17px;
+
+        }
+
+        /* =============================================
+           DISEÑO RESPONSIVE - TABLETS
+           ============================================= */
+
+        @media (max-width: 991px) {
+
+            body {
+
+                padding: 24px;
+
             }
-            .login-form {
-                padding: 35px 25px;
+
+            .login-container {
+
+                min-height: 600px;
+
             }
+
+            .login-form-panel {
+
+                padding: 30px;
+
+            }
+
+            .login-info-panel {
+
+                padding: 25px;
+
+            }
+
+            .login-heading h1 {
+
+                font-size: 26px;
+
+            }
+
+            .login-info-content h2 {
+
+                font-size: 26px;
+
+            }
+
+            .login-illustration {
+
+                min-height: 190px;
+
+            }
+
         }
+
+        /* =============================================
+           DISEÑO RESPONSIVE - CELULARES
+           ============================================= */
+
+        @media (max-width: 767px) {
+
+            body {
+
+                padding: 20px;
+
+            }
+
+            .login-container {
+
+                grid-template-columns: 1fr;
+
+                max-width: 480px;
+
+                min-height: auto;
+
+                border-radius: 19px;
+
+            }
+
+            .login-form-panel {
+
+                padding: 30px;
+
+            }
+
+            .login-form-content {
+
+                padding: 37px 0;
+
+            }
+
+            .login-info-panel {
+
+                display: none;
+
+            }
+
+            .login-heading {
+
+                margin-bottom: 24px;
+
+            }
+
+            .login-heading h1 {
+
+                font-size: 27px;
+
+            }
+
+        }
+
+        @media (max-width: 400px) {
+
+            body {
+
+                padding: 14px;
+
+            }
+
+            .login-form-panel {
+
+                padding: 23px;
+
+            }
+
+            .login-brand-icon {
+
+                width: 43px;
+                height: 43px;
+                min-width: 43px;
+
+                font-size: 23px;
+
+            }
+
+            .login-brand-name {
+
+                font-size: 17px;
+
+            }
+
+            .login-heading h1 {
+
+                font-size: 24px;
+
+            }
+
+            .login-form-content {
+
+                padding: 30px 0;
+
+            }
+
+            .login-footer {
+
+                font-size: 10px;
+
+            }
+
+        }
+
+        /* ACCESIBILIDAD */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+
+                transition: none !important;
+
+            }
+
+        }
+
     </style>
+
 </head>
 
 <body>
 
-<div class="container py-4">
-    <div class="login-container mx-auto">
-        <div class="row g-0 h-100">
+    <main class="login-container">
 
-            <div class="col-md-5 login-info">
-                <div class="brand-icon">🎓</div>
+        <!-- =========================================
+             COLUMNA IZQUIERDA
+             FORMULARIO DE INICIO DE SESIÓN
+             ========================================= -->
 
-                <h2 class="fw-bold">Egresado 360</h2>
+        <section class="login-form-panel"
+                 aria-labelledby="login-title">
 
-                <div class="gold-line"></div>
+            <!-- LOGOTIPO -->
 
-                <h5 class="mb-3">¡Bienvenido de nuevo!</h5>
+            <div class="login-brand">
 
-                <p class="text-white-50">
-                    Conectamos tu trayectoria académica
-                    con tus oportunidades profesionales.
-                </p>
+                <div class="login-brand-icon">
 
-                <small class="mt-4 text-white-50">
-                    IESP Chancay · Seguimiento de egresados
-                </small>
-            </div>
+                    <i class="bi bi-mortarboard-fill"
+                       aria-hidden="true"></i>
 
-            <div class="col-md-7 login-form">
+                </div>
 
-                <h3 class="fw-bold mb-2" style="color:#102747;">
-                    Iniciar sesión
-                </h3>
+                <div>
 
-                <p class="text-secondary mb-4">
-                    Ingresa tus credenciales para acceder a tu cuenta.
-                </p>
+                    <p class="login-brand-name">
 
-                {% if form.errors %}
-                    <div class="alert alert-danger">
-                        Usuario o contraseña incorrectos.
-                        Verifica tus datos e inténtalo nuevamente.
-                    </div>
-                {% endif %}
+                        Egresado 360
 
-                <form method="post">
-                    {% csrf_token %}
+                    </p>
 
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">
-                            Nombre de usuario
-                        </label>
-                        <input
-                            type="text"
-                            name="username"
-                            class="form-control"
-                            placeholder="Ingresa tu usuario"
-                            autocomplete="username"
-                            required
-                        >
-                    </div>
+                    <p class="login-brand-institution">
 
-                    <div class="mb-4">
-                        <label class="form-label fw-semibold">
-                            Contraseña
-                        </label>
-                        <input
-                            type="password"
-                            name="password"
-                            class="form-control"
-                            placeholder="Ingresa tu contraseña"
-                            autocomplete="current-password"
-                            required
-                        >
-                    </div>
+                        IES Público Chancay
 
-                    <input type="hidden" name="next" value="{{ next }}">
+                    </p>
 
-                    <button type="submit" class="btn btn-login w-100">
-                        Ingresar a mi cuenta
-                    </button>
-                </form>
-
-                <div class="text-center mt-4">
-                    <small class="text-secondary">
-                        Plataforma institucional de seguimiento de egresados
-                    </small>
                 </div>
 
             </div>
-        </div>
-    </div>
-</div>
+
+            <!-- =====================================
+                 CONTENIDO DEL FORMULARIO
+                 ===================================== -->
+
+            <div class="login-form-content">
+
+                <div class="login-heading">
+
+                    <span class="login-heading-label">
+
+                        <i class="bi bi-person-circle"
+                           aria-hidden="true"></i>
+
+                        Iniciar sesión
+
+                    </span>
+
+                    <h1 id="login-title">
+
+                        ¡Bienvenido de nuevo!
+
+                    </h1>
+
+                    <p>
+
+                        Ingresa tus credenciales para
+                        acceder a tu cuenta y continuar
+                        conectado con nuestra comunidad.
+
+                    </p>
+
+                </div>
+
+                <!-- =================================
+                     MENSAJE DE ERROR ORIGINAL
+                     ================================= -->
+
+                {% if form.errors %}
+
+                    <div class="login-error"
+                         role="alert">
+
+                        <i class="bi bi-exclamation-circle"
+                           aria-hidden="true"></i>
+
+                        <div>
+
+                            <h2>
+
+                                No se pudo iniciar sesión
+
+                            </h2>
+
+                            <p>
+
+                                Usuario o contraseña
+                                incorrectos.
+
+                                Verifica tus datos
+                                e inténtalo nuevamente.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+                <!-- =================================
+                     FORMULARIO ORIGINAL DE DJANGO
+                     ================================= -->
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    <!-- NOMBRE DE USUARIO -->
+
+                    <div class="login-field">
+
+                        <label for="id_username">
+
+                            Nombre de usuario
+
+                        </label>
+
+                        <div class="login-input-wrapper">
+
+                            <i class="bi bi-person login-input-icon"
+                               aria-hidden="true"></i>
+
+                            <input
+                                type="text"
+                                id="id_username"
+                                name="username"
+                                class="login-input"
+                                placeholder="Ingresa tu usuario"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- CONTRASEÑA -->
+
+                    <div class="login-field">
+
+                        <label for="id_password">
+
+                            Contraseña
+
+                        </label>
+
+                        <div class="login-input-wrapper">
+
+                            <i class="bi bi-lock login-input-icon"
+                               aria-hidden="true"></i>
+
+                            <input
+                                type="password"
+                                id="id_password"
+                                name="password"
+                                class="login-input login-password-input"
+                                placeholder="Ingresa tu contraseña"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <!-- MOSTRAR / OCULTAR -->
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="login-password-toggle"
+                                aria-label="Mostrar contraseña"
+                                aria-controls="id_password"
+                                aria-pressed="false"
+                                title="Mostrar contraseña"
+                                hidden
+                            >
+
+                                <i class="bi bi-eye"
+                                   id="passwordToggleIcon"
+                                   aria-hidden="true"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =============================
+                         REDIRECCIÓN ORIGINAL
+                         NO MODIFICAR
+                         ============================= -->
+
+                    <input
+                        type="hidden"
+                        name="next"
+                        value="{{ next }}"
+                    >
+
+                    <!-- INICIAR SESIÓN -->
+
+                    <button
+                        type="submit"
+                        class="login-submit"
+                    >
+
+                        Ingresar a mi cuenta
+
+                        <i class="bi bi-arrow-right"
+                           aria-hidden="true"></i>
+
+                    </button>
+
+                </form>
+
+                <!-- ACCESO INSTITUCIONAL -->
+
+                <div class="login-access-note">
+
+                    <i class="bi bi-shield-check"
+                       aria-hidden="true"></i>
+
+                    Acceso institucional
+
+                </div>
+
+            </div>
+
+            <!-- PIE DEL FORMULARIO -->
+
+            <footer class="login-footer">
+
+                <p>
+
+                    Egresado 360 · IES Público Chancay
+
+                </p>
+
+                <p>
+
+                    Plataforma institucional
+                    de seguimiento de egresados
+
+                </p>
+
+            </footer>
+
+        </section>
+
+
+        <!-- =========================================
+             COLUMNA DERECHA
+             IDENTIDAD VISUAL INSTITUCIONAL
+             ========================================= -->
+
+        <section class="login-info-panel"
+                 aria-labelledby="login-info-title">
+
+            <div class="login-info-ring"
+                 aria-hidden="true"></div>
+
+            <!-- ETIQUETA -->
+
+            <span class="login-info-label">
+
+                <i class="bi bi-stars"
+                   aria-hidden="true"></i>
+
+                Tu comunidad institucional
+
+            </span>
+
+            <!-- ILUSTRACIÓN EXISTENTE -->
+
+            <div class="login-illustration">
+
+                <img
+                    src="{% static 'img/bienvenida.webp' %}"
+                    alt=""
+                >
+
+            </div>
+
+            <!-- MENSAJE PRINCIPAL -->
+
+            <div class="login-info-content">
+
+                <h2 id="login-info-title">
+
+                    Tu futuro sigue conectado
+
+                </h2>
+
+                <p>
+
+                    Conectamos tu trayectoria académica
+                    con nuevas oportunidades profesionales,
+                    fortaleciendo el vínculo entre nuestra
+                    institución y sus egresados.
+
+                </p>
+
+            </div>
+
+            <div class="login-info-divider"
+                 aria-hidden="true"></div>
+
+            <!-- IDENTIDAD INSTITUCIONAL -->
+
+            <div class="login-info-institution">
+
+                <i class="bi bi-mortarboard"
+                   aria-hidden="true"></i>
+
+                IES Público Chancay
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =============================================
+         JAVASCRIPT EXCLUSIVAMENTE VISUAL
+
+         Mostrar y ocultar la contraseña.
+         No modifica el proceso de autenticación.
+         ============================================= -->
+
+    <script>
+
+        (function () {
+
+            const passwordInput =
+                document.getElementById('id_password');
+
+            const toggleButton =
+                document.getElementById('togglePassword');
+
+            const toggleIcon =
+                document.getElementById('passwordToggleIcon');
+
+            if (
+                !passwordInput ||
+                !toggleButton ||
+                !toggleIcon
+            ) {
+
+                return;
+
+            }
+
+            // Mostrar el botón cuando JavaScript
+            // está disponible.
+
+            toggleButton.hidden = false;
+
+            toggleButton.addEventListener(
+                'click',
+                function () {
+
+                    const showPassword =
+                        passwordInput.type === 'password';
+
+                    passwordInput.type =
+                        showPassword ? 'text' : 'password';
+
+                    toggleIcon.className =
+                        showPassword
+                            ? 'bi bi-eye-slash'
+                            : 'bi bi-eye';
+
+                    const label =
+                        showPassword
+                            ? 'Ocultar contraseña'
+                            : 'Mostrar contraseña';
+
+                    toggleButton.setAttribute(
+                        'aria-label',
+                        label
+                    );
+
+                    toggleButton.setAttribute(
+                        'aria-pressed',
+                        String(showPassword)
+                    );
+
+                    toggleButton.setAttribute(
+                        'title',
+                        label
+                    );
+
+                }
+            );
+
+        })();
+
+    </script>
 
 </body>
+
 </html>

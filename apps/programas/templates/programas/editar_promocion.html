@@ -1,71 +1,1027 @@
-
 {% extends 'base.html' %}
+
+{% block title %}Editar promoción | Egresado 360{% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
+<style>
 
-    <div class="mb-4">
-        <h3 class="fw-bold mb-1">Editar promoción</h3>
-        <p class="text-muted mb-0">
+    /* =============================================
+       EDICIÓN DE PROMOCIONES - EGRESADO 360
+       ============================================= */
+
+    .academic-form-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* =============================================
+       ENCABEZADO
+       ============================================= */
+
+    .academic-form-heading {
+        margin-bottom: 26px;
+    }
+
+    .academic-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        margin-bottom: 18px;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .academic-back i {
+        font-size: 16px;
+    }
+
+    .academic-back:hover {
+        color: #5063DF;
+    }
+
+    .academic-form-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .academic-form-heading p {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       IDENTIFICACIÓN DE LA PROMOCIÓN
+       ============================================= */
+
+    .academic-edit-profile {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 17px;
+        padding: 22px 26px;
+        margin-bottom: 25px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+    }
+
+    .academic-edit-icon {
+        width: 65px;
+        height: 65px;
+        min-width: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 28px;
+    }
+
+    .academic-edit-identity {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .academic-edit-name {
+        color: #192437;
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 6px;
+        overflow-wrap: anywhere;
+    }
+
+    .academic-edit-description {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        margin-bottom: 0;
+    }
+
+    .academic-edit-label {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 9px 14px;
+        border-radius: 9px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    /* =============================================
+       TARJETAS DEL FORMULARIO
+       ============================================= */
+
+    .academic-form-section {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        margin-bottom: 23px;
+        overflow: hidden;
+    }
+
+    .academic-section-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 23px 26px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .academic-section-icon {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .academic-icon-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .academic-icon-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .academic-section-header h2 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .academic-section-header p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.6;
+        margin-bottom: 0;
+    }
+
+    .academic-section-body {
+        padding: 26px;
+    }
+
+    /* =============================================
+       CAMPOS DEL FORMULARIO
+       ============================================= */
+
+    .academic-field {
+        min-width: 0;
+    }
+
+    .academic-field .form-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 9px;
+    }
+
+    .academic-required {
+        color: #B84D5C;
+    }
+
+    .academic-label-entry {
+        color: #6860EF;
+        font-size: 15px;
+    }
+
+    .academic-label-exit {
+        color: #246747;
+        font-size: 15px;
+    }
+
+    /* WIDGETS ORIGINALES DE DJANGO */
+
+    .academic-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .academic-field select,
+    .academic-field textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 11px 14px;
+        background-color: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #192437;
+        font-family: 'Manrope', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.6;
+        transition:
+            border-color .2s ease,
+            box-shadow .2s ease;
+    }
+
+    .academic-field select {
+        padding-right: 36px;
+    }
+
+    .academic-field input::placeholder {
+        color: #87909F;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .academic-field input:focus,
+    .academic-field select:focus,
+    .academic-field textarea:focus {
+        outline: none;
+        border-color: #6860EF;
+        box-shadow: 0 0 0 3px rgba(104, 96, 239, .09);
+    }
+
+    .academic-field input:disabled,
+    .academic-field select:disabled {
+        background: #F3F2F7;
+        color: #69738A;
+        cursor: not-allowed;
+    }
+
+    .academic-field input[readonly] {
+        background: #F7F6FC;
+    }
+
+    /* =============================================
+       TEXTOS DE AYUDA
+       ============================================= */
+
+    .academic-help {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        color: #69738A;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-top: 8px;
+    }
+
+    .academic-help i {
+        flex-shrink: 0;
+        margin-top: 2px;
+        color: #6860EF;
+        font-size: 12px;
+    }
+
+    /* =============================================
+       NOTA INFORMATIVA
+       ============================================= */
+
+    .academic-information-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px 18px;
+        margin-top: 24px;
+        background: #F5F4FC;
+        border: 1px solid #EAE6F9;
+        border-radius: 11px;
+    }
+
+    .academic-information-note > i {
+        color: #6860EF;
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .academic-information-note h3 {
+        color: #5063DF;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    .academic-information-note p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       ERRORES Y VALIDACIONES
+       ============================================= */
+
+    .academic-error-summary {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        background: #FCE3E7;
+        border: 1px solid #F4CDD5;
+        border-radius: 13px;
+        padding: 17px 20px;
+        color: #A53C51;
+        margin-bottom: 24px;
+    }
+
+    .academic-error-summary > i {
+        flex-shrink: 0;
+        font-size: 21px;
+    }
+
+    .academic-error-summary h2 {
+        color: #A53C51;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    .academic-error-summary p {
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .academic-error-summary .errorlist {
+        padding-left: 17px;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-top: 8px;
+        margin-bottom: 0;
+    }
+
+    .academic-field.has-error input,
+    .academic-field.has-error select,
+    .academic-field.has-error textarea {
+        border-color: #D95C5C;
+    }
+
+    .academic-field.has-error input:focus,
+    .academic-field.has-error select:focus,
+    .academic-field.has-error textarea:focus {
+        box-shadow: 0 0 0 3px rgba(217, 92, 92, .08);
+    }
+
+    .academic-field-error {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        color: #A53C51;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.6;
+        margin-top: 7px;
+    }
+
+    .academic-field-error i {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    /* =============================================
+       BOTONES Y PIE DEL FORMULARIO
+       ============================================= */
+
+    .academic-form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 17px;
+        margin-top: 27px;
+        margin-bottom: 24px;
+    }
+
+    .academic-required-note {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        margin: 0;
+    }
+
+    .academic-required-note span {
+        color: #B84D5C;
+    }
+
+    .academic-form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 11px;
+    }
+
+    .academic-cancel {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 11px 21px;
+        background: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .academic-cancel:hover {
+        color: #5063DF;
+        background: #F0EDFC;
+        border-color: #D6D2F0;
+    }
+
+    .academic-save {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 23px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .academic-save i,
+    .academic-cancel i {
+        font-size: 16px;
+    }
+
+    .academic-back:focus-visible,
+    .academic-cancel:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 2px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .academic-form-heading {
+            margin-bottom: 22px;
+        }
+
+        .academic-form-heading h1 {
+            font-size: 23px;
+        }
+
+        .academic-edit-profile {
+            padding: 19px;
+        }
+
+        .academic-section-header {
+            padding: 19px;
+        }
+
+        .academic-section-body {
+            padding: 20px;
+        }
+
+        .academic-section-header h2 {
+            font-size: 16px;
+        }
+
+        .academic-section-icon {
+            width: 41px;
+            height: 41px;
+            min-width: 41px;
+            font-size: 19px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .academic-edit-profile {
+            padding: 16px;
+            gap: 12px;
+        }
+
+        .academic-edit-icon {
+            width: 53px;
+            height: 53px;
+            min-width: 53px;
+            font-size: 23px;
+        }
+
+        .academic-edit-name {
+            font-size: 16px;
+        }
+
+        .academic-edit-label {
+            font-size: 11px;
+        }
+
+        .academic-form-section {
+            border-radius: 14px;
+        }
+
+        .academic-section-header {
+            padding: 16px;
+            gap: 10px;
+        }
+
+        .academic-section-body {
+            padding: 17px;
+        }
+
+        .academic-information-note {
+            padding: 13px;
+            gap: 9px;
+        }
+
+        .academic-form-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .academic-form-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 9px;
+        }
+
+        .academic-save,
+        .academic-cancel {
+            padding: 11px 12px;
+            font-size: 12px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .academic-back,
+        .academic-field input,
+        .academic-field select,
+        .academic-field textarea,
+        .academic-cancel,
+        .academic-save {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="academic-form-page">
+
+    <!-- =============================================
+         ENCABEZADO
+         ============================================= -->
+
+    <div class="academic-form-heading">
+
+        <a href="{% url 'programas:listar_programas' %}"
+           class="academic-back">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver al listado
+
+        </a>
+
+        <h1>Editar promoción</h1>
+
+        <p>
+
             Modifica los datos de la promoción seleccionada.
+
         </p>
+
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-4">
+    <!-- =============================================
+         IDENTIFICACIÓN DE LA PROMOCIÓN
+         ============================================= -->
 
-            <form method="POST">
-                {% csrf_token %}
+    <div class="academic-edit-profile">
 
-                {% if form.errors %}
-                    <div class="alert alert-danger">
-                        Revisa los datos ingresados.
-                    </div>
-                {% endif %}
+        <div class="academic-edit-icon">
 
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">Programa de estudio</label>
-                    {{ form.programa }}
-                    {% for error in form.programa.errors %}
-                        <div class="text-danger small">{{ error }}</div>
-                    {% endfor %}
-                </div>
-
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label fw-semibold">Año de ingreso</label>
-                        {{ form.anio_ingreso }}
-                        {% for error in form.anio_ingreso.errors %}
-                            <div class="text-danger small">{{ error }}</div>
-                        {% endfor %}
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label fw-semibold">Año de egreso</label>
-                        {{ form.anio_egreso }}
-                        {% for error in form.anio_egreso.errors %}
-                            <div class="text-danger small">{{ error }}</div>
-                        {% endfor %}
-                    </div>
-                </div>
-
-                <div class="d-flex gap-2 mt-3">
-                    <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-save me-2"></i>
-                        Actualizar promoción
-                    </button>
-
-                    <a href="{% url 'programas:listar_programas' %}"
-                       class="btn btn-outline-secondary">
-                        Cancelar
-                    </a>
-                </div>
-
-            </form>
+            <i class="bi bi-mortarboard"
+               aria-hidden="true"></i>
 
         </div>
+
+        <div class="academic-edit-identity">
+
+            <h2 class="academic-edit-name">
+
+                {% if form.initial.anio_ingreso and form.initial.anio_egreso %}
+
+                    Promoción {{ form.initial.anio_ingreso }} - {{ form.initial.anio_egreso }}
+
+                {% else %}
+
+                    Promoción académica
+
+                {% endif %}
+
+            </h2>
+
+            <p class="academic-edit-description">
+
+                Editando promoción académica
+
+            </p>
+
+        </div>
+
+        <div class="academic-edit-label">
+
+            <i class="bi bi-pencil-square"
+               aria-hidden="true"></i>
+
+            Edición
+
+        </div>
+
     </div>
+
+    <!-- =============================================
+         FORMULARIO ORIGINAL DE DJANGO
+         ============================================= -->
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <!-- ERRORES GENERALES -->
+
+        {% if form.errors %}
+
+            <div class="academic-error-summary"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <h2>Revisa la información ingresada</h2>
+
+                    <p>
+
+                        Algunos datos son incorrectos
+                        o están incompletos.
+
+                    </p>
+
+                    {% if form.non_field_errors %}
+
+                        {{ form.non_field_errors }}
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+        <!-- =============================================
+             PROGRAMA ACADÉMICO
+             ============================================= -->
+
+        <section class="academic-form-section"
+                 aria-labelledby="promotion-program-title">
+
+            <div class="academic-section-header">
+
+                <div class="academic-section-icon academic-icon-purple">
+
+                    <i class="bi bi-journal-bookmark"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="promotion-program-title">
+
+                        Programa académico
+
+                    </h2>
+
+                    <p>
+
+                        Actualiza el programa de estudio
+                        correspondiente.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="academic-section-body">
+
+                <div class="academic-field {% if form.programa.errors %}has-error{% endif %}">
+
+                    <label class="form-label"
+                           for="{{ form.programa.id_for_label }}">
+
+                        Programa de estudio
+
+                        {% if form.programa.field.required %}
+
+                            <span class="academic-required"
+                                  aria-hidden="true">*</span>
+
+                        {% endif %}
+
+                    </label>
+
+                    <!-- SELECT ORIGINAL DE DJANGO -->
+
+                    {{ form.programa }}
+
+                    {% if form.programa.help_text %}
+
+                        <div class="academic-help">
+
+                            <i class="bi bi-info-circle"
+                               aria-hidden="true"></i>
+
+                            <span>
+
+                                {{ form.programa.help_text }}
+
+                            </span>
+
+                        </div>
+
+                    {% endif %}
+
+                    {% for error in form.programa.errors %}
+
+                        <div class="academic-field-error">
+
+                            <i class="bi bi-exclamation-circle"
+                               aria-hidden="true"></i>
+
+                            <span>{{ error }}</span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =============================================
+             PERIODO ACADÉMICO
+             ============================================= -->
+
+        <section class="academic-form-section"
+                 aria-labelledby="promotion-period-title">
+
+            <div class="academic-section-header">
+
+                <div class="academic-section-icon academic-icon-blue">
+
+                    <i class="bi bi-mortarboard"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="promotion-period-title">
+
+                        Periodo académico
+
+                    </h2>
+
+                    <p>
+
+                        Actualiza los años de ingreso
+                        y egreso de la promoción.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="academic-section-body">
+
+                <div class="row g-4">
+
+                    <!-- AÑO DE INGRESO -->
+
+                    <div class="col-12 col-md-6 academic-field {% if form.anio_ingreso.errors %}has-error{% endif %}">
+
+                        <label class="form-label"
+                               for="{{ form.anio_ingreso.id_for_label }}">
+
+                            <i class="bi bi-calendar-plus academic-label-entry"
+                               aria-hidden="true"></i>
+
+                            Año de ingreso
+
+                            {% if form.anio_ingreso.field.required %}
+
+                                <span class="academic-required"
+                                      aria-hidden="true">*</span>
+
+                            {% endif %}
+
+                        </label>
+
+                        {{ form.anio_ingreso }}
+
+                        {% if form.anio_ingreso.help_text %}
+
+                            <div class="academic-help">
+
+                                <i class="bi bi-info-circle"
+                                   aria-hidden="true"></i>
+
+                                <span>
+
+                                    {{ form.anio_ingreso.help_text }}
+
+                                </span>
+
+                            </div>
+
+                        {% endif %}
+
+                        {% for error in form.anio_ingreso.errors %}
+
+                            <div class="academic-field-error">
+
+                                <i class="bi bi-exclamation-circle"
+                                   aria-hidden="true"></i>
+
+                                <span>{{ error }}</span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- AÑO DE EGRESO -->
+
+                    <div class="col-12 col-md-6 academic-field {% if form.anio_egreso.errors %}has-error{% endif %}">
+
+                        <label class="form-label"
+                               for="{{ form.anio_egreso.id_for_label }}">
+
+                            <i class="bi bi-calendar-check academic-label-exit"
+                               aria-hidden="true"></i>
+
+                            Año de egreso
+
+                            {% if form.anio_egreso.field.required %}
+
+                                <span class="academic-required"
+                                      aria-hidden="true">*</span>
+
+                            {% endif %}
+
+                        </label>
+
+                        {{ form.anio_egreso }}
+
+                        {% if form.anio_egreso.help_text %}
+
+                            <div class="academic-help">
+
+                                <i class="bi bi-info-circle"
+                                   aria-hidden="true"></i>
+
+                                <span>
+
+                                    {{ form.anio_egreso.help_text }}
+
+                                </span>
+
+                            </div>
+
+                        {% endif %}
+
+                        {% for error in form.anio_egreso.errors %}
+
+                            <div class="academic-field-error">
+
+                                <i class="bi bi-exclamation-circle"
+                                   aria-hidden="true"></i>
+
+                                <span>{{ error }}</span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <!-- NOTA INFORMATIVA -->
+
+                <div class="academic-information-note">
+
+                    <i class="bi bi-info-circle"
+                       aria-hidden="true"></i>
+
+                    <div>
+
+                        <h3>Información importante</h3>
+
+                        <p>
+
+                            Verifica que los cambios correspondan
+                            al periodo académico de la promoción
+                            seleccionada.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =============================================
+             ACCIONES DEL FORMULARIO
+             ============================================= -->
+
+        <div class="academic-form-footer">
+
+            <p class="academic-required-note">
+
+                Los campos marcados con
+                <span>*</span>
+                son obligatorios.
+
+            </p>
+
+            <div class="academic-form-actions">
+
+                <!-- CANCELAR -->
+
+                <a href="{% url 'programas:listar_programas' %}"
+                   class="academic-cancel">
+
+                    <i class="bi bi-x-lg"
+                       aria-hidden="true"></i>
+
+                    Cancelar
+
+                </a>
+
+                <!-- ACTUALIZAR PROMOCIÓN -->
+
+                <button type="submit"
+                        class="btn btn-primary academic-save">
+
+                    <i class="bi bi-save"
+                       aria-hidden="true"></i>
+
+                    Actualizar promoción
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
 
 </div>
 

@@ -1,103 +1,840 @@
-
 {% extends 'base.html' %}
+
+{% block title %}Gestión de encuestas | Egresado 360{% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
+<style>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    /* =============================================
+       GESTIÓN DE ENCUESTAS - EGRESADO 360
+       ============================================= */
+
+    .survey-page {
+        max-width: 1600px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* ENCABEZADO PRINCIPAL */
+
+    .survey-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 27px;
+    }
+
+    .survey-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .survey-heading p {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .survey-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 20px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .survey-add i {
+        font-size: 17px;
+    }
+
+    /* =============================================
+       TARJETA PRINCIPAL
+       ============================================= */
+
+    .survey-card {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        overflow: hidden;
+        margin-bottom: 25px;
+    }
+
+    .survey-card-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 25px 26px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .survey-card-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        border-radius: 13px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 23px;
+    }
+
+    .survey-card-header h2 {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 6px;
+    }
+
+    .survey-card-header p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       TABLA DE ENCUESTAS
+       ============================================= */
+
+    .survey-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #DDD9ED transparent;
+    }
+
+    .survey-table {
+        width: 100%;
+        min-width: 950px;
+        margin-bottom: 0;
+        font-size: 13px;
+    }
+
+    .survey-table thead th {
+        background: #F5F4FC;
+        color: #69738A;
+        padding: 16px 15px;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.6;
+        vertical-align: middle;
+        border-bottom: 1px solid #E8E6F0;
+        white-space: nowrap;
+    }
+
+    .survey-table tbody td {
+        padding: 19px 15px;
+        color: #192437;
+        font-size: 12px;
+        font-weight: 400;
+        vertical-align: middle;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .survey-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .survey-table tbody tr:hover td {
+        background: #FAF9FD;
+    }
+
+    /* =============================================
+       IDENTIFICACIÓN DE LA ENCUESTA
+       ============================================= */
+
+    .survey-identity {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 180px;
+        max-width: 340px;
+    }
+
+    .survey-identity-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 41px;
+        height: 41px;
+        min-width: 41px;
+        border-radius: 11px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 19px;
+    }
+
+    .survey-title {
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    /* =============================================
+       FECHAS
+       ============================================= */
+
+    .survey-date {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .survey-date i {
+        color: #87909F;
+        font-size: 14px;
+    }
+
+    /* =============================================
+       CONTADORES DE PREGUNTAS Y PARTICIPACIONES
+       ============================================= */
+
+    .survey-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-width: 45px;
+        padding: 7px 11px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .survey-count i {
+        font-size: 14px;
+    }
+
+    .survey-count-questions {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .survey-count-responses {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    /* =============================================
+       ESTADOS DE LAS ENCUESTAS
+       ============================================= */
+
+    .survey-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .survey-status-dot {
+        width: 6px;
+        height: 6px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .survey-status-active {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .survey-status-inactive {
+        background: #EEEDF2;
+        color: #626878;
+    }
+
+    /* =============================================
+       BOTONES DE ACCIÓN
+       ============================================= */
+
+    .survey-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        white-space: nowrap;
+    }
+
+    .survey-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        font-size: 15px;
+        text-decoration: none;
+        transition:
+            background-color .2s ease,
+            border-color .2s ease,
+            transform .2s ease;
+    }
+
+    .survey-action:hover {
+        transform: translateY(-1px);
+    }
+
+    .survey-action:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 2px;
+    }
+
+    /* EDITAR ENCUESTA */
+
+    .survey-action-edit {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .survey-action-edit:hover {
+        background: #DAD4F6;
+        color: #5063DF;
+        border-color: #CCC5F0;
+    }
+
+    /* GESTIONAR PREGUNTAS */
+
+    .survey-action-questions {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .survey-action-questions:hover {
+        background: #CDDEFA;
+        color: #285C96;
+        border-color: #BAD1F1;
+    }
+
+    /* VER RESULTADOS */
+
+    .survey-action-results {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .survey-action-results:hover {
+        background: #C9EEDD;
+        color: #246747;
+        border-color: #B8E3CF;
+    }
+
+    /* =============================================
+       ESTADO SIN ENCUESTAS
+       ============================================= */
+
+    .survey-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 280px;
+        padding: 40px 25px;
+        text-align: center;
+    }
+
+    .survey-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 70px;
+        height: 70px;
+        margin-bottom: 17px;
+        border-radius: 20px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 32px;
+    }
+
+    .survey-empty h3 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .survey-empty p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        max-width: 360px;
+        margin-bottom: 20px;
+    }
+
+    /* =============================================
+       PIE INFORMATIVO
+       ============================================= */
+
+    .survey-card-footer {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 18px 26px;
+        border-top: 1px solid #EFEDF5;
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .survey-card-footer i {
+        color: #6860EF;
+        flex-shrink: 0;
+        font-size: 15px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .survey-heading {
+            margin-bottom: 22px;
+        }
+
+        .survey-heading h1 {
+            font-size: 23px;
+        }
+
+        .survey-card-header {
+            padding: 19px;
+        }
+
+        .survey-card-header h2 {
+            font-size: 17px;
+        }
+
+        .survey-card-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            font-size: 20px;
+        }
+
+        .survey-table thead th,
+        .survey-table tbody td {
+            padding: 14px;
+        }
+
+        .survey-card-footer {
+            padding: 17px 19px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .survey-heading > .survey-add {
+            width: 100%;
+        }
+
+        .survey-card {
+            border-radius: 14px;
+        }
+
+        .survey-card-header {
+            padding: 17px;
+            gap: 11px;
+        }
+
+        .survey-card-header h2 {
+            font-size: 16px;
+        }
+
+        .survey-empty {
+            min-height: 240px;
+            padding: 30px 17px;
+        }
+
+        .survey-card-footer {
+            padding: 16px 17px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .survey-action,
+        .survey-add {
+            transition: none;
+        }
+
+        .survey-action:hover {
+            transform: none;
+        }
+
+    }
+
+</style>
+
+<div class="survey-page">
+
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
+
+    <div class="survey-heading">
+
         <div>
-            <h4 class="fw-bold mb-1">Gestión de encuestas</h4>
-            <p class="text-muted mb-0">
-                Administra las encuestas dirigidas a los egresados.
+
+            <h1>Gestión de encuestas</h1>
+
+            <p>
+                Administra las encuestas dirigidas
+                a los egresados.
             </p>
+
         </div>
 
         <a href="{% url 'encuestas:crear_encuesta' %}"
-           class="btn btn-primary">
-            <i class="bi bi-plus-lg me-1"></i>
+           class="btn btn-primary survey-add">
+
+            <i class="bi bi-plus-circle"
+               aria-hidden="true"></i>
+
             Crear encuesta
+
         </a>
+
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body">
+    <!-- =============================================
+         ENCUESTAS REGISTRADAS
+         ============================================= -->
 
-            {% if encuestas %}
-            <div class="table-responsive">
-                <table class="table align-middle">
+    <section class="survey-card"
+             aria-labelledby="survey-card-title">
+
+        <div class="survey-card-header">
+
+            <div class="survey-card-icon">
+
+                <i class="bi bi-clipboard-check"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="survey-card-title">
+                    Encuestas registradas
+                </h2>
+
+                <p>
+                    Gestiona las preguntas y consulta
+                    la participación de los egresados.
+                </p>
+
+            </div>
+
+        </div>
+
+        {% if encuestas %}
+
+            <!-- =====================================
+                 TABLA ORIGINAL DE ENCUESTAS
+                 ===================================== -->
+
+            <div class="survey-table-wrapper">
+
+                <table class="table align-middle survey-table">
+
                     <thead>
+
                         <tr>
-                            <th>Título</th>
-                            <th>Fecha de inicio</th>
-                            <th>Fecha de fin</th>
-                            <th>Preguntas</th>
-                            <th>Participaciones</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
+
+                            <th scope="col">Título</th>
+
+                            <th scope="col">Fecha de inicio</th>
+
+                            <th scope="col">Fecha de fin</th>
+
+                            <th scope="col" class="text-center">
+                                Preguntas
+                            </th>
+
+                            <th scope="col" class="text-center">
+                                Participaciones
+                            </th>
+
+                            <th scope="col">Estado</th>
+
+                            <th scope="col" class="text-center">
+                                Acciones
+                            </th>
+
                         </tr>
+
                     </thead>
 
                     <tbody>
+
                         {% for encuesta in encuestas %}
-                        <tr>
-                            <td class="fw-semibold">
-                                {{ encuesta.titulo }}
-                            </td>
 
-                            <td>{{ encuesta.fecha_inicio|date:"d/m/Y" }}</td>
-                            <td>{{ encuesta.fecha_fin|date:"d/m/Y" }}</td>
+                            <tr>
 
-                            <td>{{ encuesta.total_preguntas }}</td>
+                                <!-- TÍTULO DE LA ENCUESTA -->
 
-                            <td>{{ encuesta.total_respuestas }}</td>
+                                <td>
 
-                            <td>
-                                {% if encuesta.activa %}
-                                    <span class="badge bg-success">Activa</span>
-                                {% else %}
-                                    <span class="badge bg-secondary">Inactiva</span>
-                                {% endif %}
-                            </td>
+                                    <div class="survey-identity">
 
-                            <td>
-                                <a href="{% url 'encuestas:editar_encuesta' encuesta.id %}"
-                                class="btn btn-sm btn-outline-primary"
-                                title="Editar encuesta">
-                                    <i class="bi bi-pencil"></i>
-                                </a>
+                                        <div class="survey-identity-icon">
 
-                                <a href="{% url 'encuestas:gestionar_preguntas' encuesta.id %}"
-                                class="btn btn-sm btn-outline-dark"
-                                title="Gestionar preguntas">
-                                    <i class="bi bi-list-check"></i>
-                                </a>
+                                            <i class="bi bi-clipboard-data"
+                                               aria-hidden="true"></i>
 
-                                <a href="{% url 'encuestas:resultados_encuesta' encuesta.id %}"
-                                class="btn btn-sm btn-outline-success"
-                                title="Ver resultados">
-                                    <i class="bi bi-bar-chart"></i>
-                                </a>
-                            </td>
-                            
-                        </tr>
+                                        </div>
+
+                                        <span class="survey-title">
+
+                                            {{ encuesta.titulo }}
+
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- FECHA DE INICIO -->
+
+                                <td>
+
+                                    <span class="survey-date">
+
+                                        <i class="bi bi-calendar-event"
+                                           aria-hidden="true"></i>
+
+                                        {{ encuesta.fecha_inicio|date:"d/m/Y" }}
+
+                                    </span>
+
+                                </td>
+
+                                <!-- FECHA DE FIN -->
+
+                                <td>
+
+                                    <span class="survey-date">
+
+                                        <i class="bi bi-calendar-check"
+                                           aria-hidden="true"></i>
+
+                                        {{ encuesta.fecha_fin|date:"d/m/Y" }}
+
+                                    </span>
+
+                                </td>
+
+                                <!-- TOTAL DE PREGUNTAS -->
+
+                                <td class="text-center">
+
+                                    <span class="survey-count survey-count-questions">
+
+                                        <i class="bi bi-list-check"
+                                           aria-hidden="true"></i>
+
+                                        {{ encuesta.total_preguntas }}
+
+                                    </span>
+
+                                </td>
+
+                                <!-- TOTAL DE PARTICIPACIONES -->
+
+                                <td class="text-center">
+
+                                    <span class="survey-count survey-count-responses">
+
+                                        <i class="bi bi-people"
+                                           aria-hidden="true"></i>
+
+                                        {{ encuesta.total_respuestas }}
+
+                                    </span>
+
+                                </td>
+
+                                <!-- ESTADO ORIGINAL -->
+
+                                <td>
+
+                                    {% if encuesta.activa %}
+
+                                        <span class="survey-status survey-status-active">
+
+                                            <span class="survey-status-dot"
+                                                  aria-hidden="true"></span>
+
+                                            Activa
+
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="survey-status survey-status-inactive">
+
+                                            <span class="survey-status-dot"
+                                                  aria-hidden="true"></span>
+
+                                            Inactiva
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- ACCIONES ORIGINALES -->
+
+                                <td class="text-center">
+
+                                    <div class="survey-actions">
+
+                                        <!-- EDITAR ENCUESTA -->
+
+                                        <a href="{% url 'encuestas:editar_encuesta' encuesta.id %}"
+                                           class="survey-action survey-action-edit"
+                                           title="Editar encuesta"
+                                           aria-label="Editar encuesta">
+
+                                            <i class="bi bi-pencil-square"
+                                               aria-hidden="true"></i>
+
+                                        </a>
+
+                                        <!-- GESTIONAR PREGUNTAS -->
+
+                                        <a href="{% url 'encuestas:gestionar_preguntas' encuesta.id %}"
+                                           class="survey-action survey-action-questions"
+                                           title="Gestionar preguntas"
+                                           aria-label="Gestionar preguntas">
+
+                                            <i class="bi bi-list-check"
+                                               aria-hidden="true"></i>
+
+                                        </a>
+
+                                        <!-- VER RESULTADOS -->
+
+                                        <a href="{% url 'encuestas:resultados_encuesta' encuesta.id %}"
+                                           class="survey-action survey-action-results"
+                                           title="Ver resultados"
+                                           aria-label="Ver resultados">
+
+                                            <i class="bi bi-bar-chart"
+                                               aria-hidden="true"></i>
+
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
                         {% endfor %}
+
                     </tbody>
+
                 </table>
+
             </div>
 
-            {% else %}
-                <div class="text-center py-5">
-                    <i class="bi bi-clipboard2-x fs-1 text-muted"></i>
-                    <h5 class="mt-3">No hay encuestas registradas</h5>
-                    <p class="text-muted">
-                        Crea una encuesta para comenzar.
-                    </p>
+        {% else %}
+
+            <!-- =====================================
+                 ESTADO SIN ENCUESTAS REGISTRADAS
+                 ===================================== -->
+
+            <div class="survey-empty">
+
+                <div class="survey-empty-icon">
+
+                    <i class="bi bi-clipboard2-x"
+                       aria-hidden="true"></i>
+
                 </div>
-            {% endif %}
+
+                <h3>
+
+                    No hay encuestas registradas
+
+                </h3>
+
+                <p>
+
+                    Crea una encuesta para comenzar
+                    a recopilar información de los egresados.
+
+                </p>
+
+                <a href="{% url 'encuestas:crear_encuesta' %}"
+                   class="btn btn-primary survey-add">
+
+                    <i class="bi bi-plus-circle"
+                       aria-hidden="true"></i>
+
+                    Crear encuesta
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+        <!-- PIE INFORMATIVO -->
+
+        <div class="survey-card-footer">
+
+            <i class="bi bi-info-circle"
+               aria-hidden="true"></i>
+
+            <span>
+
+                Registro institucional de encuestas
+                para los egresados.
+
+            </span>
 
         </div>
-    </div>
+
+    </section>
 
 </div>
 

@@ -1,90 +1,1312 @@
-
 {% extends 'base.html' %}
+
+{% block title %}Registrar oportunidad | Egresado 360{% endblock %}
 
 {% block content %}
 
-<div class="container-fluid px-2">
+<style>
 
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-        <div>
-            <h3 class="fw-bold mb-1" style="color:#102747">
-                Registrar oportunidad
-            </h3>
-            <p class="text-secondary mb-0">
-                Publica ofertas laborales, capacitaciones y convocatorias para los egresados.
-            </p>
-        </div>
+    /* =============================================
+       FORMULARIO DE OPORTUNIDADES - EGRESADO 360
+       ============================================= */
 
-        <a href="{% url 'oportunidades:listar' %}" class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left me-1"></i> Volver
+    .opportunity-form-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* ENCABEZADO PRINCIPAL */
+
+    .opportunity-form-heading {
+        margin-bottom: 26px;
+    }
+
+    .opportunity-form-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        margin-bottom: 18px;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .opportunity-form-back i {
+        font-size: 16px;
+    }
+
+    .opportunity-form-back:hover {
+        color: #5063DF;
+    }
+
+    .opportunity-form-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .opportunity-form-heading p {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       TARJETAS DEL FORMULARIO
+       ============================================= */
+
+    .opportunity-form-section {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        margin-bottom: 23px;
+        overflow: hidden;
+    }
+
+    .opportunity-form-section[hidden] {
+        display: none !important;
+    }
+
+    .opportunity-section-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 23px 26px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .opportunity-section-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    /* COLORES DE LAS SECCIONES */
+
+    .opportunity-icon-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .opportunity-icon-green {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .opportunity-icon-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .opportunity-icon-pink {
+        background: #FCE3E7;
+        color: #A53C51;
+    }
+
+    .opportunity-icon-yellow {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    .opportunity-section-header h2 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .opportunity-section-header p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .opportunity-section-body {
+        padding: 26px;
+    }
+
+    /* =============================================
+       CAMPOS ORIGINALES DEL FORMULARIO
+       ============================================= */
+
+    .opportunity-field {
+        min-width: 0;
+    }
+
+    .opportunity-field .form-label {
+        display: inline-block;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 9px;
+    }
+
+    .opportunity-required {
+        color: #B84D5C;
+        margin-left: 3px;
+    }
+
+    .opportunity-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .opportunity-field select,
+    .opportunity-field textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 11px 14px;
+        background-color: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #192437;
+        font-family: 'Manrope', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.6;
+        transition: border-color .2s ease,
+                    box-shadow .2s ease;
+    }
+
+    .opportunity-field select {
+        padding-right: 36px;
+    }
+
+    .opportunity-field textarea {
+        min-height: 125px;
+        resize: vertical;
+    }
+
+    .opportunity-field input::placeholder,
+    .opportunity-field textarea::placeholder {
+        color: #87909F;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .opportunity-field input:focus,
+    .opportunity-field select:focus,
+    .opportunity-field textarea:focus {
+        outline: none;
+        border-color: #6860EF;
+        box-shadow: 0 0 0 3px rgba(104, 96, 239, .09);
+    }
+
+    .opportunity-field input:disabled,
+    .opportunity-field select:disabled,
+    .opportunity-field textarea:disabled {
+        background-color: #F3F2F7;
+        color: #69738A;
+        cursor: not-allowed;
+    }
+
+    .opportunity-field input[readonly],
+    .opportunity-field textarea[readonly] {
+        background-color: #F7F6FC;
+    }
+
+    /* =============================================
+       ESTADO ACTIVO DE LA PUBLICACIÓN
+       ============================================= */
+
+    .opportunity-checkbox-panel {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px;
+        min-height: 48px;
+        background: #F7F6FC;
+        border: 1px solid #E5E1FA;
+        border-radius: 11px;
+    }
+
+    .opportunity-checkbox-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .opportunity-field input[type="checkbox"],
+    .opportunity-field input[type="radio"] {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+        accent-color: #5063DF;
+        cursor: pointer;
+    }
+
+    .opportunity-checkbox-panel input[type="checkbox"] {
+        float: none;
+        margin: 2px 0 0;
+    }
+
+    .opportunity-field input[type="checkbox"]:checked,
+    .opportunity-field input[type="radio"]:checked {
+        background-color: #5063DF;
+        border-color: #5063DF;
+    }
+
+    .opportunity-checkbox-panel label {
+        display: block;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.7;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    .opportunity-checkbox-description {
+        color: #69738A;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin: 6px 0 0;
+    }
+
+    /* =============================================
+       TEXTOS DE AYUDA
+       ============================================= */
+
+    .opportunity-field-help {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        margin-top: 8px;
+        color: #69738A;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .opportunity-field-help i {
+        color: #6860EF;
+        flex-shrink: 0;
+        margin-top: 2px;
+        font-size: 12px;
+    }
+
+    /* =============================================
+       ERRORES Y VALIDACIONES
+       ============================================= */
+
+    .opportunity-error-summary {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 18px 20px;
+        margin-bottom: 24px;
+        background: #FCE3E7;
+        border: 1px solid #F4CDD5;
+        border-radius: 13px;
+        color: #A53C51;
+    }
+
+    .opportunity-error-summary > i {
+        flex-shrink: 0;
+        font-size: 21px;
+    }
+
+    .opportunity-error-summary h2 {
+        color: #A53C51;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 7px;
+    }
+
+    .opportunity-error-summary p {
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .opportunity-error-summary .errorlist {
+        padding-left: 17px;
+        margin-top: 8px;
+        margin-bottom: 0;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .opportunity-field.has-error input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .opportunity-field.has-error select,
+    .opportunity-field.has-error textarea {
+        border-color: #D95C5C;
+    }
+
+    .opportunity-field.has-error .opportunity-checkbox-panel {
+        border-color: #EAB5C0;
+    }
+
+    .opportunity-field-error {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        color: #A53C51;
+        font-size: 11px;
+        line-height: 1.7;
+        margin-top: 7px;
+    }
+
+    .opportunity-field-error i {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    /* =============================================
+       NOTAS INFORMATIVAS
+       ============================================= */
+
+    .opportunity-form-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px 18px;
+        margin-top: 23px;
+        background: #F5F4FC;
+        border: 1px solid #EAE6F9;
+        border-radius: 11px;
+    }
+
+    .opportunity-form-note > i {
+        color: #6860EF;
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .opportunity-form-note h3 {
+        color: #5063DF;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    .opportunity-form-note p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       BOTONES Y PIE DEL FORMULARIO
+       ============================================= */
+
+    .opportunity-form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 17px;
+        margin: 27px 0;
+    }
+
+    .opportunity-required-note {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        margin: 0;
+    }
+
+    .opportunity-required-note span {
+        color: #B84D5C;
+    }
+
+    .opportunity-form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 11px;
+    }
+
+    .opportunity-form-cancel,
+    .opportunity-form-save {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 21px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .opportunity-form-cancel {
+        background: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        color: #69738A;
+        transition: .2s ease;
+    }
+
+    .opportunity-form-cancel:hover {
+        color: #5063DF;
+        background: #F0EDFC;
+        border-color: #D6D2F0;
+    }
+
+    .opportunity-form-save i,
+    .opportunity-form-cancel i {
+        font-size: 16px;
+    }
+
+    .opportunity-form-back:focus-visible,
+    .opportunity-form-cancel:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 3px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .opportunity-form-heading {
+            margin-bottom: 22px;
+        }
+
+        .opportunity-form-heading h1 {
+            font-size: 23px;
+        }
+
+        .opportunity-section-header {
+            padding: 19px;
+        }
+
+        .opportunity-section-body {
+            padding: 20px;
+        }
+
+        .opportunity-section-header h2 {
+            font-size: 16px;
+        }
+
+        .opportunity-section-icon {
+            width: 41px;
+            height: 41px;
+            min-width: 41px;
+            font-size: 19px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .opportunity-form-section {
+            border-radius: 14px;
+        }
+
+        .opportunity-section-header {
+            padding: 16px;
+            gap: 10px;
+        }
+
+        .opportunity-section-body {
+            padding: 17px;
+        }
+
+        .opportunity-checkbox-panel {
+            padding: 14px;
+        }
+
+        .opportunity-form-note {
+            padding: 13px;
+        }
+
+        .opportunity-form-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .opportunity-form-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .opportunity-form-save,
+        .opportunity-form-cancel {
+            width: 100%;
+            font-size: 12px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .opportunity-form-page *,
+        .opportunity-form-page *::before,
+        .opportunity-form-page *::after {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="opportunity-form-page">
+
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
+
+    <div class="opportunity-form-heading">
+
+        <a href="{% url 'oportunidades:listar' %}"
+           class="opportunity-form-back">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver a oportunidades
+
         </a>
+
+        <h1>Registrar oportunidad</h1>
+
+        <p>
+            Publica ofertas laborales, capacitaciones
+            y convocatorias para los egresados.
+        </p>
+
     </div>
 
-    <div class="card border-0 shadow-sm rounded-4">
-        <div class="card-body p-4">
+    <!-- =============================================
+         FORMULARIO ORIGINAL DE DJANGO
+         ============================================= -->
 
-            <form method="POST">
-                {% csrf_token %}
+    <form method="POST">
 
-                {% if form.errors %}
-                    <div class="alert alert-danger">
-                        Revisa los campos. Hay información que necesita corregirse.
-                    </div>
-                {% endif %}
+        {% csrf_token %}
 
-                <div class="row g-3">
+        <!-- CAMPOS OCULTOS -->
 
-                    {% for field in form %}
-                        <div class="{% if field.name == 'descripcion' or field.name == 'requisitos' %}col-12{% else %}col-md-6{% endif %}">
+        {% for field in form.hidden_fields %}
 
-                            {% if field.name != 'activa' %}
-                                <label class="form-label fw-semibold">
-                                    {{ field.label }}
-                                    {% if field.field.required %}<span class="text-danger">*</span>{% endif %}
-                                </label>
-                            {% endif %}
+            {{ field }}
 
-                            {% if field.name == 'activa' %}
-                                <div class="form-check mt-2">
-                                    {{ field }}
-                                    <label class="form-check-label fw-semibold">
-                                        Publicar oportunidad como activa
-                                    </label>
-                                </div>
-                            {% else %}
-                                {{ field }}
-                            {% endif %}
+        {% endfor %}
 
-                            {% if field.help_text %}
-                                <small class="text-secondary">{{ field.help_text }}</small>
-                            {% endif %}
+        <!-- =========================================
+             ERRORES GENERALES
+             ========================================= -->
 
-                            {% for error in field.errors %}
-                                <div class="text-danger small">{{ error }}</div>
-                            {% endfor %}
+        {% if form.errors %}
 
-                        </div>
+            <div class="opportunity-error-summary"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <h2>Revisa la información ingresada</h2>
+
+                    <p>
+                        Revisa los campos. Hay información
+                        que necesita corregirse.
+                    </p>
+
+                    {{ form.non_field_errors }}
+
+                    {% for field in form.hidden_fields %}
+
+                        {% for error in field.errors %}
+
+                            <div class="opportunity-field-error">
+
+                                {{ field.label }}: {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
                     {% endfor %}
 
                 </div>
 
-                <hr class="my-4">
+            </div>
 
-                <div class="d-flex justify-content-end gap-2">
-                    <a href="{% url 'oportunidades:listar' %}" class="btn btn-light border">
-                        Cancelar
-                    </a>
+        {% endif %}
 
-                    <button type="submit" class="btn text-white px-4" style="background:#173557">
-                        <i class="bi bi-save me-1"></i> Guardar oportunidad
-                    </button>
+        <!-- =========================================
+             INFORMACIÓN GENERAL
+             ========================================= -->
+
+        <section class="opportunity-form-section"
+                 data-opportunity-section="general"
+                 aria-labelledby="opportunity-general-title"
+                 hidden>
+
+            <div class="opportunity-section-header">
+
+                <div class="opportunity-section-icon opportunity-icon-purple">
+
+                    <i class="bi bi-briefcase"
+                       aria-hidden="true"></i>
+
                 </div>
 
-            </form>
+                <div>
+
+                    <h2 id="opportunity-general-title">
+
+                        Información general
+
+                    </h2>
+
+                    <p>
+
+                        Registra los datos principales
+                        de la oportunidad profesional.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="opportunity-section-body">
+
+                <div class="row g-4"
+                     data-opportunity-fields="general">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             REQUISITOS DE PARTICIPACIÓN
+             ========================================= -->
+
+        <section class="opportunity-form-section"
+                 data-opportunity-section="requirements"
+                 aria-labelledby="opportunity-requirements-title"
+                 hidden>
+
+            <div class="opportunity-section-header">
+
+                <div class="opportunity-section-icon opportunity-icon-green">
+
+                    <i class="bi bi-list-check"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="opportunity-requirements-title">
+
+                        Requisitos de participación
+
+                    </h2>
+
+                    <p>
+
+                        Especifica las condiciones
+                        para participar en la oportunidad.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="opportunity-section-body">
+
+                <div class="row g-4"
+                     data-opportunity-fields="requirements">
+                </div>
+
+                <div class="opportunity-form-note">
+
+                    <i class="bi bi-info-circle"
+                       aria-hidden="true"></i>
+
+                    <div>
+
+                        <h3>Requisitos claros y precisos</h3>
+
+                        <p>
+
+                            Describe las competencias,
+                            conocimientos o condiciones
+                            solicitadas para que los egresados
+                            puedan revisar si cumplen
+                            con los requisitos.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             MODALIDAD Y UBICACIÓN
+             ========================================= -->
+
+        <section class="opportunity-form-section"
+                 data-opportunity-section="location"
+                 aria-labelledby="opportunity-location-title"
+                 hidden>
+
+            <div class="opportunity-section-header">
+
+                <div class="opportunity-section-icon opportunity-icon-blue">
+
+                    <i class="bi bi-geo-alt"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="opportunity-location-title">
+
+                        Modalidad y ubicación
+
+                    </h2>
+
+                    <p>
+
+                        Indica la modalidad y el lugar
+                        donde se desarrollará la oportunidad.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="opportunity-section-body">
+
+                <div class="row g-4"
+                     data-opportunity-fields="location">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             CONTACTO Y POSTULACIÓN
+             ========================================= -->
+
+        <section class="opportunity-form-section"
+                 data-opportunity-section="contact"
+                 aria-labelledby="opportunity-contact-title"
+                 hidden>
+
+            <div class="opportunity-section-header">
+
+                <div class="opportunity-section-icon opportunity-icon-pink">
+
+                    <i class="bi bi-person-lines-fill"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="opportunity-contact-title">
+
+                        Contacto y postulación
+
+                    </h2>
+
+                    <p>
+
+                        Proporciona los datos de contacto
+                        y el enlace correspondiente.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="opportunity-section-body">
+
+                <div class="row g-4"
+                     data-opportunity-fields="contact">
+                </div>
+
+                <div class="opportunity-form-note">
+
+                    <i class="bi bi-link-45deg"
+                       aria-hidden="true"></i>
+
+                    <div>
+
+                        <h3>Información de postulación</h3>
+
+                        <p>
+
+                            Verifica que los datos de contacto
+                            y los enlaces proporcionados
+                            sean correctos antes de guardar
+                            la publicación.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             DISPONIBILIDAD Y ESTADO
+             ========================================= -->
+
+        <section class="opportunity-form-section"
+                 data-opportunity-section="status"
+                 aria-labelledby="opportunity-status-title"
+                 hidden>
+
+            <div class="opportunity-section-header">
+
+                <div class="opportunity-section-icon opportunity-icon-yellow">
+
+                    <i class="bi bi-calendar-check"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="opportunity-status-title">
+
+                        Disponibilidad y estado
+
+                    </h2>
+
+                    <p>
+
+                        Configura las fechas y el estado
+                        de la publicación.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="opportunity-section-body">
+
+                <div class="row g-4"
+                     data-opportunity-fields="status">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             CAMPOS DINÁMICOS ORIGINALES
+
+             Todos los campos se renderizan una vez.
+             Los campos no clasificados permanecen
+             en esta sección.
+             ========================================= -->
+
+        <section class="opportunity-form-section"
+                 data-opportunity-section="additional"
+                 aria-labelledby="opportunity-additional-title">
+
+            <div class="opportunity-section-header">
+
+                <div class="opportunity-section-icon opportunity-icon-purple">
+
+                    <i class="bi bi-journal-text"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="opportunity-additional-title">
+
+                        Datos de la oportunidad
+
+                    </h2>
+
+                    <p>
+
+                        Completa la información solicitada.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="opportunity-section-body">
+
+                <div class="row g-4"
+                     data-opportunity-fields="additional">
+
+                    {% for field in form.visible_fields %}
+
+                        <div class="col-12 {% if field.name != 'descripcion' and field.name != 'requisitos' and field.name != 'activa' %}col-md-6{% endif %} opportunity-field {% if field.errors %}has-error{% endif %}"
+                             data-field-name="{{ field.name }}">
+
+                            <!-- =================================
+                                 ESTADO ACTIVO ORIGINAL
+                                 ================================= -->
+
+                            {% if field.name == 'activa' %}
+
+                                <div class="opportunity-checkbox-panel">
+
+                                    {{ field }}
+
+                                    <div class="opportunity-checkbox-content">
+
+                                        <label for="{{ field.id_for_label }}">
+
+                                            Publicar oportunidad como activa
+
+                                            {% if field.field.required %}
+
+                                                <span class="opportunity-required"
+                                                      aria-hidden="true">*</span>
+
+                                            {% endif %}
+
+                                        </label>
+
+                                        <p class="opportunity-checkbox-description">
+
+                                            Define el estado activo
+                                            de la oportunidad.
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            {% elif field.field.widget.input_type == 'checkbox' %}
+
+                                <!-- OTROS CHECKBOX -->
+
+                                <div class="opportunity-checkbox-panel">
+
+                                    {{ field }}
+
+                                    <div class="opportunity-checkbox-content">
+
+                                        <label for="{{ field.id_for_label }}">
+
+                                            {{ field.label }}
+
+                                            {% if field.field.required %}
+
+                                                <span class="opportunity-required"
+                                                      aria-hidden="true">*</span>
+
+                                            {% endif %}
+
+                                        </label>
+
+                                    </div>
+
+                                </div>
+
+                            {% else %}
+
+                                <!-- OTROS CONTROLES ORIGINALES -->
+
+                                <label class="form-label"
+                                       for="{{ field.id_for_label }}">
+
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+
+                                        <span class="opportunity-required"
+                                              aria-hidden="true">*</span>
+
+                                    {% endif %}
+
+                                </label>
+
+                                {{ field }}
+
+                            {% endif %}
+
+                            <!-- =================================
+                                 TEXTO DE AYUDA ORIGINAL
+                                 ================================= -->
+
+                            {% if field.help_text %}
+
+                                <div class="opportunity-field-help"
+                                     id="{{ field.auto_id }}_helptext">
+
+                                    <i class="bi bi-info-circle"
+                                       aria-hidden="true"></i>
+
+                                    <span>
+
+                                        {{ field.help_text }}
+
+                                    </span>
+
+                                </div>
+
+                            {% endif %}
+
+                            <!-- =================================
+                                 ERRORES INDIVIDUALES
+                                 ================================= -->
+
+                            {% if field.errors %}
+
+                                <div id="{{ field.auto_id }}_error">
+
+                                    {% for error in field.errors %}
+
+                                        <div class="opportunity-field-error">
+
+                                            <i class="bi bi-exclamation-circle"
+                                               aria-hidden="true"></i>
+
+                                            <span>{{ error }}</span>
+
+                                        </div>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             ACCIONES ORIGINALES DEL FORMULARIO
+             ========================================= -->
+
+        <div class="opportunity-form-footer">
+
+            <p class="opportunity-required-note">
+
+                Los campos marcados con
+                <span>*</span>
+                son obligatorios.
+
+            </p>
+
+            <div class="opportunity-form-actions">
+
+                <!-- CANCELAR -->
+
+                <a href="{% url 'oportunidades:listar' %}"
+                   class="opportunity-form-cancel">
+
+                    <i class="bi bi-x-lg"
+                       aria-hidden="true"></i>
+
+                    Cancelar
+
+                </a>
+
+                <!-- GUARDAR OPORTUNIDAD -->
+
+                <button type="submit"
+                        class="btn btn-primary opportunity-form-save">
+
+                    <i class="bi bi-save"
+                       aria-hidden="true"></i>
+
+                    Guardar oportunidad
+
+                </button>
+
+            </div>
 
         </div>
-    </div>
+
+    </form>
 
 </div>
+
+<!-- =============================================
+     ORGANIZACIÓN EXCLUSIVAMENTE VISUAL
+
+     No modifica los nombres, valores,
+     atributos ni validaciones de Django.
+     ============================================= -->
+
+<script>
+
+    (function () {
+
+        const page = document.querySelector(
+            '.opportunity-form-page'
+        );
+
+        if (!page) {
+            return;
+        }
+
+        // =========================================
+        // CLASIFICACIÓN VISUAL DE CAMPOS
+        // =========================================
+
+        const fieldGroups = {
+
+            general: [
+                'titulo',
+                'tipo',
+                'entidad',
+                'descripcion'
+            ],
+
+            requirements: [
+                'requisitos'
+            ],
+
+            location: [
+                'modalidad',
+                'ubicacion'
+            ],
+
+            contact: [
+                'contacto',
+                'enlace_postulacion'
+            ],
+
+            status: [
+                'fecha_inicio',
+                'fecha_publicacion',
+                'fecha_cierre',
+                'activa',
+                'activo',
+                'estado'
+            ]
+
+        };
+
+        const fields = page.querySelectorAll(
+            '.opportunity-field[data-field-name]'
+        );
+
+        fields.forEach(function (field) {
+
+            const fieldName = field.dataset.fieldName;
+
+            let targetGroup = 'additional';
+
+            Object.keys(fieldGroups).forEach(function (group) {
+
+                if (fieldGroups[group].includes(fieldName)) {
+
+                    targetGroup = group;
+
+                }
+
+            });
+
+            const target = page.querySelector(
+                '[data-opportunity-fields="' + targetGroup + '"]'
+            );
+
+            // Mover únicamente el contenedor visual.
+
+            if (target) {
+
+                target.appendChild(field);
+
+            }
+
+            // =====================================
+            // AJUSTE VISUAL DEL ANCHO
+            // =====================================
+
+            if (
+                fieldName === 'descripcion' ||
+                fieldName === 'requisitos' ||
+                fieldName === 'entidad' ||
+                fieldName === 'activa' ||
+                fieldName === 'enlace_postulacion' ||
+                fieldName === 'contacto' ||
+                field.querySelector('textarea') ||
+                field.querySelector('.opportunity-checkbox-panel')
+            ) {
+
+                field.classList.remove('col-md-6');
+
+            }
+
+        });
+
+        // =========================================
+        // MOSTRAR SOLO SECCIONES CON CAMPOS
+        // =========================================
+
+        const sections = page.querySelectorAll(
+            '[data-opportunity-section]'
+        );
+
+        sections.forEach(function (section) {
+
+            const sectionFields = section.querySelectorAll(
+                '.opportunity-field'
+            );
+
+            section.hidden = sectionFields.length === 0;
+
+        });
+
+        // Título de los campos no clasificados.
+
+        const additionalTitle = page.querySelector(
+            '#opportunity-additional-title'
+        );
+
+        if (additionalTitle) {
+
+            additionalTitle.textContent =
+                'Información adicional';
+
+        }
+
+    })();
+
+</script>
 
 {% endblock %}

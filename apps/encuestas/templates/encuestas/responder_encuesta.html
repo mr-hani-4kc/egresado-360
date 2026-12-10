@@ -1,105 +1,1681 @@
-
 {% extends 'base.html' %}
+
+{% block title %}Responder encuesta | Egresado 360{% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
+<style>
 
-    <div class="mb-4">
-        <span class="badge bg-primary mb-2">
-            <i class="bi bi-clipboard-check me-1"></i>
-            Encuestas institucionales
-        </span>
-        <h3 class="fw-bold">Tu opinión es importante</h3>
-        <p class="text-secondary">
-            Comparte tu experiencia y ayúdanos a mejorar la formación profesional.
+    /* =============================================
+       RESPONDER ENCUESTA - EGRESADO 360
+       ============================================= */
+
+    .answer-page {
+        max-width: 1100px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* ENCABEZADO PRINCIPAL */
+
+    .answer-heading {
+        margin-bottom: 25px;
+    }
+
+    .answer-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .answer-back i {
+        font-size: 16px;
+    }
+
+    .answer-back:hover {
+        color: #5063DF;
+    }
+
+    .answer-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .answer-heading p {
+        color: #69738A;
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       PORTADA DE LA ENCUESTA
+       ============================================= */
+
+    .answer-cover {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 23px;
+        min-height: 190px;
+        padding: 30px 32px;
+        margin-bottom: 25px;
+        background: linear-gradient(
+            115deg,
+            #5063DF 0%,
+            #6860EF 65%,
+            #8067EF 100%
+        );
+        border-radius: 18px;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    .answer-cover::before {
+        content: "";
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        top: -160px;
+        right: -35px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .08);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .answer-cover::after {
+        content: "";
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        right: 140px;
+        bottom: -165px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .06);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .answer-cover-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 83px;
+        height: 83px;
+        min-width: 83px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, .18);
+        border: 1px solid rgba(255, 255, 255, .24);
+        color: #FFFFFF;
+        font-size: 37px;
+    }
+
+    .answer-cover-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .answer-cover-label {
+        display: block;
+        color: #E5E1FA;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        margin-bottom: 9px;
+    }
+
+    .answer-cover-title {
+        color: #FFFFFF;
+        font-size: 25px;
+        font-weight: 500;
+        letter-spacing: -.5px;
+        line-height: 1.5;
+        margin-bottom: 9px;
+        overflow-wrap: anywhere;
+    }
+
+    .answer-cover-description {
+        color: #F0EDFC;
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 15px;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+
+    .answer-cover-date {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border: 1px solid rgba(255, 255, 255, .20);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, .14);
+        color: #FFFFFF;
+        font-size: 11px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .answer-cover-date i {
+        font-size: 14px;
+    }
+
+    /* =============================================
+       PROGRESO VISUAL DE LA ENCUESTA
+       ============================================= */
+
+    .answer-progress-card {
+        padding: 21px 25px;
+        margin-bottom: 26px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 15px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+    }
+
+    .answer-progress-card[hidden] {
+        display: none !important;
+    }
+
+    .answer-progress-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .answer-progress-title {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .answer-progress-title i {
+        color: #6860EF;
+        font-size: 17px;
+    }
+
+    .answer-progress-value {
+        color: #5063DF;
+        font-size: 13px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .answer-progress-track {
+        width: 100%;
+        height: 8px;
+        overflow: hidden;
+        background: #E5E1FA;
+        border-radius: 20px;
+    }
+
+    .answer-progress-fill {
+        width: 0;
+        height: 100%;
+        background: linear-gradient(
+            90deg,
+            #5063DF,
+            #8067EF
+        );
+        border-radius: 20px;
+        transition: width .3s ease;
+    }
+
+    .answer-progress-caption {
+        color: #69738A;
+        font-size: 11px;
+        line-height: 1.7;
+        margin-top: 10px;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       ENCABEZADO DEL CUESTIONARIO
+       ============================================= */
+
+    .answer-list-heading {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 21px;
+    }
+
+    .answer-list-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        border-radius: 12px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 21px;
+    }
+
+    .answer-list-heading h2 {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    .answer-list-heading p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       TARJETAS INDIVIDUALES DE PREGUNTAS
+       ============================================= */
+
+    .answer-question-card {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        margin-bottom: 22px;
+        overflow: hidden;
+    }
+
+    .answer-question-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 23px 26px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .answer-question-number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+        border-radius: 11px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 18px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .answer-question-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .answer-question-title {
+        color: #192437;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.7;
+        margin-bottom: 9px;
+        overflow-wrap: anywhere;
+    }
+
+    .answer-question-body {
+        padding: 24px 26px;
+    }
+
+    /* =============================================
+       PREGUNTAS OBLIGATORIAS Y OPCIONALES
+       ============================================= */
+
+    .answer-question-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 9px;
+        border-radius: 6px;
+        font-size: 10px;
+        font-weight: 500;
+    }
+
+    .answer-required {
+        background: #FCE3E7;
+        color: #A53C51;
+    }
+
+    .answer-optional {
+        background: #EEEDF2;
+        color: #626878;
+    }
+
+    .answer-question-status i {
+        font-size: 10px;
+    }
+
+    /* =============================================
+       CONTROLES ORIGINALES DE DJANGO
+       ============================================= */
+
+    .answer-field {
+        min-width: 0;
+    }
+
+    .answer-field + .answer-field {
+        margin-top: 17px;
+    }
+
+    .answer-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .answer-field select,
+    .answer-field textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 45px;
+        padding: 12px 15px;
+        background-color: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #192437;
+        font-family: 'Manrope', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        transition: border-color .2s ease,
+                    box-shadow .2s ease;
+    }
+
+    .answer-field select {
+        padding-right: 36px;
+    }
+
+    .answer-field textarea {
+        min-height: 125px;
+        resize: vertical;
+    }
+
+    .answer-field input::placeholder,
+    .answer-field textarea::placeholder {
+        color: #87909F;
+        font-size: 12px;
+    }
+
+    .answer-field input:focus,
+    .answer-field select:focus,
+    .answer-field textarea:focus {
+        outline: none;
+        border-color: #6860EF;
+        box-shadow: 0 0 0 3px rgba(104, 96, 239, .09);
+    }
+
+    .answer-field input:disabled,
+    .answer-field select:disabled,
+    .answer-field textarea:disabled {
+        background-color: #F3F2F7;
+        color: #69738A;
+        cursor: not-allowed;
+    }
+
+    .answer-field input[readonly],
+    .answer-field textarea[readonly] {
+        background-color: #F7F6FC;
+    }
+
+    /* =============================================
+       OPCIÓN ÚNICA Y OPCIÓN MÚLTIPLE
+       ============================================= */
+
+    .answer-field input[type="radio"],
+    .answer-field input[type="checkbox"] {
+        width: 19px;
+        height: 19px;
+        margin: 0;
+        float: none;
+        flex-shrink: 0;
+        accent-color: #6860EF;
+        cursor: pointer;
+        vertical-align: middle;
+    }
+
+    .answer-field input[type="radio"]:checked,
+    .answer-field input[type="checkbox"]:checked {
+        background-color: #6860EF;
+        border-color: #6860EF;
+    }
+
+    .answer-field input[type="radio"]:focus-visible,
+    .answer-field input[type="checkbox"]:focus-visible {
+        outline: 2px solid #6860EF;
+        outline-offset: 3px;
+    }
+
+    /* Estilos para grupos generados por Django */
+
+    .answer-field ul {
+        padding-left: 0;
+        list-style: none;
+        margin-bottom: 0;
+    }
+
+    .answer-choice {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-height: 48px;
+        padding: 13px 15px;
+        margin-bottom: 10px;
+        background: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #192437;
+        font-size: 13px;
+        line-height: 1.7;
+        cursor: pointer;
+        transition: background-color .2s ease,
+                    border-color .2s ease;
+    }
+
+    .answer-choice:last-child {
+        margin-bottom: 0;
+    }
+
+    .answer-choice:hover {
+        background: #FAF9FD;
+        border-color: #CFC8F2;
+    }
+
+    .answer-choice.is-selected {
+        background: #F0EDFC;
+        border-color: #6860EF;
+    }
+
+    .answer-choice label {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        width: 100%;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin: 0;
+        cursor: pointer;
+    }
+
+    label.answer-choice {
+        font-weight: 400;
+    }
+
+    .answer-choice .form-check-label {
+        margin: 0;
+    }
+
+    /* =============================================
+       TEXTOS DE AYUDA
+       ============================================= */
+
+    .answer-help {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        color: #69738A;
+        font-size: 11px;
+        line-height: 1.7;
+        margin-top: 9px;
+    }
+
+    .answer-help i {
+        color: #6860EF;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    /* =============================================
+       MENSAJES DE ERROR
+       ============================================= */
+
+    .answer-error-summary {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 15px 17px;
+        margin-bottom: 20px;
+        background: #FCE3E7;
+        border: 1px solid #F4CDD5;
+        border-radius: 11px;
+        color: #A53C51;
+    }
+
+    .answer-error-summary > i {
+        flex-shrink: 0;
+        font-size: 20px;
+    }
+
+    .answer-error-summary h4 {
+        color: #A53C51;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 7px;
+    }
+
+    .answer-error-summary .errorlist {
+        padding-left: 16px;
+        margin-bottom: 0;
+        font-size: 12px;
+        line-height: 1.7;
+        list-style: disc;
+    }
+
+    .answer-field-error {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        margin-top: 8px;
+        color: #A53C51;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .answer-field-error i {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .answer-field.has-error input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .answer-field.has-error textarea,
+    .answer-field.has-error select {
+        border-color: #D95C5C;
+    }
+
+    .answer-field.has-error .answer-choice {
+        border-color: #EAB5C0;
+    }
+
+    /* =============================================
+       ENCUESTA SIN PREGUNTAS
+       ============================================= */
+
+    .answer-empty {
+        padding: 42px 25px;
+        margin-bottom: 23px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        text-align: center;
+    }
+
+    .answer-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 68px;
+        height: 68px;
+        margin: 0 auto 17px;
+        border-radius: 18px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 30px;
+    }
+
+    .answer-empty h3 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .answer-empty p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       TARJETA FINAL DE AGRADECIMIENTO
+       ============================================= */
+
+    .answer-submit-card {
+        padding: 25px 26px;
+        margin-top: 26px;
+        margin-bottom: 28px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+    }
+
+    .answer-submit-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 23px;
+        padding-bottom: 21px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .answer-submit-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 54px;
+        height: 54px;
+        min-width: 54px;
+        border-radius: 14px;
+        background: #DCF5E7;
+        color: #246747;
+        font-size: 25px;
+    }
+
+    .answer-submit-header h2 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    .answer-submit-header p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .answer-submit-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .answer-submit-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        max-width: 380px;
+        color: #69738A;
+        font-size: 11px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .answer-submit-note i {
+        color: #6860EF;
+        flex-shrink: 0;
+        font-size: 14px;
+    }
+
+    /* =============================================
+       BOTONES DEL FORMULARIO
+       ============================================= */
+
+    .answer-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .answer-return,
+    .answer-send {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 19px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .answer-return {
+        background: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        color: #69738A;
+        transition: .2s ease;
+    }
+
+    .answer-return:hover {
+        background: #F0EDFC;
+        border-color: #D6D2F0;
+        color: #5063DF;
+    }
+
+    .answer-return i,
+    .answer-send i {
+        font-size: 16px;
+    }
+
+    .answer-back:focus-visible,
+    .answer-return:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 3px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .answer-heading h1 {
+            font-size: 23px;
+        }
+
+        .answer-cover {
+            padding: 24px;
+            gap: 17px;
+        }
+
+        .answer-cover-icon {
+            width: 68px;
+            height: 68px;
+            min-width: 68px;
+            font-size: 29px;
+            border-radius: 17px;
+        }
+
+        .answer-cover-title {
+            font-size: 21px;
+        }
+
+        .answer-question-header,
+        .answer-question-body,
+        .answer-progress-card,
+        .answer-submit-card {
+            padding: 20px;
+        }
+
+        .answer-question-title {
+            font-size: 15px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .answer-cover {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 21px;
+            gap: 16px;
+            border-radius: 15px;
+        }
+
+        .answer-cover-icon {
+            width: 57px;
+            height: 57px;
+            min-width: 57px;
+            font-size: 25px;
+        }
+
+        .answer-cover-title {
+            font-size: 19px;
+        }
+
+        .answer-cover-description {
+            font-size: 12px;
+        }
+
+        .answer-list-heading h2 {
+            font-size: 17px;
+        }
+
+        .answer-question-card,
+        .answer-submit-card {
+            border-radius: 14px;
+        }
+
+        .answer-question-header,
+        .answer-question-body,
+        .answer-progress-card,
+        .answer-submit-card {
+            padding: 17px;
+        }
+
+        .answer-question-number {
+            width: 35px;
+            height: 35px;
+            min-width: 35px;
+            font-size: 15px;
+        }
+
+        .answer-question-header {
+            gap: 11px;
+        }
+
+        .answer-question-title {
+            font-size: 14px;
+        }
+
+        .answer-choice {
+            padding: 12px;
+        }
+
+        .answer-choice,
+        .answer-choice label {
+            font-size: 12px;
+        }
+
+        .answer-submit-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .answer-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .answer-return,
+        .answer-send {
+            width: 100%;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .answer-page *,
+        .answer-page *::before,
+        .answer-page *::after {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="answer-page">
+
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
+
+    <div class="answer-heading">
+
+        <a href="{% url 'encuestas:listar_encuestas' %}"
+           class="answer-back">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver a encuestas
+
+        </a>
+
+        <h1>Tu opinión es importante</h1>
+
+        <p>
+
+            Comparte tu experiencia y ayúdanos
+            a mejorar la formación profesional.
+
         </p>
+
     </div>
 
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-body p-4">
-            <small class="text-secondary fw-bold">ENCUESTA DISPONIBLE</small>
+    <!-- =============================================
+         PORTADA DE LA ENCUESTA
+         ============================================= -->
 
-            <h4 class="fw-bold mt-2">
+    <section class="answer-cover"
+             aria-labelledby="answer-cover-title">
+
+        <div class="answer-cover-icon">
+
+            <i class="bi bi-clipboard-check"
+               aria-hidden="true"></i>
+
+        </div>
+
+        <div class="answer-cover-content">
+
+            <span class="answer-cover-label">
+
+                Encuestas institucionales
+
+            </span>
+
+            <h2 class="answer-cover-title"
+                id="answer-cover-title">
+
                 {{ encuesta.titulo }}
-            </h4>
 
-            <p class="text-secondary mb-2">
-                {{ encuesta.descripcion }}
+            </h2>
+
+            <p class="answer-cover-description">{{ encuesta.descripcion }}</p>
+
+            <span class="answer-cover-date">
+
+                <i class="bi bi-calendar-event"
+                   aria-hidden="true"></i>
+
+                Fecha límite:
+                {{ encuesta.fecha_fin|date:"d/m/Y" }}
+
+            </span>
+
+        </div>
+
+    </section>
+
+    <!-- =============================================
+         PROGRESO EXCLUSIVAMENTE VISUAL
+
+         Se calcula a partir de los controles
+         existentes en el formulario.
+         ============================================= -->
+
+    <section class="answer-progress-card"
+             id="answer-progress-card"
+             aria-label="Progreso del cuestionario"
+             hidden>
+
+        <div class="answer-progress-header">
+
+            <span class="answer-progress-title">
+
+                <i class="bi bi-bar-chart-steps"
+                   aria-hidden="true"></i>
+
+                Progreso de la encuesta
+
+            </span>
+
+            <span class="answer-progress-value"
+                  id="answer-progress-value"
+                  aria-live="polite">
+            </span>
+
+        </div>
+
+        <div class="answer-progress-track"
+             id="answer-progress-track"
+             role="progressbar"
+             aria-label="Preguntas con respuesta ingresada"
+             aria-valuemin="0"
+             aria-valuemax="100"
+             aria-valuenow="0">
+
+            <div class="answer-progress-fill"
+                 id="answer-progress-fill">
+            </div>
+
+        </div>
+
+        <p class="answer-progress-caption">
+
+            Preguntas con respuesta ingresada.
+            El progreso no representa respuestas guardadas.
+
+        </p>
+
+    </section>
+
+    <!-- =============================================
+         ENCABEZADO DEL CUESTIONARIO
+         ============================================= -->
+
+    <div class="answer-list-heading">
+
+        <div class="answer-list-icon">
+
+            <i class="bi bi-list-check"
+               aria-hidden="true"></i>
+
+        </div>
+
+        <div>
+
+            <h2>Cuestionario</h2>
+
+            <p>
+
+                Responde las preguntas de acuerdo
+                con tu experiencia personal.
+
             </p>
 
-            <span class="badge bg-light text-primary border">
-                <i class="bi bi-calendar-event me-1"></i>
-                Fecha límite: {{ encuesta.fecha_fin|date:"d/m/Y" }}
-            </span>
         </div>
+
     </div>
 
-    <form method="POST">
+    <!-- =============================================
+         FORMULARIO ORIGINAL DE DJANGO
+         ============================================= -->
+
+    <form method="POST"
+          id="graduate-answer-form">
+
         {% csrf_token %}
 
+        <!-- =========================================
+             PREGUNTAS ORIGINALES
+             ========================================= -->
+
         {% for item in formularios %}
-            <div class="card border-0 shadow-sm mb-3">
-                <div class="card-body p-4">
 
-                    <div class="d-flex align-items-start gap-3 mb-3">
-                        <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
-                             style="width:36px;height:36px;background:#eaf3fa;color:#173557;font-weight:bold;">
-                            {{ forloop.counter }}
-                        </div>
+            <section class="answer-question-card"
+                     data-answer-question
+                     aria-labelledby="answer-question-{{ forloop.counter }}">
 
-                        <div>
-                            <h6 class="fw-bold mb-1">
-                                {{ item.pregunta.enunciado }}
-                            </h6>
+                <!-- ENCABEZADO DE LA PREGUNTA -->
 
-                            {% if item.pregunta.obligatoria %}
-                                <small class="text-danger">
-                                    <i class="bi bi-asterisk"></i> Obligatoria
-                                </small>
-                            {% else %}
-                                <small class="text-secondary">Opcional</small>
-                            {% endif %}
-                        </div>
+                <div class="answer-question-header">
+
+                    <div class="answer-question-number"
+                         aria-hidden="true">
+
+                        {{ forloop.counter|stringformat:"02d" }}
+
                     </div>
 
-                    {% for field in item.formulario %}
-                        {{ field }}
+                    <div class="answer-question-content">
 
-                        {% if field.errors %}
-                            <div class="text-danger small mt-2">
-                                {{ field.errors }}
-                            </div>
+                        <h3 class="answer-question-title"
+                            id="answer-question-{{ forloop.counter }}">
+
+                            {{ item.pregunta.enunciado }}
+
+                        </h3>
+
+                        <!-- CONDICIÓN ORIGINAL -->
+
+                        {% if item.pregunta.obligatoria %}
+
+                            <span class="answer-question-status answer-required">
+
+                                <i class="bi bi-asterisk"
+                                   aria-hidden="true"></i>
+
+                                Obligatoria
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="answer-question-status answer-optional">
+
+                                Opcional
+
+                            </span>
+
                         {% endif %}
+
+                    </div>
+
+                </div>
+
+                <!-- =================================
+                     FORMULARIO DE LA PREGUNTA
+                     ================================= -->
+
+                <div class="answer-question-body"
+                     role="group"
+                     aria-labelledby="answer-question-{{ forloop.counter }}">
+
+                    <!-- CAMPOS OCULTOS ORIGINALES -->
+
+                    {% for hidden in item.formulario.hidden_fields %}
+
+                        {{ hidden }}
+
+                        {% for error in hidden.errors %}
+
+                            <div class="answer-field-error">
+
+                                {{ hidden.label }}: {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+                    <!-- ERRORES GENERALES -->
+
+                    {% if item.formulario.non_field_errors %}
+
+                        <div class="answer-error-summary"
+                             role="alert">
+
+                            <i class="bi bi-exclamation-circle"
+                               aria-hidden="true"></i>
+
+                            <div>
+
+                                <h4>Revisa tu respuesta</h4>
+
+                                {{ item.formulario.non_field_errors }}
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+                    <!-- =================================
+                         WIDGETS ORIGINALES DE DJANGO
+
+                         No se modifican los nombres,
+                         valores ni tipos de controles.
+                         ================================= -->
+
+                    {% for field in item.formulario.visible_fields %}
+
+                        <div class="answer-field {% if field.errors %}has-error{% endif %}">
+
+                            {{ field }}
+
+                            <!-- TEXTOS DE AYUDA -->
+
+                            {% if field.help_text %}
+
+                                <div class="answer-help"
+                                     id="{{ field.auto_id }}_helptext">
+
+                                    <i class="bi bi-info-circle"
+                                       aria-hidden="true"></i>
+
+                                    <span>{{ field.help_text }}</span>
+
+                                </div>
+
+                            {% endif %}
+
+                            <!-- ERRORES ORIGINALES -->
+
+                            {% if field.errors %}
+
+                                <div id="{{ field.auto_id }}_error">
+
+                                    {% for error in field.errors %}
+
+                                        <div class="answer-field-error">
+
+                                            <i class="bi bi-exclamation-circle"
+                                               aria-hidden="true"></i>
+
+                                            <span>{{ error }}</span>
+
+                                        </div>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
                     {% endfor %}
 
                 </div>
-            </div>
+
+            </section>
 
         {% empty %}
-            <div class="alert alert-info">
-                Esta encuesta todavía no tiene preguntas registradas.
-            </div>
-        {% endfor %}
 
-        <div class="card border-0 shadow-sm">
-            <div class="card-body p-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
-                <div>
-                    <strong class="d-block">Gracias por participar</strong>
-                    <small class="text-secondary">
-                        Tu opinión contribuye a mejorar nuestra institución.
-                    </small>
+            <!-- =====================================
+                 ENCUESTA SIN PREGUNTAS
+                 ===================================== -->
+
+            <div class="answer-empty">
+
+                <div class="answer-empty-icon">
+
+                    <i class="bi bi-clipboard-x"
+                       aria-hidden="true"></i>
+
                 </div>
 
-                <button class="btn btn-primary" type="submit">
-                    <i class="bi bi-send me-2"></i>
-                    Enviar respuestas
-                </button>
+                <h3>No hay preguntas registradas</h3>
+
+                <p>
+
+                    Esta encuesta todavía no tiene
+                    preguntas registradas.
+
+                </p>
+
             </div>
-        </div>
+
+        {% endfor %}
+
+        <!-- =========================================
+             TARJETA FINAL DE AGRADECIMIENTO
+             ========================================= -->
+
+        <section class="answer-submit-card"
+                 aria-labelledby="answer-submit-title">
+
+            <div class="answer-submit-header">
+
+                <div class="answer-submit-icon">
+
+                    <i class="bi bi-heart"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="answer-submit-title">
+
+                        Gracias por participar
+
+                    </h2>
+
+                    <p>
+
+                        Tu opinión contribuye a mejorar
+                        nuestra institución.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="answer-submit-footer">
+
+                <p class="answer-submit-note">
+
+                    <i class="bi bi-info-circle"
+                       aria-hidden="true"></i>
+
+                    <span>
+
+                        Revisa tus respuestas antes
+                        de enviarlas.
+
+                    </span>
+
+                </p>
+
+                <div class="answer-actions">
+
+                    <!-- VOLVER AL LISTADO -->
+
+                    <a href="{% url 'encuestas:listar_encuestas' %}"
+                       class="answer-return">
+
+                        <i class="bi bi-arrow-left"
+                           aria-hidden="true"></i>
+
+                        Volver a encuestas
+
+                    </a>
+
+                    <!-- ENVÍO ORIGINAL DEL FORMULARIO -->
+
+                    <button class="btn btn-primary answer-send"
+                            type="submit">
+
+                        <i class="bi bi-send"
+                           aria-hidden="true"></i>
+
+                        Enviar respuestas
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
 
     </form>
 
 </div>
+
+<!-- =============================================
+     JAVASCRIPT EXCLUSIVAMENTE VISUAL
+
+     - Resalta las alternativas seleccionadas.
+     - Calcula el progreso de respuestas ingresadas.
+     - No modifica valores ni validaciones.
+     - No almacena respuestas.
+     - No intercepta el envío del formulario.
+     ============================================= -->
+
+<script>
+
+    (function () {
+
+        const page = document.querySelector('.answer-page');
+
+        if (!page) {
+            return;
+        }
+
+        const form = page.querySelector(
+            '#graduate-answer-form'
+        );
+
+        if (!form) {
+            return;
+        }
+
+        const questions = Array.from(
+            form.querySelectorAll('[data-answer-question]')
+        );
+
+        const progressCard = page.querySelector(
+            '#answer-progress-card'
+        );
+
+        const progressValue = page.querySelector(
+            '#answer-progress-value'
+        );
+
+        const progressFill = page.querySelector(
+            '#answer-progress-fill'
+        );
+
+        const progressTrack = page.querySelector(
+            '#answer-progress-track'
+        );
+
+        // =========================================
+        // IDENTIFICAR ALTERNATIVAS DE RESPUESTA
+        // =========================================
+
+        const choiceInputs = form.querySelectorAll(
+            '.answer-field input[type="radio"], ' +
+            '.answer-field input[type="checkbox"]'
+        );
+
+        choiceInputs.forEach(function (input) {
+
+            const field = input.closest('.answer-field');
+
+            if (!field) {
+                return;
+            }
+
+            // Django puede generar diferentes
+            // estructuras HTML para las alternativas.
+
+            let choice = input.closest('.form-check');
+
+            if (
+                choice &&
+                choice.querySelectorAll(
+                    'input[type="radio"], input[type="checkbox"]'
+                ).length !== 1
+            ) {
+
+                choice = null;
+
+            }
+
+            if (!choice) {
+
+                const parent = input.parentElement;
+
+                if (
+                    parent &&
+                    parent.tagName === 'LABEL' &&
+                    parent.querySelectorAll(
+                        'input[type="radio"], input[type="checkbox"]'
+                    ).length === 1
+                ) {
+
+                    choice = parent;
+
+                }
+
+            }
+
+            if (!choice) {
+
+                const listItem = input.closest('li');
+
+                if (
+                    listItem &&
+                    listItem.querySelectorAll(
+                        'input[type="radio"], input[type="checkbox"]'
+                    ).length === 1
+                ) {
+
+                    choice = listItem;
+
+                }
+
+            }
+
+            if (!choice) {
+
+                const parent = input.parentElement;
+
+                if (
+                    parent &&
+                    parent !== field &&
+                    parent.querySelectorAll(
+                        'input[type="radio"], input[type="checkbox"]'
+                    ).length === 1
+                ) {
+
+                    choice = parent;
+
+                }
+
+            }
+
+            if (
+                choice &&
+                field.contains(choice)
+            ) {
+
+                choice.classList.add('answer-choice');
+
+            }
+
+        });
+
+        // =========================================
+        // RESALTAR LAS ALTERNATIVAS SELECCIONADAS
+        // =========================================
+
+        function updateChoiceAppearance() {
+
+            const choices = form.querySelectorAll(
+                '.answer-choice'
+            );
+
+            choices.forEach(function (choice) {
+
+                const input = choice.querySelector(
+                    'input[type="radio"], input[type="checkbox"]'
+                );
+
+                if (input) {
+
+                    choice.classList.toggle(
+                        'is-selected',
+                        input.checked
+                    );
+
+                }
+
+            });
+
+        }
+
+        // =========================================
+        // IDENTIFICAR PREGUNTAS CON RESPUESTA
+        // =========================================
+
+        function questionHasAnswer(question) {
+
+            const controls = question.querySelectorAll(
+                '.answer-field input:not([type="hidden"]), ' +
+                '.answer-field textarea, ' +
+                '.answer-field select'
+            );
+
+            return Array.from(controls).some(
+                function (control) {
+
+                    if (control.disabled) {
+                        return false;
+                    }
+
+                    if (
+                        control.type === 'radio' ||
+                        control.type === 'checkbox'
+                    ) {
+
+                        return control.checked;
+
+                    }
+
+                    if (control.type === 'file') {
+
+                        return Boolean(
+                            control.files &&
+                            control.files.length
+                        );
+
+                    }
+
+                    if (
+                        control.type === 'button' ||
+                        control.type === 'submit' ||
+                        control.type === 'reset'
+                    ) {
+
+                        return false;
+
+                    }
+
+                    if (
+                        control.tagName === 'SELECT' &&
+                        control.multiple
+                    ) {
+
+                        return Array.from(
+                            control.selectedOptions
+                        ).some(function (option) {
+
+                            return option.value.trim() !== '';
+
+                        });
+
+                    }
+
+                    return String(
+                        control.value || ''
+                    ).trim() !== '';
+
+                }
+            );
+
+        }
+
+        // =========================================
+        // ACTUALIZAR PROGRESO VISUAL
+        // =========================================
+
+        function updateProgress() {
+
+            const total = questions.length;
+
+            if (
+                total === 0 ||
+                !progressCard ||
+                !progressValue ||
+                !progressFill ||
+                !progressTrack
+            ) {
+
+                return;
+
+            }
+
+            const answered = questions.filter(
+                questionHasAnswer
+            ).length;
+
+            const percentage = Math.round(
+                (answered / total) * 100
+            );
+
+            progressCard.hidden = false;
+
+            progressValue.textContent =
+                answered + ' de ' + total;
+
+            progressFill.style.width =
+                percentage + '%';
+
+            progressTrack.setAttribute(
+                'aria-valuenow',
+                percentage
+            );
+
+            progressTrack.setAttribute(
+                'aria-valuetext',
+                answered + ' de ' + total +
+                ' preguntas con respuesta ingresada'
+            );
+
+        }
+
+        // =========================================
+        // EVENTOS EXCLUSIVAMENTE VISUALES
+        // =========================================
+
+        form.addEventListener('change', function () {
+
+            updateChoiceAppearance();
+            updateProgress();
+
+        });
+
+        form.addEventListener('input', function () {
+
+            updateProgress();
+
+        });
+
+        // ESTADO INICIAL DEL FORMULARIO
+
+        updateChoiceAppearance();
+        updateProgress();
+
+        // RESTAURACIÓN DEL NAVEGADOR
+
+        window.addEventListener('pageshow', function () {
+
+            updateChoiceAppearance();
+            updateProgress();
+
+        });
+
+    })();
+
+</script>
 
 {% endblock %}
