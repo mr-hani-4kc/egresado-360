@@ -1,56 +1,1106 @@
-
 {% extends 'base.html' %}
+
+{% block title %}{{ titulo }} | Egresado 360{% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
+<style>
 
-    <div class="mb-4">
-        <h4 class="fw-bold">{{ titulo }}</h4>
-        <p class="text-muted">
+    /* =============================================
+       FORMULARIO DE ENCUESTAS - EGRESADO 360
+       ============================================= */
+
+    .survey-form-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* ENCABEZADO PRINCIPAL */
+
+    .survey-form-heading {
+        margin-bottom: 26px;
+    }
+
+    .survey-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        margin-bottom: 18px;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .survey-back i {
+        font-size: 16px;
+    }
+
+    .survey-back:hover {
+        color: #5063DF;
+    }
+
+    .survey-form-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .survey-form-heading p {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       TARJETAS DEL FORMULARIO
+       ============================================= */
+
+    .survey-form-section {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        margin-bottom: 23px;
+        overflow: hidden;
+    }
+
+    .survey-form-section[hidden] {
+        display: none !important;
+    }
+
+    .survey-section-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 23px 26px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .survey-section-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .survey-icon-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .survey-icon-yellow {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    .survey-icon-green {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .survey-icon-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .survey-section-header h2 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .survey-section-header p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .survey-section-body {
+        padding: 26px;
+    }
+
+    /* =============================================
+       CAMPOS DEL FORMULARIO
+       ============================================= */
+
+    .survey-field {
+        min-width: 0;
+    }
+
+    .survey-field .form-label {
+        display: inline-block;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 9px;
+    }
+
+    .survey-required {
+        color: #B84D5C;
+        margin-left: 3px;
+    }
+
+    /* CONTROLES ORIGINALES DE DJANGO */
+
+    .survey-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .survey-field select,
+    .survey-field textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 11px 14px;
+        background-color: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #192437;
+        font-family: 'Manrope', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.6;
+        transition:
+            border-color .2s ease,
+            box-shadow .2s ease;
+    }
+
+    .survey-field select {
+        padding-right: 36px;
+    }
+
+    .survey-field textarea {
+        min-height: 130px;
+        resize: vertical;
+    }
+
+    .survey-field input::placeholder,
+    .survey-field textarea::placeholder {
+        color: #87909F;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .survey-field input:focus,
+    .survey-field select:focus,
+    .survey-field textarea:focus {
+        outline: none;
+        border-color: #6860EF;
+        box-shadow: 0 0 0 3px rgba(104, 96, 239, .09);
+    }
+
+    .survey-field input:disabled,
+    .survey-field select:disabled,
+    .survey-field textarea:disabled {
+        background-color: #F3F2F7;
+        color: #69738A;
+        cursor: not-allowed;
+    }
+
+    .survey-field input[readonly],
+    .survey-field textarea[readonly] {
+        background-color: #F7F6FC;
+    }
+
+    /* =============================================
+       CASILLAS DE VERIFICACIÓN
+       ============================================= */
+
+    .survey-checkbox-panel {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 18px;
+        background: #F7F6FC;
+        border: 1px solid #EFEDF5;
+        border-radius: 11px;
+    }
+
+    .survey-field input[type="checkbox"],
+    .survey-field input[type="radio"] {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+        accent-color: #5063DF;
+        cursor: pointer;
+    }
+
+    .survey-checkbox-panel input[type="checkbox"] {
+        float: none;
+        margin: 0;
+    }
+
+    .survey-field input[type="checkbox"]:checked,
+    .survey-field input[type="radio"]:checked {
+        background-color: #5063DF;
+        border-color: #5063DF;
+    }
+
+    .survey-checkbox-panel label {
+        margin: 0;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    /* =============================================
+       TEXTOS DE AYUDA
+       ============================================= */
+
+    .survey-help {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        margin-top: 8px;
+        color: #69738A;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.7;
+    }
+
+    .survey-help i {
+        flex-shrink: 0;
+        margin-top: 2px;
+        color: #6860EF;
+        font-size: 12px;
+    }
+
+    /* =============================================
+       ERRORES Y VALIDACIONES
+       ============================================= */
+
+    .survey-error-summary {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 17px 20px;
+        margin-bottom: 24px;
+        background: #FCE3E7;
+        border: 1px solid #F4CDD5;
+        border-radius: 13px;
+        color: #A53C51;
+    }
+
+    .survey-error-summary > i {
+        flex-shrink: 0;
+        font-size: 21px;
+    }
+
+    .survey-error-summary h2 {
+        color: #A53C51;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 7px;
+    }
+
+    .survey-error-summary p {
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .survey-error-summary .errorlist {
+        padding-left: 17px;
+        margin-top: 7px;
+        margin-bottom: 0;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .survey-field.has-error input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .survey-field.has-error select,
+    .survey-field.has-error textarea {
+        border-color: #D95C5C;
+    }
+
+    .survey-field.has-error input:focus,
+    .survey-field.has-error select:focus,
+    .survey-field.has-error textarea:focus {
+        box-shadow: 0 0 0 3px rgba(217, 92, 92, .08);
+    }
+
+    .survey-field-error {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        color: #A53C51;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-top: 7px;
+    }
+
+    .survey-field-error i {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    /* =============================================
+       NOTA INFORMATIVA
+       ============================================= */
+
+    .survey-information-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px 18px;
+        margin-top: 23px;
+        background: #F5F4FC;
+        border: 1px solid #EAE6F9;
+        border-radius: 11px;
+    }
+
+    .survey-information-note > i {
+        color: #6860EF;
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .survey-information-note h3 {
+        color: #5063DF;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    .survey-information-note p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       BOTONES Y PIE DEL FORMULARIO
+       ============================================= */
+
+    .survey-form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 17px;
+        margin-top: 27px;
+        margin-bottom: 24px;
+    }
+
+    .survey-required-note {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        margin: 0;
+    }
+
+    .survey-required-note span {
+        color: #B84D5C;
+    }
+
+    .survey-form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 11px;
+    }
+
+    .survey-cancel,
+    .survey-save {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 21px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .survey-cancel {
+        background: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        color: #69738A;
+        transition: .2s ease;
+    }
+
+    .survey-cancel:hover {
+        color: #5063DF;
+        background: #F0EDFC;
+        border-color: #D6D2F0;
+    }
+
+    .survey-save i,
+    .survey-cancel i {
+        font-size: 16px;
+    }
+
+    .survey-back:focus-visible,
+    .survey-cancel:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 3px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .survey-form-heading {
+            margin-bottom: 22px;
+        }
+
+        .survey-form-heading h1 {
+            font-size: 23px;
+        }
+
+        .survey-section-header {
+            padding: 19px;
+        }
+
+        .survey-section-body {
+            padding: 20px;
+        }
+
+        .survey-section-header h2 {
+            font-size: 16px;
+        }
+
+        .survey-section-icon {
+            width: 41px;
+            height: 41px;
+            min-width: 41px;
+            font-size: 19px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .survey-form-section {
+            border-radius: 14px;
+        }
+
+        .survey-section-header {
+            padding: 16px;
+            gap: 10px;
+        }
+
+        .survey-section-body {
+            padding: 17px;
+        }
+
+        .survey-checkbox-panel {
+            padding: 13px;
+        }
+
+        .survey-information-note {
+            padding: 13px;
+        }
+
+        .survey-form-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .survey-form-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 9px;
+        }
+
+        .survey-save,
+        .survey-cancel {
+            padding: 11px 12px;
+            font-size: 12px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .survey-form-page *,
+        .survey-form-page *::before,
+        .survey-form-page *::after {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="survey-form-page">
+
+    <!-- =============================================
+         ENCABEZADO DINÁMICO
+         ============================================= -->
+
+    <div class="survey-form-heading">
+
+        <a href="{% url 'encuestas:administrar_encuestas' %}"
+           class="survey-back">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver a encuestas
+
+        </a>
+
+        <h1>{{ titulo }}</h1>
+
+        <p>
             Completa los datos generales de la encuesta.
         </p>
+
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-4">
+    <!-- =============================================
+         FORMULARIO ORIGINAL DE DJANGO
+         ============================================= -->
 
-            <form method="POST">
-                {% csrf_token %}
+    <form method="POST">
 
-                {% for campo in formulario %}
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">
-                            {{ campo.label }}
-                        </label>
+        {% csrf_token %}
 
-                        {{ campo }}
+        <!-- CAMPOS OCULTOS -->
 
-                        {% if campo.errors %}
-                            <div class="text-danger small mt-1">
-                                {{ campo.errors }}
+        {% for campo in formulario.hidden_fields %}
+
+            {{ campo }}
+
+        {% endfor %}
+
+        <!-- ERRORES GENERALES -->
+
+        {% if formulario.errors %}
+
+            <div class="survey-error-summary"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <h2>Revisa la información ingresada</h2>
+
+                    <p>
+                        Algunos datos son incorrectos
+                        o están incompletos.
+                    </p>
+
+                    {{ formulario.non_field_errors }}
+
+                    {% for campo in formulario.hidden_fields %}
+
+                        {% for error in campo.errors %}
+
+                            <div class="survey-field-error">
+
+                                {{ campo.label }}: {{ error }}
+
                             </div>
-                        {% endif %}
-                    </div>
-                {% endfor %}
 
-                <div class="d-flex gap-2 mt-4">
-                    <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-save me-1"></i>
-                        Guardar encuesta
-                    </button>
+                        {% endfor %}
 
-                    <a href="{% url 'encuestas:administrar_encuestas' %}"
-                       class="btn btn-outline-secondary">
-                        Cancelar
-                    </a>
+                    {% endfor %}
+
                 </div>
 
-            </form>
+            </div>
+
+        {% endif %}
+
+        <!-- =========================================
+             INFORMACIÓN GENERAL
+             ========================================= -->
+
+        <section class="survey-form-section"
+                 data-survey-section="general"
+                 aria-labelledby="survey-general-title"
+                 hidden>
+
+            <div class="survey-section-header">
+
+                <div class="survey-section-icon survey-icon-purple">
+
+                    <i class="bi bi-clipboard-check"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="survey-general-title">
+
+                        Información general
+
+                    </h2>
+
+                    <p>
+
+                        Define los datos principales
+                        de la encuesta.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="survey-section-body">
+
+                <div class="row g-4"
+                     data-survey-fields="general">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             PERIODO DE DISPONIBILIDAD
+             ========================================= -->
+
+        <section class="survey-form-section"
+                 data-survey-section="period"
+                 aria-labelledby="survey-period-title"
+                 hidden>
+
+            <div class="survey-section-header">
+
+                <div class="survey-section-icon survey-icon-yellow">
+
+                    <i class="bi bi-calendar-range"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="survey-period-title">
+
+                        Periodo de disponibilidad
+
+                    </h2>
+
+                    <p>
+
+                        Registra las fechas de inicio
+                        y finalización de la encuesta.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="survey-section-body">
+
+                <div class="row g-4"
+                     data-survey-fields="period">
+                </div>
+
+                <div class="survey-information-note">
+
+                    <i class="bi bi-info-circle"
+                       aria-hidden="true"></i>
+
+                    <div>
+
+                        <h3>Periodo de la encuesta</h3>
+
+                        <p>
+
+                            Verifica que las fechas correspondan
+                            al periodo de participación previsto
+                            para los egresados.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             ESTADO DE LA ENCUESTA
+             ========================================= -->
+
+        <section class="survey-form-section"
+                 data-survey-section="status"
+                 aria-labelledby="survey-status-title"
+                 hidden>
+
+            <div class="survey-section-header">
+
+                <div class="survey-section-icon survey-icon-green">
+
+                    <i class="bi bi-shield-check"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="survey-status-title">
+
+                        Estado de la encuesta
+
+                    </h2>
+
+                    <p>
+
+                        Configura el estado del registro
+                        de la encuesta.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="survey-section-body">
+
+                <div class="row g-4"
+                     data-survey-fields="status">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             CAMPOS DINÁMICOS ORIGINALES
+
+             Todos los campos se renderizan una vez.
+             Los campos no clasificados permanecen
+             en esta sección.
+             ========================================= -->
+
+        <section class="survey-form-section"
+                 data-survey-section="additional"
+                 aria-labelledby="survey-additional-title">
+
+            <div class="survey-section-header">
+
+                <div class="survey-section-icon survey-icon-blue">
+
+                    <i class="bi bi-journal-text"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="survey-additional-title">
+
+                        Datos de la encuesta
+
+                    </h2>
+
+                    <p>
+
+                        Completa la información solicitada.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="survey-section-body">
+
+                <div class="row g-4"
+                     data-survey-fields="additional">
+
+                    {% for campo in formulario.visible_fields %}
+
+                        <div class="col-12 col-md-6 survey-field {% if campo.errors %}has-error{% endif %}"
+                             data-field-name="{{ campo.name }}">
+
+                            <!-- CHECKBOX -->
+
+                            {% if campo.field.widget.input_type == 'checkbox' %}
+
+                                <div class="survey-checkbox-panel">
+
+                                    {{ campo }}
+
+                                    <label for="{{ campo.id_for_label }}">
+
+                                        {{ campo.label }}
+
+                                        {% if campo.field.required %}
+
+                                            <span class="survey-required"
+                                                  aria-hidden="true">*</span>
+
+                                        {% endif %}
+
+                                    </label>
+
+                                </div>
+
+                            {% else %}
+
+                                <!-- OTROS CAMPOS -->
+
+                                <label class="form-label"
+                                       for="{{ campo.id_for_label }}">
+
+                                    {{ campo.label }}
+
+                                    {% if campo.field.required %}
+
+                                        <span class="survey-required"
+                                              aria-hidden="true">*</span>
+
+                                    {% endif %}
+
+                                </label>
+
+                                {{ campo }}
+
+                            {% endif %}
+
+                            <!-- TEXTO DE AYUDA -->
+
+                            {% if campo.help_text %}
+
+                                <div class="survey-help"
+                                     id="{{ campo.auto_id }}_helptext">
+
+                                    <i class="bi bi-info-circle"
+                                       aria-hidden="true"></i>
+
+                                    <span>
+
+                                        {{ campo.help_text }}
+
+                                    </span>
+
+                                </div>
+
+                            {% endif %}
+
+                            <!-- ERRORES INDIVIDUALES -->
+
+                            {% if campo.errors %}
+
+                                <div id="{{ campo.auto_id }}_error">
+
+                                    {% for error in campo.errors %}
+
+                                        <div class="survey-field-error">
+
+                                            <i class="bi bi-exclamation-circle"
+                                               aria-hidden="true"></i>
+
+                                            <span>{{ error }}</span>
+
+                                        </div>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             ACCIONES DEL FORMULARIO
+             ========================================= -->
+
+        <div class="survey-form-footer">
+
+            <p class="survey-required-note">
+
+                Los campos marcados con
+                <span>*</span>
+                son obligatorios.
+
+            </p>
+
+            <div class="survey-form-actions">
+
+                <!-- CANCELAR -->
+
+                <a href="{% url 'encuestas:administrar_encuestas' %}"
+                   class="survey-cancel">
+
+                    <i class="bi bi-x-lg"
+                       aria-hidden="true"></i>
+
+                    Cancelar
+
+                </a>
+
+                <!-- GUARDAR ENCUESTA -->
+
+                <button type="submit"
+                        class="btn btn-primary survey-save">
+
+                    <i class="bi bi-save"
+                       aria-hidden="true"></i>
+
+                    Guardar encuesta
+
+                </button>
+
+            </div>
 
         </div>
-    </div>
+
+    </form>
 
 </div>
+
+<!-- =============================================
+     ORGANIZACIÓN VISUAL DE LOS CAMPOS
+
+     No cambia nombres, valores, atributos
+     ni validaciones de Django.
+     ============================================= -->
+
+<script>
+
+    (function () {
+
+        const page = document.querySelector(
+            '.survey-form-page'
+        );
+
+        if (!page) {
+            return;
+        }
+
+        // Clasificación visual de los campos conocidos.
+
+        const fieldGroups = {
+
+            general: [
+                'titulo',
+                'descripcion'
+            ],
+
+            period: [
+                'fecha_inicio',
+                'fecha_fin'
+            ],
+
+            status: [
+                'activa',
+                'estado',
+                'activo'
+            ]
+
+        };
+
+        const fields = page.querySelectorAll(
+            '.survey-field[data-field-name]'
+        );
+
+        fields.forEach(function (field) {
+
+            const fieldName = field.dataset.fieldName;
+
+            let targetGroup = 'additional';
+
+            Object.keys(fieldGroups).forEach(function (group) {
+
+                if (fieldGroups[group].includes(fieldName)) {
+
+                    targetGroup = group;
+
+                }
+
+            });
+
+            const target = page.querySelector(
+                '[data-survey-fields="' + targetGroup + '"]'
+            );
+
+            if (target) {
+
+                target.appendChild(field);
+
+            }
+
+            // Ajuste exclusivamente visual del ancho.
+
+            if (
+                targetGroup === 'general' ||
+                targetGroup === 'status' ||
+                field.querySelector('textarea') ||
+                field.querySelector('.survey-checkbox-panel')
+            ) {
+
+                field.classList.remove('col-md-6');
+
+            }
+
+        });
+
+        // Mostrar solo las tarjetas que contienen campos.
+
+        const sections = page.querySelectorAll(
+            '[data-survey-section]'
+        );
+
+        sections.forEach(function (section) {
+
+            const sectionFields = section.querySelectorAll(
+                '.survey-field'
+            );
+
+            section.hidden = sectionFields.length === 0;
+
+        });
+
+        // Actualizar el título de la sección complementaria.
+
+        const additionalTitle = page.querySelector(
+            '#survey-additional-title'
+        );
+
+        if (additionalTitle) {
+
+            additionalTitle.textContent = 'Información adicional';
+
+        }
+
+    })();
+
+</script>
 
 {% endblock %}

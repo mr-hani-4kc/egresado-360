@@ -1,74 +1,1274 @@
-
 {% extends 'base.html' %}
 
-{% block title %}Nuevo seguimiento{% endblock %}
+{% block title %}Nuevo seguimiento | Egresado 360{% endblock %}
 
 {% block content %}
-<div class="container-fluid">
 
-    <div class="mb-4">
+<style>
+
+    /* =============================================
+       REGISTRO DE SEGUIMIENTOS - EGRESADO 360
+       ============================================= */
+
+    .tracking-form-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* =============================================
+       ENCABEZADO
+       ============================================= */
+
+    .tracking-form-heading {
+        margin-bottom: 26px;
+    }
+
+    .tracking-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        margin-bottom: 18px;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .tracking-back i {
+        font-size: 16px;
+    }
+
+    .tracking-back:hover {
+        color: #5063DF;
+    }
+
+    .tracking-form-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .tracking-form-heading p {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       TARJETAS DEL FORMULARIO
+       ============================================= */
+
+    .tracking-form-section {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        margin-bottom: 23px;
+        overflow: hidden;
+    }
+
+    .tracking-section-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 23px 26px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .tracking-section-icon {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .tracking-icon-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .tracking-icon-green {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .tracking-icon-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .tracking-icon-yellow {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    .tracking-icon-pink {
+        background: #FCE3E7;
+        color: #A53C51;
+    }
+
+    .tracking-section-header h2 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .tracking-section-header p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .tracking-section-body {
+        padding: 26px;
+    }
+
+    /* =============================================
+       CAMPOS DEL FORMULARIO
+       ============================================= */
+
+    .tracking-field {
+        min-width: 0;
+    }
+
+    .tracking-field .form-label {
+        display: inline-block;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 9px;
+    }
+
+    .tracking-required {
+        color: #B84D5C;
+        margin-left: 3px;
+    }
+
+    /* WIDGETS ORIGINALES DE DJANGO */
+
+    .tracking-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .tracking-field select,
+    .tracking-field textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 11px 14px;
+        background-color: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #192437;
+        font-family: 'Manrope', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.6;
+        transition:
+            border-color .2s ease,
+            box-shadow .2s ease;
+    }
+
+    .tracking-field select {
+        padding-right: 36px;
+    }
+
+    .tracking-field textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .tracking-field input::placeholder,
+    .tracking-field textarea::placeholder {
+        color: #87909F;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .tracking-field input:focus,
+    .tracking-field select:focus,
+    .tracking-field textarea:focus {
+        outline: none;
+        border-color: #6860EF;
+        box-shadow: 0 0 0 3px rgba(104, 96, 239, .09);
+    }
+
+    .tracking-field input:disabled,
+    .tracking-field select:disabled,
+    .tracking-field textarea:disabled {
+        background: #F3F2F7;
+        color: #69738A;
+        cursor: not-allowed;
+    }
+
+    .tracking-field input[readonly],
+    .tracking-field textarea[readonly] {
+        background: #F7F6FC;
+    }
+
+    /* CHECKBOX Y RADIO BUTTONS */
+
+    .tracking-field input[type="checkbox"],
+    .tracking-field input[type="radio"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #5063DF;
+        cursor: pointer;
+    }
+
+    .tracking-field input[type="checkbox"]:checked,
+    .tracking-field input[type="radio"]:checked {
+        background-color: #5063DF;
+        border-color: #5063DF;
+    }
+
+    /* =============================================
+       TEXTOS DE AYUDA
+       ============================================= */
+
+    .tracking-help {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        color: #69738A;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-top: 8px;
+    }
+
+    .tracking-help i {
+        flex-shrink: 0;
+        margin-top: 2px;
+        color: #6860EF;
+        font-size: 12px;
+    }
+
+    /* =============================================
+       ERRORES Y VALIDACIONES
+       ============================================= */
+
+    .tracking-error-summary {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        background: #FCE3E7;
+        border: 1px solid #F4CDD5;
+        border-radius: 13px;
+        padding: 17px 20px;
+        color: #A53C51;
+        margin-bottom: 24px;
+    }
+
+    .tracking-error-summary > i {
+        flex-shrink: 0;
+        font-size: 21px;
+    }
+
+    .tracking-error-summary h2 {
+        color: #A53C51;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 7px;
+    }
+
+    .tracking-error-summary p {
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .tracking-error-summary .errorlist {
+        padding-left: 17px;
+        margin-bottom: 0;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .tracking-field.has-error input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .tracking-field.has-error select,
+    .tracking-field.has-error textarea {
+        border-color: #D95C5C;
+    }
+
+    .tracking-field.has-error input:focus,
+    .tracking-field.has-error select:focus,
+    .tracking-field.has-error textarea:focus {
+        box-shadow: 0 0 0 3px rgba(217, 92, 92, .08);
+    }
+
+    .tracking-field-error {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        color: #A53C51;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.6;
+        margin-top: 7px;
+    }
+
+    .tracking-field-error i {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    /* =============================================
+       NOTA INFORMATIVA
+       ============================================= */
+
+    .tracking-information-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px 18px;
+        margin-top: 23px;
+        background: #F5F4FC;
+        border: 1px solid #EAE6F9;
+        border-radius: 11px;
+    }
+
+    .tracking-information-note > i {
+        color: #6860EF;
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .tracking-information-note h3 {
+        color: #5063DF;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    .tracking-information-note p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       BOTONES Y PIE DEL FORMULARIO
+       ============================================= */
+
+    .tracking-form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 17px;
+        margin-top: 27px;
+        margin-bottom: 24px;
+    }
+
+    .tracking-required-note {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        margin: 0;
+    }
+
+    .tracking-required-note span {
+        color: #B84D5C;
+    }
+
+    .tracking-form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 11px;
+    }
+
+    .tracking-cancel {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 11px 21px;
+        background: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .tracking-cancel:hover {
+        color: #5063DF;
+        background: #F0EDFC;
+        border-color: #D6D2F0;
+    }
+
+    .tracking-save {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 23px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .tracking-save i,
+    .tracking-cancel i {
+        font-size: 16px;
+    }
+
+    .tracking-back:focus-visible,
+    .tracking-cancel:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 2px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .tracking-form-heading {
+            margin-bottom: 22px;
+        }
+
+        .tracking-form-heading h1 {
+            font-size: 23px;
+        }
+
+        .tracking-section-header {
+            padding: 19px;
+        }
+
+        .tracking-section-body {
+            padding: 20px;
+        }
+
+        .tracking-section-header h2 {
+            font-size: 16px;
+        }
+
+        .tracking-section-icon {
+            width: 41px;
+            height: 41px;
+            min-width: 41px;
+            font-size: 19px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .tracking-form-section {
+            border-radius: 14px;
+        }
+
+        .tracking-section-header {
+            padding: 16px;
+            gap: 10px;
+        }
+
+        .tracking-section-body {
+            padding: 17px;
+        }
+
+        .tracking-information-note {
+            padding: 13px;
+            gap: 9px;
+        }
+
+        .tracking-form-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .tracking-form-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 9px;
+        }
+
+        .tracking-save,
+        .tracking-cancel {
+            padding: 11px 12px;
+            font-size: 12px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .tracking-back,
+        .tracking-field input,
+        .tracking-field select,
+        .tracking-field textarea,
+        .tracking-cancel,
+        .tracking-save {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="tracking-form-page">
+
+    <!-- =============================================
+         ENCABEZADO
+         ============================================= -->
+
+    <div class="tracking-form-heading">
+
         <a href="{% url 'seguimiento:listar_seguimientos' %}"
-           class="text-decoration-none">
-            <i class="bi bi-arrow-left"></i> Volver a seguimientos
+           class="tracking-back">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver a seguimientos
+
         </a>
 
-        <h2 class="fw-bold mt-3">Registrar seguimiento</h2>
-        <p class="text-muted">
-            Completa la información del contacto realizado al egresado.
+        <h1>Registrar seguimiento</h1>
+
+        <p>
+
+            Completa la información del contacto
+            realizado al egresado.
+
         </p>
+
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-4">
+    <!-- =============================================
+         FORMULARIO ORIGINAL DE DJANGO
+         ============================================= -->
 
-            <form method="POST">
-                {% csrf_token %}
+    <form method="POST">
 
-                {% if form.non_field_errors %}
-                    <div class="alert alert-danger">
+        {% csrf_token %}
+
+        <!-- CAMPOS OCULTOS ORIGINALES -->
+
+        {% for hidden in form.hidden_fields %}
+
+            {{ hidden }}
+
+        {% endfor %}
+
+        <!-- ERRORES GENERALES -->
+
+        {% if form.errors %}
+
+            <div class="tracking-error-summary"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <h2>Revisa la información ingresada</h2>
+
+                    <p>
+
+                        Algunos datos son incorrectos
+                        o están incompletos.
+
+                    </p>
+
+                    {% if form.non_field_errors %}
+
                         {{ form.non_field_errors }}
+
+                    {% endif %}
+
+                    {% for hidden in form.hidden_fields %}
+
+                        {% for error in hidden.errors %}
+
+                            <div class="tracking-field-error">
+
+                                {{ hidden.label }}: {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+        <!-- =============================================
+             IDENTIFICACIÓN DEL EGRESADO
+             ============================================= -->
+
+        {% if form.egresado and not form.egresado.is_hidden %}
+
+            <section class="tracking-form-section"
+                     aria-labelledby="tracking-graduate-title">
+
+                <div class="tracking-section-header">
+
+                    <div class="tracking-section-icon tracking-icon-purple">
+
+                        <i class="bi bi-person-vcard"
+                           aria-hidden="true"></i>
+
                     </div>
-                {% endif %}
 
-                <div class="row">
-                    {% for field in form %}
-                        <div class="col-md-6 mb-3">
+                    <div>
 
-                            <label for="{{ field.id_for_label }}"
-                                   class="form-label fw-semibold">
+                        <h2 id="tracking-graduate-title">
+
+                            Identificación del egresado
+
+                        </h2>
+
+                        <p>
+
+                            Selecciona al egresado
+                            correspondiente al seguimiento.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="tracking-section-body">
+
+                    {% with field=form.egresado %}
+
+                        <div class="tracking-field {% if field.errors %}has-error{% endif %}">
+
+                            <label class="form-label"
+                                   for="{{ field.id_for_label }}">
+
                                 {{ field.label }}
+
+                                {% if field.field.required %}
+
+                                    <span class="tracking-required"
+                                          aria-hidden="true">*</span>
+
+                                {% endif %}
+
                             </label>
 
                             {{ field }}
 
-                            {% for error in field.errors %}
-                                <div class="text-danger small">
-                                    {{ error }}
+                            {% if field.help_text %}
+
+                                <div class="tracking-help">
+
+                                    <i class="bi bi-info-circle"
+                                       aria-hidden="true"></i>
+
+                                    <span>{{ field.help_text }}</span>
+
                                 </div>
+
+                            {% endif %}
+
+                            {% for error in field.errors %}
+
+                                <div class="tracking-field-error">
+
+                                    <i class="bi bi-exclamation-circle"
+                                       aria-hidden="true"></i>
+
+                                    <span>{{ error }}</span>
+
+                                </div>
+
                             {% endfor %}
 
                         </div>
+
+                    {% endwith %}
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+        <!-- =============================================
+             INFORMACIÓN DE CONTACTO
+             ============================================= -->
+
+        <section class="tracking-form-section"
+                 aria-labelledby="tracking-contact-title">
+
+            <div class="tracking-section-header">
+
+                <div class="tracking-section-icon tracking-icon-green">
+
+                    <i class="bi bi-telephone"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="tracking-contact-title">
+
+                        Información de contacto
+
+                    </h2>
+
+                    <p>
+
+                        Registra los detalles del contacto
+                        realizado al egresado.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="tracking-section-body">
+
+                <div class="row g-4">
+
+                    {% for field in form.visible_fields %}
+
+                        {% if field.name == 'fecha_contacto' or field.name == 'estado_contacto' or field.name == 'medio_contacto' %}
+
+                            <div class="col-12 col-md-6 tracking-field {% if field.errors %}has-error{% endif %}">
+
+                                <label class="form-label"
+                                       for="{{ field.id_for_label }}">
+
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+
+                                        <span class="tracking-required"
+                                              aria-hidden="true">*</span>
+
+                                    {% endif %}
+
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.help_text %}
+
+                                    <div class="tracking-help">
+
+                                        <i class="bi bi-info-circle"
+                                           aria-hidden="true"></i>
+
+                                        <span>{{ field.help_text }}</span>
+
+                                    </div>
+
+                                {% endif %}
+
+                                {% for error in field.errors %}
+
+                                    <div class="tracking-field-error">
+
+                                        <i class="bi bi-exclamation-circle"
+                                           aria-hidden="true"></i>
+
+                                        <span>{{ error }}</span>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
+
                     {% endfor %}
+
                 </div>
 
-                <hr>
+            </div>
 
-                <div class="d-flex justify-content-end gap-2">
-                    <a href="{% url 'seguimiento:listar_seguimientos' %}"
-                       class="btn btn-light">
-                        Cancelar
-                    </a>
+        </section>
 
-                    <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-save me-1"></i>
-                        Guardar seguimiento
-                    </button>
+        <!-- =============================================
+             SITUACIÓN LABORAL
+             ============================================= -->
+
+        <section class="tracking-form-section"
+                 aria-labelledby="tracking-employment-title">
+
+            <div class="tracking-section-header">
+
+                <div class="tracking-section-icon tracking-icon-blue">
+
+                    <i class="bi bi-briefcase"
+                       aria-hidden="true"></i>
+
                 </div>
 
-            </form>
+                <div>
+
+                    <h2 id="tracking-employment-title">
+
+                        Situación laboral
+
+                    </h2>
+
+                    <p>
+
+                        Documenta la situación profesional
+                        y laboral del egresado.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="tracking-section-body">
+
+                <div class="row g-4">
+
+                    {% for field in form.visible_fields %}
+
+                        {% if field.name == 'situacion_laboral' or field.name == 'empresa_registrada' or field.name == 'empresa' or field.name == 'cargo' or field.name == 'tipo_contrato' or field.name == 'remuneracion_mensual' or field.name == 'actividad_independiente' or field.name == 'relacionado_carrera' %}
+
+                            <div class="{% if field.name == 'situacion_laboral' or field.name == 'actividad_independiente' %}col-12{% else %}col-12 col-md-6{% endif %} tracking-field {% if field.errors %}has-error{% endif %}">
+
+                                {% if field.field.widget.input_type == 'checkbox' %}
+
+                                    <div class="d-flex align-items-center gap-2">
+
+                                        {{ field }}
+
+                                        <label class="form-label mb-0"
+                                               for="{{ field.id_for_label }}">
+
+                                            {{ field.label }}
+
+                                            {% if field.field.required %}
+
+                                                <span class="tracking-required"
+                                                      aria-hidden="true">*</span>
+
+                                            {% endif %}
+
+                                        </label>
+
+                                    </div>
+
+                                {% else %}
+
+                                    <label class="form-label"
+                                           for="{{ field.id_for_label }}">
+
+                                        {{ field.label }}
+
+                                        {% if field.field.required %}
+
+                                            <span class="tracking-required"
+                                                  aria-hidden="true">*</span>
+
+                                        {% endif %}
+
+                                    </label>
+
+                                    {{ field }}
+
+                                {% endif %}
+
+                                {% if field.help_text %}
+
+                                    <div class="tracking-help">
+
+                                        <i class="bi bi-info-circle"
+                                           aria-hidden="true"></i>
+
+                                        <span>{{ field.help_text }}</span>
+
+                                    </div>
+
+                                {% endif %}
+
+                                {% for error in field.errors %}
+
+                                    <div class="tracking-field-error">
+
+                                        <i class="bi bi-exclamation-circle"
+                                           aria-hidden="true"></i>
+
+                                        <span>{{ error }}</span>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =============================================
+             INFORMACIÓN ADICIONAL
+
+             Conserva cualquier campo original que no
+             esté incluido en las otras secciones.
+             ============================================= -->
+
+        <section class="tracking-form-section"
+                 id="tracking-additional-section"
+                 aria-labelledby="tracking-additional-title">
+
+            <div class="tracking-section-header">
+
+                <div class="tracking-section-icon tracking-icon-pink">
+
+                    <i class="bi bi-journal-text"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="tracking-additional-title">
+
+                        Información adicional
+
+                    </h2>
+
+                    <p>
+
+                        Registra los datos complementarios
+                        del seguimiento.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="tracking-section-body">
+
+                <div class="row g-4"
+                     id="tracking-additional-fields">
+
+                    {% for field in form.visible_fields %}
+
+                        {% if field.name != 'egresado' and field.name != 'fecha_contacto' and field.name != 'estado_contacto' and field.name != 'medio_contacto' and field.name != 'situacion_laboral' and field.name != 'empresa_registrada' and field.name != 'empresa' and field.name != 'cargo' and field.name != 'tipo_contrato' and field.name != 'remuneracion_mensual' and field.name != 'actividad_independiente' and field.name != 'relacionado_carrera' and field.name != 'proxima_fecha' %}
+
+                            <div class="{% if field.field.widget.input_type == 'checkbox' or field.name == 'observaciones' or field.name == 'comentarios' %}col-12{% else %}col-12 col-md-6{% endif %} tracking-field {% if field.errors %}has-error{% endif %}">
+
+                                {% if field.field.widget.input_type == 'checkbox' %}
+
+                                    <div class="d-flex align-items-center gap-2">
+
+                                        {{ field }}
+
+                                        <label class="form-label mb-0"
+                                               for="{{ field.id_for_label }}">
+
+                                            {{ field.label }}
+
+                                            {% if field.field.required %}
+
+                                                <span class="tracking-required"
+                                                      aria-hidden="true">*</span>
+
+                                            {% endif %}
+
+                                        </label>
+
+                                    </div>
+
+                                {% else %}
+
+                                    <label class="form-label"
+                                           for="{{ field.id_for_label }}">
+
+                                        {{ field.label }}
+
+                                        {% if field.field.required %}
+
+                                            <span class="tracking-required"
+                                                  aria-hidden="true">*</span>
+
+                                        {% endif %}
+
+                                    </label>
+
+                                    {{ field }}
+
+                                {% endif %}
+
+                                {% if field.help_text %}
+
+                                    <div class="tracking-help">
+
+                                        <i class="bi bi-info-circle"
+                                           aria-hidden="true"></i>
+
+                                        <span>{{ field.help_text }}</span>
+
+                                    </div>
+
+                                {% endif %}
+
+                                {% for error in field.errors %}
+
+                                    <div class="tracking-field-error">
+
+                                        <i class="bi bi-exclamation-circle"
+                                           aria-hidden="true"></i>
+
+                                        <span>{{ error }}</span>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =============================================
+             PRÓXIMO CONTACTO
+             ============================================= -->
+
+        {% if form.proxima_fecha and not form.proxima_fecha.is_hidden %}
+
+            <section class="tracking-form-section"
+                     aria-labelledby="tracking-next-title">
+
+                <div class="tracking-section-header">
+
+                    <div class="tracking-section-icon tracking-icon-yellow">
+
+                        <i class="bi bi-calendar-event"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2 id="tracking-next-title">
+
+                            Próximo contacto
+
+                        </h2>
+
+                        <p>
+
+                            Registra la fecha del siguiente
+                            seguimiento al egresado.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="tracking-section-body">
+
+                    <div class="row g-4">
+
+                        {% with field=form.proxima_fecha %}
+
+                            <div class="col-12 col-md-6 tracking-field {% if field.errors %}has-error{% endif %}">
+
+                                <label class="form-label"
+                                       for="{{ field.id_for_label }}">
+
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+
+                                        <span class="tracking-required"
+                                              aria-hidden="true">*</span>
+
+                                    {% endif %}
+
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.help_text %}
+
+                                    <div class="tracking-help">
+
+                                        <i class="bi bi-info-circle"
+                                           aria-hidden="true"></i>
+
+                                        <span>{{ field.help_text }}</span>
+
+                                    </div>
+
+                                {% endif %}
+
+                                {% for error in field.errors %}
+
+                                    <div class="tracking-field-error">
+
+                                        <i class="bi bi-exclamation-circle"
+                                           aria-hidden="true"></i>
+
+                                        <span>{{ error }}</span>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endwith %}
+
+                    </div>
+
+                    <div class="tracking-information-note">
+
+                        <i class="bi bi-info-circle"
+                           aria-hidden="true"></i>
+
+                        <div>
+
+                            <h3>Continuidad del seguimiento</h3>
+
+                            <p>
+
+                                Verifica la fecha del próximo contacto
+                                para mantener actualizado el seguimiento
+                                institucional del egresado.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+        <!-- =============================================
+             ACCIONES DEL FORMULARIO
+             ============================================= -->
+
+        <div class="tracking-form-footer">
+
+            <p class="tracking-required-note">
+
+                Los campos marcados con
+                <span>*</span>
+                son obligatorios.
+
+            </p>
+
+            <div class="tracking-form-actions">
+
+                <!-- CANCELAR -->
+
+                <a href="{% url 'seguimiento:listar_seguimientos' %}"
+                   class="tracking-cancel">
+
+                    <i class="bi bi-x-lg"
+                       aria-hidden="true"></i>
+
+                    Cancelar
+
+                </a>
+
+                <!-- GUARDAR SEGUIMIENTO -->
+
+                <button type="submit"
+                        class="btn btn-primary tracking-save">
+
+                    <i class="bi bi-save"
+                       aria-hidden="true"></i>
+
+                    Guardar seguimiento
+
+                </button>
+
+            </div>
 
         </div>
-    </div>
+
+    </form>
 
 </div>
+
+<!-- =============================================
+     AJUSTE EXCLUSIVAMENTE VISUAL
+
+     Oculta las tarjetas que no contienen campos.
+     No modifica valores ni validaciones.
+     ============================================= -->
+
+<script>
+
+    (function () {
+
+        const sections = document.querySelectorAll(
+            '.tracking-form-page .tracking-form-section'
+        );
+
+        sections.forEach(function (section) {
+
+            const fields = section.querySelectorAll(
+                '.tracking-field'
+            );
+
+            if (fields.length === 0) {
+
+                section.style.display = 'none';
+
+            }
+
+        });
+
+    })();
+
+</script>
+
 {% endblock %}

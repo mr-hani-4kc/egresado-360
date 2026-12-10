@@ -1,149 +1,1361 @@
-
 {% extends 'base.html' %}
+{% load static %}
 
-{% block title %}Reportes{% endblock %}
+{% block title %}Dashboard | Egresado 360{% endblock %}
 
 {% block content %}
-<div class="container-fluid">
 
-    <div class="mb-4">
-        <h2 class="fw-bold">Reportes del sistema</h2>
-        <p class="text-muted">
+<style>
+
+    /* =============================================
+       DASHBOARD - EGRESADO 360
+       ============================================= */
+
+    .dashboard {
+        max-width: 1600px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* ENCABEZADO */
+
+    .dashboard-heading {
+        margin-bottom: 24px;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        color: #192437;
+        margin-bottom: 6px;
+    }
+
+    .dashboard-heading p {
+        color: #69738A;
+        font-size: 13px;
+        margin-bottom: 0;
+        font-weight: 400;
+    }
+
+    /* =============================================
+       BANNER DE BIENVENIDA
+       ============================================= */
+
+    .welcome-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 210px;
+    border-radius: 18px;
+    padding: 24px 32px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(
+        110deg,
+        #5063DF 0%,
+        #6860EF 60%,
+        #8275F5 100%
+    );
+}
+
+    /* DECORACIONES DEL BANNER */
+
+    .welcome-banner::before {
+        content: '';
+        position: absolute;
+        width: 330px;
+        height: 330px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .06);
+        right: -60px;
+        top: -140px;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .welcome-banner::after {
+        content: '';
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        border: 35px solid rgba(255, 255, 255, .05);
+        right: 24%;
+        bottom: -190px;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* TEXTO DE BIENVENIDA */
+
+    .welcome-content {
+        position: relative;
+        z-index: 2;
+        width: 60%;
+        min-width: 0;
+    }
+
+    .welcome-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 12px;
+        margin-bottom: 14px;
+        border: 1px solid rgba(255, 255, 255, .15);
+        border-radius: 30px;
+        background: rgba(255, 255, 255, .12);
+        color: #FFFFFF;
+        font-size: 11px;
+        font-weight: 400;
+    }
+
+    .welcome-title {
+        color: #FFFFFF;
+        font-size: clamp(26px, 3vw, 36px);
+        font-weight: 500;
+        line-height: 1.3;
+        letter-spacing: -1px;
+        margin: 0 0 12px;
+        overflow-wrap: anywhere;
+    }
+
+   .welcome-description {
+    max-width: 520px;
+    margin-bottom: 14px;
+    color: rgba(255, 255, 255, .95);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+    .welcome-institution {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #FFFFFF;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .welcome-institution i {
+        font-size: 16px;
+    }
+
+    /* ILUSTRACIÓN ORIGINAL */
+
+.welcome-illustration {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 38%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    pointer-events: none;
+}
+
+.welcome-illustration img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    object-position: right bottom;
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 20%
+    );
+
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 20%
+    );
+}
+
+    /* =============================================
+       TÍTULOS DE SECCIONES
+       ============================================= */
+
+    .dashboard-section-heading {
+        margin-bottom: 17px;
+    }
+
+    .dashboard-section-heading h2 {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -.4px;
+        margin-bottom: 5px;
+    }
+
+    .dashboard-section-heading p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       TARJETAS DE INDICADORES
+       ============================================= */
+
+    .dashboard .stat-card {
+        height: 100%;
+        min-height: 165px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        padding: 21px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        transition:
+            transform .2s ease,
+            box-shadow .2s ease;
+    }
+
+    .dashboard .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 22px rgba(40, 35, 90, .07);
+    }
+
+    .stat-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+    }
+
+    .stat-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+    }
+
+    .stat-icon-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .stat-icon-green {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .stat-icon-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .stat-icon-yellow {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    .stat-value {
+        color: #192437;
+        font-size: 29px;
+        font-weight: 500;
+        letter-spacing: -1px;
+        line-height: 1.3;
+        margin-bottom: 5px;
+        overflow-wrap: anywhere;
+    }
+
+    .stat-label {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.6;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       PANELES DEL DASHBOARD
+       ============================================= */
+
+    .dashboard-panels {
+        margin-top: 6px;
+    }
+
+    .dashboard-panel {
+        height: 100%;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+    }
+
+    .panel-header {
+        margin-bottom: 22px;
+    }
+
+    .panel-title {
+        font-size: 17px;
+        font-weight: 500;
+        color: #192437;
+        letter-spacing: -.3px;
+        margin-bottom: 6px;
+    }
+
+    .panel-description {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       GRÁFICO DE SITUACIÓN LABORAL
+       ============================================= */
+
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .chart-empty {
+        min-height: 280px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .chart-empty[hidden] {
+        display: none;
+    }
+
+    .empty-ring {
+        width: 175px;
+        height: 175px;
+        border: 24px solid #EFEDF7;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .empty-ring strong {
+        font-size: 30px;
+        font-weight: 500;
+        color: #192437;
+    }
+
+    .empty-ring span {
+        font-size: 11px;
+        color: #69738A;
+    }
+
+    .chart-empty-text {
+        color: #69738A;
+        font-size: 12px;
+        text-align: center;
+        max-width: 280px;
+        line-height: 1.7;
+    }
+
+    .chart-error {
+        color: #69738A;
+        font-size: 12px;
+        text-align: center;
+        padding: 30px 10px;
+    }
+
+    .chart-error[hidden] {
+        display: none;
+    }
+
+    /* =============================================
+       RESUMEN GENERAL
+       ============================================= */
+
+    .summary-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .summary-item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 15px 0;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .summary-item:last-child {
+        border-bottom: 0;
+    }
+
+    .summary-icon {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+
+    .summary-label {
+        flex: 1;
+        font-size: 12px;
+        font-weight: 400;
+        color: #69738A;
+    }
+
+    .summary-value {
+        font-size: 17px;
+        font-weight: 500;
+        color: #192437;
+    }
+
+    .summary-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        background: #F5F4FC;
+        border-radius: 12px;
+        padding: 14px;
+        margin-top: 20px;
+    }
+
+    .summary-note i {
+        font-size: 17px;
+        color: #6860EF;
+        flex-shrink: 0;
+    }
+
+    .summary-note p {
+        margin-bottom: 0;
+        font-size: 11px;
+        font-weight: 400;
+        color: #69738A;
+        line-height: 1.7;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 1200px) {
+
+        .welcome-banner {
+            padding: 30px;
+            min-height: 230px;
+        }
+
+        .welcome-content {
+            width: 62%;
+        }
+
+        .welcome-illustration {
+            right: 10px;
+            width: 36%;
+        }
+
+        .dashboard .stat-card {
+            padding: 18px;
+        }
+
+    }
+
+    @media (max-width: 768px) {
+
+        .dashboard-heading h1 {
+            font-size: 23px;
+        }
+
+        .welcome-banner {
+            min-height: 250px;
+            padding: 25px;
+            border-radius: 16px;
+        }
+
+        .welcome-content {
+            width: 65%;
+        }
+
+        .welcome-title {
+            font-size: 27px;
+        }
+
+        .welcome-description {
+            font-size: 12px;
+        }
+
+        .welcome-illustration {
+            width: 38%;
+            right: 0;
+        }
+
+        .dashboard-panel {
+            padding: 20px;
+        }
+
+        .stat-value {
+            font-size: 26px;
+        }
+
+        .dashboard .stat-card {
+            min-height: 150px;
+        }
+
+        .chart-container {
+            height: 270px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .welcome-banner {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 24px;
+        }
+
+        .welcome-content {
+            width: 100%;
+        }
+
+        .welcome-title {
+            font-size: 27px;
+        }
+
+        .welcome-illustration {
+            position: relative;
+            width: 100%;
+            height: 155px;
+            right: auto;
+            bottom: auto;
+            margin-top: 15px;
+            margin-bottom: -24px;
+        }
+
+        .welcome-illustration img {
+            height: 155px;
+        }
+
+        .dashboard .stat-card {
+            padding: 14px;
+            min-height: 155px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            font-size: 19px;
+        }
+
+        .dashboard-panel {
+            padding: 17px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .dashboard .stat-card {
+            transition: none;
+        }
+
+        .dashboard .stat-card:hover {
+            transform: none;
+        }
+
+    }
+
+</style>
+
+<div class="dashboard">
+
+    <!-- =============================================
+         ENCABEZADO DEL DASHBOARD
+         ============================================= -->
+
+    <div class="dashboard-heading">
+
+        <h1>Dashboard</h1>
+
+        <p>
             Resumen general del seguimiento de egresados.
         </p>
-    </div>
-
-    <div class="row g-4">
-
-        <div class="col-md-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <p class="text-muted mb-1">Total de egresados</p>
-                            <h2 class="fw-bold">{{ total_egresados }}</h2>
-                        </div>
-                        <i class="bi bi-people fs-1 text-primary"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <p class="text-muted mb-1">Egresados trabajando</p>
-                            <h2 class="fw-bold">{{ total_trabajando }}</h2>
-                        </div>
-                        <i class="bi bi-briefcase fs-1 text-success"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <p class="text-muted mb-1">Seguimientos realizados</p>
-                            <h2 class="fw-bold">{{ total_seguimientos }}</h2>
-                        </div>
-                        <i class="bi bi-clipboard-check fs-1 text-info"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <p class="text-muted mb-1">Experiencias laborales</p>
-                            <h2 class="fw-bold">{{ total_experiencias }}</h2>
-                        </div>
-                        <i class="bi bi-building fs-1 text-warning"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
 
     </div>
 
-    
-    <div class="row g-4 mt-2">
+    <!-- =============================================
+         BANNER DE BIENVENIDA
+         ============================================= -->
 
-        <div class="col-lg-7">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body p-4">
-                    <h5 class="fw-bold mb-1">Situación laboral</h5>
-                    <p class="text-muted small">
-                        Último seguimiento registrado por egresado.
+    <section class="welcome-banner"
+             aria-labelledby="welcome-title">
+
+        <div class="welcome-content">
+
+            <div class="welcome-label">
+
+                <i class="bi bi-stars" aria-hidden="true"></i>
+
+                Bienvenido a Egresado 360
+
+            </div>
+
+            <h2 class="welcome-title" id="welcome-title">
+
+                ¡Hola, {{ request.user.first_name|default:request.user.username|capfirst }}! 👋
+
+            </h2>
+
+            <p class="welcome-description">
+
+                Conectamos el talento de nuestros egresados
+                con nuevas oportunidades. Gestiona y acompaña
+                su crecimiento profesional desde un solo lugar.
+
+            </p>
+
+            <div class="welcome-institution">
+
+                <i class="bi bi-mortarboard" aria-hidden="true"></i>
+
+                <span>IES Público Chancay</span>
+
+            </div>
+
+        </div>
+
+        <div class="welcome-illustration">
+
+            <img
+                src="{% static 'img/bienvenida.webp' %}"
+                alt="Ilustración de una egresada con su laptop">
+
+        </div>
+
+    </section>
+
+    <!-- =============================================
+         INDICADORES GENERALES
+         ============================================= -->
+
+    <section class="mb-4"
+             aria-labelledby="indicators-title">
+
+        <div class="dashboard-section-heading">
+
+            <h2 id="indicators-title">
+                Indicadores generales
+            </h2>
+
+            <p>
+                Conoce el estado actual del seguimiento institucional.
+            </p>
+
+        </div>
+
+        <div class="row g-3 g-xl-4">
+
+            <!-- TOTAL DE EGRESADOS -->
+
+            <div class="col-6 col-xl-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-card-header">
+
+                        <div class="stat-icon stat-icon-purple">
+
+                            <i class="bi bi-people"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value">
+
+                        {{ total_egresados }}
+
+                    </div>
+
+                    <p class="stat-label">
+
+                        Total de egresados
+
                     </p>
 
-                    <div style="height: 280px; position: relative;">
-                        <canvas id="graficoSituacion"></canvas>
+                </div>
+
+            </div>
+
+            <!-- EGRESADOS TRABAJANDO -->
+
+            <div class="col-6 col-xl-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-card-header">
+
+                        <div class="stat-icon stat-icon-green">
+
+                            <i class="bi bi-briefcase"
+                               aria-hidden="true"></i>
+
+                        </div>
+
                     </div>
-                </div>
-            </div>
-        </div>
 
-        <div class="col-lg-5">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body p-4">
-                    <h5 class="fw-bold mb-3">Resumen general</h5>
-                    <p class="text-muted mb-0">
-                        Los indicadores se actualizan automáticamente
-                        según los registros almacenados en el sistema.
+                    <div class="stat-value">
+
+                        {{ total_trabajando }}
+
+                    </div>
+
+                    <p class="stat-label">
+
+                        Egresados trabajando
+
                     </p>
+
                 </div>
+
             </div>
+
+            <!-- SEGUIMIENTOS REALIZADOS -->
+
+            <div class="col-6 col-xl-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-card-header">
+
+                        <div class="stat-icon stat-icon-blue">
+
+                            <i class="bi bi-clipboard-check"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value">
+
+                        {{ total_seguimientos }}
+
+                    </div>
+
+                    <p class="stat-label">
+
+                        Seguimientos realizados
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- EXPERIENCIAS LABORALES -->
+
+            <div class="col-6 col-xl-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-card-header">
+
+                        <div class="stat-icon stat-icon-yellow">
+
+                            <i class="bi bi-building"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value">
+
+                        {{ total_experiencias }}
+
+                    </div>
+
+                    <p class="stat-label">
+
+                        Experiencias laborales
+
+                    </p>
+
+                </div>
+
+            </div>
+
         </div>
 
-    </div>
+    </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- =============================================
+         ESTADÍSTICAS Y RESUMEN GENERAL
+         ============================================= -->
 
-    {{ situaciones|json_script:"datos-situacion" }}
+    <section aria-labelledby="statistics-title">
 
-    <script>
-        const datosSituacion = JSON.parse(
-            document.getElementById('datos-situacion').textContent
-        );
+        <div class="dashboard-section-heading">
 
-        const etiquetas = datosSituacion.map(item => item.nombre);
-        const cantidades = datosSituacion.map(item => item.cantidad);
+            <h2 id="statistics-title">
 
-        new Chart(document.getElementById('graficoSituacion'), {
-            type: 'doughnut',
-            data: {
-                labels: etiquetas,
-                datasets: [{
-                    data: cantidades,
-                    backgroundColor: [
-                        '#173557',
-                        '#239B78',
-                        '#D95C5C',
-                        '#D9A441'
-                    ],
-                    borderWidth: 0
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: 'bottom'
-                    }
-                }
-            }
-        });
-    </script>
+                Estadísticas y seguimiento
 
+            </h2>
+
+            <p>
+
+                Visualiza la información registrada en el sistema.
+
+            </p>
+
+        </div>
+
+        <div class="row g-4 dashboard-panels">
+
+            <!-- GRÁFICO DE SITUACIÓN LABORAL -->
+
+            <div class="col-lg-7">
+
+                <div class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <h3 class="panel-title">
+
+                            Situación laboral
+
+                        </h3>
+
+                        <p class="panel-description">
+
+                            Último seguimiento registrado por egresado.
+
+                        </p>
+
+                    </div>
+
+                    <!-- GRÁFICO CON DATOS REALES -->
+
+                    <div class="chart-container"
+                         id="situacionChartContainer">
+
+                        <canvas
+                            id="graficoSituacion"
+                            role="img"
+                            aria-label="Gráfico de situación laboral de egresados">
+                        </canvas>
+
+                    </div>
+
+                    <!-- ESTADO SIN REGISTROS -->
+
+                    <div class="chart-empty"
+                         id="situacionEmpty"
+                         hidden>
+
+                        <div class="empty-ring">
+
+                            <strong>0</strong>
+
+                            <span>Registros</span>
+
+                        </div>
+
+                        <div class="chart-empty-text">
+
+                            Aún no hay registros de situación laboral
+                            para mostrar.
+
+                        </div>
+
+                    </div>
+
+                    <!-- ERROR DE CARGA DEL GRÁFICO -->
+
+                    <p class="chart-error"
+                       id="situacionError"
+                       hidden>
+
+                        No se pudo cargar el gráfico de situación laboral.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- RESUMEN GENERAL -->
+
+            <div class="col-lg-5">
+
+                <div class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <h3 class="panel-title">
+
+                            Resumen general
+
+                        </h3>
+
+                        <p class="panel-description">
+
+                            Información actualizada de los registros institucionales.
+
+                        </p>
+
+                    </div>
+
+                    <div class="summary-list">
+
+                        <!-- RESUMEN EGRESADOS -->
+
+                        <div class="summary-item">
+
+                            <div class="summary-icon stat-icon-purple">
+
+                                <i class="bi bi-people"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                            <span class="summary-label">
+
+                                Egresados registrados
+
+                            </span>
+
+                            <span class="summary-value">
+
+                                {{ total_egresados }}
+
+                            </span>
+
+                        </div>
+
+                        <!-- RESUMEN TRABAJANDO -->
+
+                        <div class="summary-item">
+
+                            <div class="summary-icon stat-icon-green">
+
+                                <i class="bi bi-briefcase"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                            <span class="summary-label">
+
+                                Egresados trabajando
+
+                            </span>
+
+                            <span class="summary-value">
+
+                                {{ total_trabajando }}
+
+                            </span>
+
+                        </div>
+
+                        <!-- RESUMEN SEGUIMIENTOS -->
+
+                        <div class="summary-item">
+
+                            <div class="summary-icon stat-icon-blue">
+
+                                <i class="bi bi-clipboard-check"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                            <span class="summary-label">
+
+                                Seguimientos realizados
+
+                            </span>
+
+                            <span class="summary-value">
+
+                                {{ total_seguimientos }}
+
+                            </span>
+
+                        </div>
+
+                        <!-- RESUMEN EXPERIENCIAS -->
+
+                        <div class="summary-item">
+
+                            <div class="summary-icon stat-icon-yellow">
+
+                                <i class="bi bi-building"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                            <span class="summary-label">
+
+                                Experiencias laborales
+
+                            </span>
+
+                            <span class="summary-value">
+
+                                {{ total_experiencias }}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- NOTA INFORMATIVA -->
+
+                    <div class="summary-note">
+
+                        <i class="bi bi-info-circle"
+                           aria-hidden="true"></i>
+
+                        <p>
+
+                            Los indicadores se actualizan automáticamente
+                            según los registros almacenados en el sistema.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
 
 </div>
+
+<!-- =============================================
+     CHART.JS
+     ============================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- DATOS ORIGINALES DE DJANGO -->
+
+{{ situaciones|json_script:"datos-situacion" }}
+
+<script>
+
+    (function () {
+
+        const chartContainer = document.getElementById(
+            'situacionChartContainer'
+        );
+
+        const emptyState = document.getElementById(
+            'situacionEmpty'
+        );
+
+        const errorState = document.getElementById(
+            'situacionError'
+        );
+
+        try {
+
+            /* DATOS REALES DE DJANGO */
+
+            const datosSituacion = JSON.parse(
+                document.getElementById(
+                    'datos-situacion'
+                ).textContent
+            );
+
+            if (!Array.isArray(datosSituacion)) {
+                throw new Error('Datos de situación laboral no válidos.');
+            }
+
+            const etiquetas = datosSituacion.map(
+                item => item.nombre
+            );
+
+            const cantidades = datosSituacion.map(
+                item => Number(item.cantidad)
+            );
+
+            if (
+                cantidades.some(
+                    cantidad => !Number.isFinite(cantidad) || cantidad < 0
+                )
+            ) {
+                throw new Error('Cantidades no válidas.');
+            }
+
+            const totalRegistros = cantidades.reduce(
+                (total, cantidad) => total + cantidad,
+                0
+            );
+
+            /* ESTADO VACÍO */
+
+            if (totalRegistros === 0) {
+
+                chartContainer.hidden = true;
+                emptyState.hidden = false;
+
+                return;
+
+            }
+
+            if (typeof Chart === 'undefined') {
+                throw new Error('Chart.js no está disponible.');
+            }
+
+            /* PALETA DEL PROTOTIPO */
+
+            const paleta = [
+                '#6860EF',
+                '#65C8C4',
+                '#F4B8DB',
+                '#F5DF96',
+                '#84B6EF',
+                '#FFA494'
+            ];
+
+            const colores = etiquetas.map(
+                (_, index) => paleta[index % paleta.length]
+            );
+
+            /* TEXTO CENTRAL DEL GRÁFICO */
+
+            const textoCentral = {
+
+                id: 'textoCentral',
+
+                afterDraw(chart) {
+
+                    const { ctx, chartArea } = chart;
+
+                    if (!chartArea) {
+                        return;
+                    }
+
+                    const centroX = (
+                        chartArea.left + chartArea.right
+                    ) / 2;
+
+                    const centroY = (
+                        chartArea.top + chartArea.bottom
+                    ) / 2;
+
+                    ctx.save();
+
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+
+                    ctx.fillStyle = '#192437';
+
+                    ctx.font = '500 30px Manrope, Arial, sans-serif';
+
+                    ctx.fillText(
+                        String(totalRegistros),
+                        centroX,
+                        centroY - 8
+                    );
+
+                    ctx.fillStyle = '#69738A';
+
+                    ctx.font = '400 11px Manrope, Arial, sans-serif';
+
+                    ctx.fillText(
+                        'Registros',
+                        centroX,
+                        centroY + 16
+                    );
+
+                    ctx.restore();
+
+                }
+
+            };
+
+            /* CONFIGURACIÓN VISUAL DEL GRÁFICO */
+
+            new Chart(
+                document.getElementById('graficoSituacion'),
+                {
+
+                    type: 'doughnut',
+
+                    data: {
+
+                        labels: etiquetas,
+
+                        datasets: [
+
+                            {
+
+                                data: cantidades,
+
+                                backgroundColor: colores,
+
+                                borderColor: '#FFFFFF',
+
+                                borderWidth: 3,
+
+                                hoverOffset: 6,
+
+                                borderRadius: 5
+
+                            }
+
+                        ]
+
+                    },
+
+                    options: {
+
+                        responsive: true,
+
+                        maintainAspectRatio: false,
+
+                        cutout: '74%',
+
+                        animation: window.matchMedia(
+                            '(prefers-reduced-motion: reduce)'
+                        ).matches ? false : {
+
+                            duration: 700
+
+                        },
+
+                        layout: {
+
+                            padding: 5
+
+                        },
+
+                        plugins: {
+
+                            legend: {
+
+                                position: 'bottom',
+
+                                labels: {
+
+                                    color: '#69738A',
+
+                                    usePointStyle: true,
+
+                                    pointStyle: 'circle',
+
+                                    padding: 18,
+
+                                    boxWidth: 8,
+
+                                    boxHeight: 8,
+
+                                    font: {
+
+                                        family: 'Manrope, Arial, sans-serif',
+
+                                        size: 11,
+
+                                        weight: '400'
+
+                                    }
+
+                                }
+
+                            },
+
+                            tooltip: {
+
+                                backgroundColor: '#192437',
+
+                                titleColor: '#FFFFFF',
+
+                                bodyColor: '#FFFFFF',
+
+                                padding: 12,
+
+                                cornerRadius: 9,
+
+                                titleFont: {
+
+                                    family: 'Manrope, Arial, sans-serif',
+
+                                    weight: '500',
+
+                                    size: 12
+
+                                },
+
+                                bodyFont: {
+
+                                    family: 'Manrope, Arial, sans-serif',
+
+                                    size: 12
+
+                                }
+
+                            }
+
+                        }
+
+                    },
+
+                    plugins: [textoCentral]
+
+                }
+
+            );
+
+        } catch (error) {
+
+            chartContainer.hidden = true;
+
+            emptyState.hidden = true;
+
+            errorState.hidden = false;
+
+            console.error(
+                'Error al cargar la situación laboral:',
+                error
+            );
+
+        }
+
+    })();
+
+</script>
+
 {% endblock %}

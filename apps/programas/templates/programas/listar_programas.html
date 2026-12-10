@@ -1,107 +1,926 @@
-
 {% extends 'base.html' %}
+
+{% block title %}Programas de estudio | Egresado 360{% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
+<style>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    /* =============================================
+       PROGRAMAS DE ESTUDIO - EGRESADO 360
+       ============================================= */
+
+    .programs-page {
+        max-width: 1600px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* =============================================
+       ENCABEZADO PRINCIPAL
+       ============================================= */
+
+    .programs-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 27px;
+    }
+
+    .programs-heading h1 {
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        color: #192437;
+        margin-bottom: 7px;
+    }
+
+    .programs-heading p {
+        font-size: 13px;
+        font-weight: 400;
+        color: #69738A;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .programs-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 12px 19px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .programs-add i {
+        font-size: 17px;
+    }
+
+    /* =============================================
+       TARJETAS DE PROGRAMAS
+       ============================================= */
+
+    .program-card {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        margin-bottom: 24px;
+        overflow: hidden;
+    }
+
+    .program-card-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 25px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    /* IDENTIDAD DEL PROGRAMA */
+
+    .program-identity {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .program-icon {
+        width: 59px;
+        height: 59px;
+        min-width: 59px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 27px;
+    }
+
+    .program-information {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .program-name {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -.4px;
+        line-height: 1.5;
+        margin-bottom: 7px;
+        overflow-wrap: anywhere;
+    }
+
+    .program-description {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.8;
+        margin-bottom: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    /* =============================================
+       ESTADO DEL PROGRAMA
+       ============================================= */
+
+    .program-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 6px 11px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .program-status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .program-status-active {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .program-status-inactive {
+        background: #EEEDF2;
+        color: #626878;
+    }
+
+    /* =============================================
+       BOTONES DEL PROGRAMA
+       ============================================= */
+
+    .program-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 9px;
+    }
+
+    .program-edit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 15px;
+        min-height: 40px;
+        background: #EDE9FC;
+        border: 1px solid #EDE9FC;
+        border-radius: 9px;
+        color: #6860EF;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: .2s ease;
+    }
+
+    .program-edit:hover {
+        background: #E5E1FA;
+        border-color: #D6D2F0;
+        color: #5063DF;
+    }
+
+    .program-new-promotion {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 15px;
+        min-height: 40px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .program-edit i,
+    .program-new-promotion i {
+        font-size: 15px;
+    }
+
+    /* =============================================
+       SECCIÓN DE PROMOCIONES
+       ============================================= */
+
+    .promotions-section {
+        padding: 23px 25px 25px;
+    }
+
+    .promotions-heading {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 19px;
+    }
+
+    .promotions-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: #DFEDFF;
+        color: #285C96;
+        font-size: 19px;
+    }
+
+    .promotions-heading h3 {
+        color: #192437;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 4px;
+    }
+
+    .promotions-heading p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.6;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       TABLA DE PROMOCIONES
+       ============================================= */
+
+    .promotions-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid #EFEDF5;
+        border-radius: 11px;
+        scrollbar-width: thin;
+        scrollbar-color: #DDD9ED transparent;
+    }
+
+    .promotions-table {
+        width: 100%;
+        min-width: 380px;
+        margin-bottom: 0;
+        font-size: 13px;
+    }
+
+    .promotions-table thead th {
+        padding: 15px 19px;
+        background: #F7F6FC;
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 500;
+        border-bottom: 1px solid #E8E6F0;
+        white-space: nowrap;
+    }
+
+    .promotions-table tbody td {
+        padding: 16px 19px;
+        vertical-align: middle;
+        border-bottom: 1px solid #EFEDF5;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 400;
+    }
+
+    .promotions-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .promotions-table tbody tr:hover td {
+        background: #FAF9FD;
+    }
+
+    .promotion-year {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .promotion-year-icon {
+        width: 33px;
+        height: 33px;
+        min-width: 33px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        background: #F5F4FC;
+        color: #6860EF;
+        font-size: 15px;
+    }
+
+    .promotion-year-value {
+        font-size: 13px;
+        font-weight: 500;
+        color: #192437;
+    }
+
+    .promotion-year-end .promotion-year-icon {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    /* =============================================
+       EDITAR PROMOCIÓN
+       ============================================= */
+
+    .promotion-edit {
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: #EDE9FC;
+        color: #6860EF;
+        font-size: 15px;
+        transition: .2s ease;
+    }
+
+    .promotion-edit:hover {
+        background: #6860EF;
+        color: #FFFFFF;
+    }
+
+    .promotion-edit:focus-visible,
+    .program-edit:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 2px;
+    }
+
+    /* =============================================
+       ESTADO SIN PROMOCIONES
+       ============================================= */
+
+    .promotions-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    .promotions-empty-icon {
+        width: 53px;
+        height: 53px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        background: #F0EDFC;
+        color: #6860EF;
+        font-size: 24px;
+        margin-bottom: 12px;
+    }
+
+    .promotions-empty h4 {
+        color: #192437;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    .promotions-empty p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       ESTADO SIN PROGRAMAS
+       ============================================= */
+
+    .programs-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: 340px;
+        padding: 50px 25px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 18px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+    }
+
+    .programs-empty-icon {
+        width: 83px;
+        height: 83px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 23px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 36px;
+        margin-bottom: 21px;
+    }
+
+    .programs-empty h2 {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        margin-bottom: 9px;
+    }
+
+    .programs-empty p {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.8;
+        max-width: 380px;
+        margin-bottom: 21px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 1200px) {
+
+        .program-card-header {
+            padding: 22px;
+        }
+
+        .promotions-section {
+            padding: 22px;
+        }
+
+        .program-identity {
+            flex-basis: 100%;
+        }
+
+        .program-actions {
+            width: 100%;
+            justify-content: flex-end;
+        }
+
+    }
+
+    @media (max-width: 768px) {
+
+        .programs-heading {
+            margin-bottom: 22px;
+        }
+
+        .programs-heading h1 {
+            font-size: 23px;
+        }
+
+        .program-card-header {
+            padding: 19px;
+        }
+
+        .program-name {
+            font-size: 17px;
+        }
+
+        .program-icon {
+            width: 49px;
+            height: 49px;
+            min-width: 49px;
+            font-size: 23px;
+        }
+
+        .promotions-section {
+            padding: 19px;
+        }
+
+        .promotions-table thead th,
+        .promotions-table tbody td {
+            padding: 13px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .programs-heading > .btn {
+            width: 100%;
+        }
+
+        .program-card-header {
+            padding: 17px;
+            gap: 16px;
+        }
+
+        .program-identity {
+            gap: 12px;
+        }
+
+        .program-name {
+            font-size: 16px;
+        }
+
+        .program-description {
+            font-size: 12px;
+        }
+
+        .program-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .program-edit,
+        .program-new-promotion {
+            font-size: 11px;
+            padding: 10px;
+        }
+
+        .promotions-section {
+            padding: 16px;
+        }
+
+        .promotions-heading h3 {
+            font-size: 15px;
+        }
+
+        .programs-empty {
+            min-height: 310px;
+            padding: 30px 18px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .program-edit,
+        .promotion-edit,
+        .programs-add,
+        .program-new-promotion {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="programs-page">
+
+    <!-- =============================================
+         ENCABEZADO
+         ============================================= -->
+
+    <div class="programs-heading">
+
         <div>
-            <h3 class="fw-bold mb-1">Programas de estudio</h3>
-            <p class="text-muted mb-0">
+
+            <h1>Programas de estudio</h1>
+
+            <p>
                 Administración de programas y promociones académicas.
             </p>
+
         </div>
 
         <a href="{% url 'programas:crear_programa' %}"
-           class="btn btn-primary">
-            <i class="bi bi-plus-circle me-2"></i>
+           class="btn btn-primary programs-add">
+
+            <i class="bi bi-plus-circle"
+               aria-hidden="true"></i>
+
             Nuevo programa
+
         </a>
+
     </div>
 
+    <!-- =============================================
+         LISTADO DE PROGRAMAS
+         ============================================= -->
+
     {% for programa in programas %}
-    <div class="card border-0 shadow-sm mb-4">
 
-        <div class="card-body">
+        <article class="program-card"
+                 aria-labelledby="program-title-{{ programa.pk }}">
 
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <div>
-                    <h5 class="fw-bold mb-1">{{ programa.nombre }}</h5>
-                    <p class="text-muted mb-1">
-                        {{ programa.descripcion|default:"Sin descripción" }}
-                    </p>
+            <!-- INFORMACIÓN DEL PROGRAMA -->
 
-                    {% if programa.estado %}
-                        <span class="badge bg-success">Activo</span>
-                    {% else %}
-                        <span class="badge bg-secondary">Inactivo</span>
-                    {% endif %}
+            <div class="program-card-header">
+
+                <div class="program-identity">
+
+                    <div class="program-icon">
+
+                        <i class="bi bi-journal-bookmark"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div class="program-information">
+
+                        <h2 class="program-name"
+                            id="program-title-{{ programa.pk }}">
+
+                            {{ programa.nombre }}
+
+                        </h2>
+
+                        <p class="program-description">
+
+                            {{ programa.descripcion|default:"Sin descripción" }}
+
+                        </p>
+
+                        <!-- ESTADO ORIGINAL -->
+
+                        {% if programa.estado %}
+
+                            <span class="program-status program-status-active">
+
+                                <span class="program-status-dot"
+                                      aria-hidden="true"></span>
+
+                                Activo
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="program-status program-status-inactive">
+
+                                <span class="program-status-dot"
+                                      aria-hidden="true"></span>
+
+                                Inactivo
+
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
                 </div>
 
-                <div class="d-flex gap-2">
+                <!-- ACCIONES DEL PROGRAMA -->
+
+                <div class="program-actions">
+
                     <a href="{% url 'programas:editar_programa' programa.pk %}"
-                       class="btn btn-sm btn-outline-primary">
-                        <i class="bi bi-pencil-square me-1"></i>
+                       class="program-edit">
+
+                        <i class="bi bi-pencil-square"
+                           aria-hidden="true"></i>
+
                         Editar
+
                     </a>
 
                     <a href="{% url 'programas:crear_promocion' %}"
-                       class="btn btn-sm btn-primary">
-                        <i class="bi bi-plus-circle me-1"></i>
+                       class="btn btn-primary program-new-promotion">
+
+                        <i class="bi bi-plus-circle"
+                           aria-hidden="true"></i>
+
                         Nueva promoción
+
                     </a>
+
                 </div>
+
             </div>
 
-            <hr>
+            <!-- =====================================
+                 PROMOCIONES REGISTRADAS
+                 ===================================== -->
 
-            <h6 class="fw-semibold mb-3">Promociones registradas</h6>
+            <section class="promotions-section"
+                     aria-labelledby="promotions-title-{{ programa.pk }}">
 
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
+                <div class="promotions-heading">
 
-                    <thead>
-                        <tr>
-                            <th>Año de ingreso</th>
-                            <th>Año de egreso</th>
-                            <th class="text-center">Acciones</th>
-                        </tr>
-                    </thead>
+                    <div class="promotions-icon">
 
-                    <tbody>
-                        {% for promocion in programa.promociones.all %}
-                        <tr>
-                            <td>{{ promocion.anio_ingreso }}</td>
-                            <td>{{ promocion.anio_egreso }}</td>
+                        <i class="bi bi-mortarboard"
+                           aria-hidden="true"></i>
 
-                            <td class="text-center">
-                                <a href="{% url 'programas:editar_promocion' promocion.pk %}"
-                                   class="btn btn-sm btn-outline-primary">
-                                    <i class="bi bi-pencil-square"></i>
-                                </a>
-                            </td>
-                        </tr>
+                    </div>
 
-                        {% empty %}
-                        <tr>
-                            <td colspan="3" class="text-center text-muted py-3">
-                                Este programa todavía no tiene promociones.
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
+                    <div>
 
-                </table>
-            </div>
+                        <h3 id="promotions-title-{{ programa.pk }}">
 
-        </div>
-    </div>
+                            Promociones registradas
+
+                        </h3>
+
+                        <p>
+
+                            Consulta los años de ingreso y egreso
+                            de cada promoción.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- TABLA DE PROMOCIONES -->
+
+                <div class="promotions-table-wrapper">
+
+                    <table class="table align-middle promotions-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">
+                                    Año de ingreso
+                                </th>
+
+                                <th scope="col">
+                                    Año de egreso
+                                </th>
+
+                                <th scope="col" class="text-center">
+                                    Acciones
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for promocion in programa.promociones.all %}
+
+                                <tr>
+
+                                    <!-- AÑO DE INGRESO -->
+
+                                    <td>
+
+                                        <div class="promotion-year">
+
+                                            <div class="promotion-year-icon">
+
+                                                <i class="bi bi-calendar-plus"
+                                                   aria-hidden="true"></i>
+
+                                            </div>
+
+                                            <span class="promotion-year-value">
+
+                                                {{ promocion.anio_ingreso }}
+
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <!-- AÑO DE EGRESO -->
+
+                                    <td>
+
+                                        <div class="promotion-year promotion-year-end">
+
+                                            <div class="promotion-year-icon">
+
+                                                <i class="bi bi-calendar-check"
+                                                   aria-hidden="true"></i>
+
+                                            </div>
+
+                                            <span class="promotion-year-value">
+
+                                                {{ promocion.anio_egreso }}
+
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <!-- EDITAR PROMOCIÓN -->
+
+                                    <td class="text-center">
+
+                                        <a href="{% url 'programas:editar_promocion' promocion.pk %}"
+                                           class="promotion-edit"
+                                           title="Editar promoción"
+                                           aria-label="Editar promoción {{ promocion.anio_ingreso }} - {{ promocion.anio_egreso }}">
+
+                                            <i class="bi bi-pencil-square"
+                                               aria-hidden="true"></i>
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            {% empty %}
+
+                                <!-- PROGRAMA SIN PROMOCIONES -->
+
+                                <tr>
+
+                                    <td colspan="3" class="p-0">
+
+                                        <div class="promotions-empty">
+
+                                            <div class="promotions-empty-icon">
+
+                                                <i class="bi bi-calendar-event"
+                                                   aria-hidden="true"></i>
+
+                                            </div>
+
+                                            <h4>
+
+                                                Sin promociones registradas
+
+                                            </h4>
+
+                                            <p>
+
+                                                Este programa todavía
+                                                no tiene promociones.
+
+                                            </p>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </article>
 
     {% empty %}
-    <div class="alert alert-info">
-        No hay programas registrados.
-    </div>
+
+        <!-- =========================================
+             ESTADO SIN PROGRAMAS
+             ========================================= -->
+
+        <section class="programs-empty">
+
+            <div class="programs-empty-icon">
+
+                <i class="bi bi-journal-bookmark"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <h2>No hay programas registrados</h2>
+
+            <p>
+
+                Registra un programa de estudio para comenzar
+                a organizar las promociones académicas
+                de nuestro instituto.
+
+            </p>
+
+            <a href="{% url 'programas:crear_programa' %}"
+               class="btn btn-primary programs-add">
+
+                <i class="bi bi-plus-circle"
+                   aria-hidden="true"></i>
+
+                Nuevo programa
+
+            </a>
+
+        </section>
+
     {% endfor %}
 
 </div>

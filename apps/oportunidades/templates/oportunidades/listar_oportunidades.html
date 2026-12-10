@@ -1,265 +1,1396 @@
-
 {% extends 'base.html' %}
+
+{% block title %}Oportunidades | Egresado 360{% endblock %}
 
 {% block content %}
 
 <style>
-    .oportunidades-header {
-        background: linear-gradient(120deg, #102747, #173557);
-        color: white;
-        padding: 35px;
-        border-radius: 16px;
-        margin-bottom: 30px;
+
+    /* =============================================
+       OPORTUNIDADES - EGRESADO 360
+       ============================================= */
+
+    .opportunity-page {
+        max-width: 1600px;
+        margin: 0 auto;
+        min-width: 0;
     }
 
-    .oportunidades-header h1 {
-        font-size: 28px;
-        font-weight: 750;
-        margin: 10px 0;
+    /* ENCABEZADO PRINCIPAL */
+
+    .opportunity-heading {
+        margin-bottom: 25px;
     }
 
-    .oportunidades-header p {
-        color: #d4e4f4;
+    .opportunity-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .opportunity-heading p {
+        color: #69738A;
+        font-size: 13px;
+        line-height: 1.7;
         margin-bottom: 0;
     }
 
-    .oportunidad-card {
-        background: white;
-        border: 1px solid #e2e8f0;
-        border-radius: 14px;
-        padding: 23px;
-        height: 100%;
+    /* =============================================
+       BANNER DE DESARROLLO PROFESIONAL
+       ============================================= */
+
+    .opportunity-banner {
+        position: relative;
         display: flex;
-        flex-direction: column;
-        transition: .2s ease;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        min-height: 210px;
+        padding: 28px 36px;
+        margin-bottom: 30px;
+        background: linear-gradient(
+            115deg,
+            #5063DF 0%,
+            #6860EF 65%,
+            #8067EF 100%
+        );
+        border-radius: 18px;
+        overflow: hidden;
+        isolation: isolate;
     }
 
-    .oportunidad-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 24px rgba(16,39,71,.09);
-        border-color: #b9cfe3;
+    .opportunity-banner::before {
+        content: "";
+        position: absolute;
+        width: 340px;
+        height: 340px;
+        top: -175px;
+        right: -40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .08);
+        pointer-events: none;
+        z-index: -1;
     }
 
-    .tipo-oportunidad {
-        display: inline-block;
-        width: fit-content;
-        background: #eaf3fa;
-        color: #173557;
+    .opportunity-banner::after {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        right: 160px;
+        bottom: -175px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .06);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .opportunity-banner-content {
+        flex: 1;
+        min-width: 0;
+        max-width: 650px;
+    }
+
+    .opportunity-banner-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
         padding: 6px 11px;
-        border-radius: 20px;
-        font-size: 11px;
-        font-weight: 700;
+        margin-bottom: 13px;
+        background: rgba(255, 255, 255, .14);
+        border: 1px solid rgba(255, 255, 255, .17);
+        border-radius: 6px;
+        color: #FFFFFF;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: .8px;
+        text-transform: uppercase;
     }
 
-    .titulo-oportunidad {
-        color: #102747;
-        font-size: 18px;
-        font-weight: 750;
-        margin: 15px 0 8px;
-    }
-
-    .detalle-oportunidad {
-        font-size: 13px;
-        color: #64748b;
+    .opportunity-banner h2 {
+        color: #FFFFFF;
+        font-size: 28px;
+        font-weight: 500;
+        letter-spacing: -.6px;
+        line-height: 1.5;
         margin-bottom: 10px;
     }
 
-    .requisitos-oportunidad {
-        background: #f8fafc;
-        border-radius: 9px;
-        padding: 12px;
+    .opportunity-banner p {
+        max-width: 520px;
+        color: #F0EDFC;
         font-size: 13px;
-        margin-bottom: 15px;
+        line-height: 1.9;
+        margin-bottom: 0;
     }
 
-    .btn-postular {
-        background: #173557;
-        color: white;
+    /* ILUSTRACIÓN DECORATIVA */
+
+    .opportunity-illustration {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 210px;
+        height: 175px;
+        margin-right: 15px;
+    }
+
+    .opportunity-illustration svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* =============================================
+       ENCABEZADO DE PUBLICACIONES
+       ============================================= */
+
+    .opportunity-list-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 17px;
+        margin-bottom: 24px;
+    }
+
+    .opportunity-list-identity {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+    }
+
+    .opportunity-list-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        border-radius: 12px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 22px;
+    }
+
+    .opportunity-list-heading h2 {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .opportunity-list-heading p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .opportunity-heading-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 11px;
+    }
+
+    /* CONTADOR ORIGINAL */
+
+    .opportunity-total {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 13px;
+        background: #E5E1FA;
+        border: 1px solid #DAD4F6;
         border-radius: 8px;
-        padding: 10px 16px;
-        text-decoration: none;
-        font-size: 13px;
-        font-weight: 600;
-        display: inline-block;
-        text-align: center;
-        margin-top: auto;
+        color: #5063DF;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
     }
 
-    .btn-postular:hover {
-        background: #102747;
-        color: white;
+    .opportunity-total i {
+        font-size: 15px;
     }
 
-    .sin-oportunidades {
-        background: white;
-        border: 1px solid #e2e8f0;
+    /* NUEVA OPORTUNIDAD */
+
+    .opportunity-create {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 11px 17px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .opportunity-create i {
+        font-size: 16px;
+    }
+
+    /* =============================================
+       TARJETAS DE OPORTUNIDADES
+       ============================================= */
+
+    .opportunity-grid {
+        margin-bottom: 28px;
+    }
+
+    .opportunity-card {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        padding: 23px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        transition:
+            border-color .2s ease,
+            box-shadow .2s ease,
+            transform .2s ease;
+    }
+
+    .opportunity-card:hover {
+        transform: translateY(-3px);
+        border-color: #D9D3F4;
+        box-shadow: 0 7px 22px rgba(40, 35, 90, .07);
+    }
+
+    .opportunity-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 19px;
+    }
+
+    .opportunity-type-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 54px;
+        height: 54px;
+        min-width: 54px;
         border-radius: 14px;
-        padding: 55px 20px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 25px;
+    }
+
+    .opportunity-type {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 11px;
+        border-radius: 7px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 11px;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+    }
+
+    .opportunity-type-dot {
+        width: 6px;
+        height: 6px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    /* COLORES POR TIPO DE OPORTUNIDAD */
+
+    .opportunity-training .opportunity-type-icon,
+    .opportunity-training .opportunity-type {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .opportunity-call .opportunity-type-icon,
+    .opportunity-call .opportunity-type {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    /* =============================================
+       INFORMACIÓN PRINCIPAL
+       ============================================= */
+
+    .opportunity-card-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .opportunity-title {
+        color: #192437;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        line-height: 1.6;
+        margin-bottom: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .opportunity-entity {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        color: #5063DF;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.7;
+        margin-bottom: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .opportunity-entity i {
+        font-size: 15px;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+
+    .opportunity-description {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.9;
+        margin-bottom: 19px;
+        overflow-wrap: anywhere;
+    }
+
+    /* =============================================
+       REQUISITOS
+       ============================================= */
+
+    .opportunity-requirements {
+        padding: 15px;
+        margin-bottom: 19px;
+        background: #F5F4FC;
+        border: 1px solid #EFEDF5;
+        border-radius: 11px;
+    }
+
+    .opportunity-requirements-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #192437;
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 9px;
+    }
+
+    .opportunity-requirements-header i {
+        color: #246747;
+        font-size: 17px;
+    }
+
+    .opportunity-requirements-text {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    /* =============================================
+       DATOS COMPLEMENTARIOS
+       ============================================= */
+
+    .opportunity-details {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+        margin-bottom: 18px;
+    }
+
+    .opportunity-detail {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .opportunity-detail-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 33px;
+        height: 33px;
+        min-width: 33px;
+        border-radius: 8px;
+        background: #F0EDFC;
+        color: #6860EF;
+        font-size: 15px;
+    }
+
+    .opportunity-detail-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .opportunity-detail-label {
+        display: block;
+        color: #69738A;
+        font-size: 10px;
+        margin-bottom: 3px;
+    }
+
+    .opportunity-detail-value {
+        color: #192437;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* =============================================
+       FECHA DE CIERRE
+       ============================================= */
+
+    .opportunity-deadline {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        margin-bottom: 19px;
+        background: #FFF0D5;
+        border: 1px solid #F5DFB5;
+        border-radius: 10px;
+    }
+
+    .opportunity-deadline > i {
+        flex-shrink: 0;
+        color: #805817;
+        font-size: 20px;
+    }
+
+    .opportunity-deadline-label {
+        display: block;
+        color: #805817;
+        font-size: 10px;
+        margin-bottom: 3px;
+    }
+
+    .opportunity-deadline-value {
+        color: #805817;
+        font-size: 12px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       ACCIONES DE LAS TARJETAS
+       ============================================= */
+
+    .opportunity-card-footer {
+        display: flex;
+        align-items: stretch;
+        flex-wrap: wrap;
+        gap: 9px;
+        padding-top: 18px;
+        margin-top: auto;
+        border-top: 1px solid #EFEDF5;
+    }
+
+    /* VER OPORTUNIDAD */
+
+    .opportunity-view {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex: 1;
+        min-height: 43px;
+        padding: 10px 13px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
         text-align: center;
     }
 
-    @media (max-width: 576px) {
-        .oportunidades-header {
-            padding: 25px 20px;
-        }
+    .opportunity-view i {
+        font-size: 14px;
+        flex-shrink: 0;
     }
+
+    /* EDITAR OPORTUNIDAD */
+
+    .opportunity-edit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 43px;
+        padding: 10px 13px;
+        background: #E5E1FA;
+        border: 1px solid #DAD4F6;
+        border-radius: 9px;
+        color: #5063DF;
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .opportunity-edit:hover {
+        background: #DAD4F6;
+        border-color: #CCC5F0;
+        color: #5063DF;
+    }
+
+    .opportunity-edit i {
+        font-size: 15px;
+    }
+
+    .opportunity-edit:only-child {
+        flex: 1;
+    }
+
+    .opportunity-view:focus-visible,
+    .opportunity-edit:focus-visible,
+    .opportunity-create:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 3px;
+    }
+
+    /* =============================================
+       ESTADO SIN OPORTUNIDADES
+       ============================================= */
+
+    .opportunity-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 290px;
+        padding: 45px 25px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        text-align: center;
+    }
+
+    .opportunity-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 78px;
+        height: 78px;
+        margin-bottom: 20px;
+        border-radius: 22px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 35px;
+    }
+
+    .opportunity-empty h3 {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 9px;
+    }
+
+    .opportunity-empty p {
+        max-width: 400px;
+        color: #69738A;
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       NOTA INFORMATIVA
+       ============================================= */
+
+    .opportunity-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 17px 19px;
+        margin: 24px 0;
+        background: #F0EDFC;
+        border: 1px solid #E5E1FA;
+        border-radius: 12px;
+    }
+
+    .opportunity-note > i {
+        flex-shrink: 0;
+        color: #6860EF;
+        font-size: 20px;
+    }
+
+    .opportunity-note h3 {
+        color: #5063DF;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    .opportunity-note p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .opportunity-heading h1 {
+            font-size: 23px;
+        }
+
+        .opportunity-banner {
+            padding: 26px;
+            gap: 20px;
+        }
+
+        .opportunity-banner h2 {
+            font-size: 24px;
+        }
+
+        .opportunity-illustration {
+            width: 145px;
+            height: 145px;
+            margin-right: 0;
+        }
+
+        .opportunity-card {
+            padding: 21px;
+        }
+
+        .opportunity-title {
+            font-size: 17px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .opportunity-heading {
+            margin-bottom: 20px;
+        }
+
+        .opportunity-banner {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 23px;
+            gap: 14px;
+            margin-bottom: 24px;
+            border-radius: 15px;
+        }
+
+        .opportunity-banner h2 {
+            font-size: 22px;
+        }
+
+        .opportunity-banner p {
+            font-size: 12px;
+        }
+
+        .opportunity-banner-label {
+            font-size: 9px;
+            letter-spacing: .4px;
+        }
+
+        .opportunity-illustration {
+            align-self: center;
+            width: 130px;
+            height: 120px;
+        }
+
+        .opportunity-list-heading h2 {
+            font-size: 17px;
+        }
+
+        .opportunity-heading-actions {
+            width: 100%;
+        }
+
+        .opportunity-create {
+            flex: 1;
+        }
+
+        .opportunity-card {
+            padding: 19px;
+            border-radius: 14px;
+        }
+
+        .opportunity-type-icon {
+            width: 47px;
+            height: 47px;
+            min-width: 47px;
+            font-size: 22px;
+        }
+
+        .opportunity-empty {
+            min-height: 250px;
+            padding: 30px 20px;
+        }
+
+        .opportunity-empty h3 {
+            font-size: 17px;
+        }
+
+        .opportunity-note {
+            padding: 14px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .opportunity-card,
+        .opportunity-edit {
+            transition: none;
+        }
+
+        .opportunity-card:hover {
+            transform: none;
+        }
+
+    }
+
 </style>
 
-<div class="container-fluid px-2">
+<div class="opportunity-page">
 
-    <section class="oportunidades-header">
-        <div class="text-warning small fw-bold mb-2">
-            <i class="bi bi-briefcase-fill me-1"></i>
-            DESARROLLO PROFESIONAL
-        </div>
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
 
-        <h1>Oportunidades para ti</h1>
+    <div class="opportunity-heading">
+
+        <h1>Oportunidades</h1>
 
         <p>
-            Encuentra ofertas laborales, capacitaciones y convocatorias
-            para continuar creciendo profesionalmente.
+            Explora nuevas posibilidades para
+            tu desarrollo profesional.
         </p>
-    </section>
 
-    
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-        <div>
-            <h4 class="fw-bold mb-1" style="color:#102747">
-                Publicaciones disponibles
-            </h4>
-            <p class="text-secondary small mb-0">
-                Consulta las oportunidades registradas por la institución.
-            </p>
-        </div>
-
-        <div class="d-flex align-items-center gap-2">
-            <span class="badge rounded-pill px-3 py-2"
-                style="background:#eaf3fa;color:#173557">
-                {{ oportunidades|length }} oportunidades
-            </span>
-
-            {% if request.user.is_staff or request.user.is_superuser %}
-                <a href="{% url 'oportunidades:crear' %}"
-                class="btn text-white"
-                style="background:#173557">
-                    <i class="bi bi-plus-lg me-1"></i>
-                    Nueva oportunidad
-                </a>
-            {% endif %}
-        </div>
     </div>
 
+    <!-- =============================================
+         BANNER DE DESARROLLO PROFESIONAL
+         ============================================= -->
 
-    <div class="row g-4">
+    <section class="opportunity-banner"
+             aria-labelledby="opportunity-banner-title">
+
+        <div class="opportunity-banner-content">
+
+            <span class="opportunity-banner-label">
+
+                <i class="bi bi-briefcase"
+                   aria-hidden="true"></i>
+
+                Desarrollo profesional
+
+            </span>
+
+            <h2 id="opportunity-banner-title">
+
+                ¡Impulsa tu futuro profesional!
+
+            </h2>
+
+            <p>
+
+                Encuentra ofertas laborales, capacitaciones
+                y convocatorias para continuar creciendo
+                profesionalmente.
+
+            </p>
+
+        </div>
+
+        <!-- ILUSTRACIÓN SVG DECORATIVA -->
+
+        <div class="opportunity-illustration"
+             aria-hidden="true">
+
+            <svg viewBox="0 0 230 200"
+                 xmlns="http://www.w3.org/2000/svg"
+                 focusable="false">
+
+                <!-- FONDO -->
+
+                <circle cx="115"
+                        cy="100"
+                        r="83"
+                        fill="#FFFFFF"
+                        opacity=".10"/>
+
+                <circle cx="28"
+                        cy="51"
+                        r="6"
+                        fill="#F5DF96"/>
+
+                <circle cx="199"
+                        cy="63"
+                        r="5"
+                        fill="#84B6EF"/>
+
+                <circle cx="37"
+                        cy="164"
+                        r="5"
+                        fill="#F4B8DB"/>
+
+                <path d="M182 17 V33 M174 25 H190"
+                      stroke="#F5DF96"
+                      stroke-width="3"
+                      stroke-linecap="round"/>
+
+                <path d="M21 115 V127 M15 121 H27"
+                      stroke="#FFFFFF"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      opacity=".65"/>
+
+                <!-- MALETÍN -->
+
+                <g transform="rotate(-5 115 100)">
+
+                    <!-- ASA -->
+
+                    <rect x="88"
+                          y="28"
+                          width="54"
+                          height="44"
+                          rx="12"
+                          fill="none"
+                          stroke="#E5E1FA"
+                          stroke-width="9"/>
+
+                    <!-- SOMBRA -->
+
+                    <rect x="40"
+                          y="61"
+                          width="160"
+                          height="111"
+                          rx="19"
+                          fill="#BFB4F5"
+                          transform="translate(5 6)"/>
+
+                    <!-- CUERPO DEL MALETÍN -->
+
+                    <rect x="35"
+                          y="59"
+                          width="160"
+                          height="111"
+                          rx="19"
+                          fill="#E5E1FA"/>
+
+                    <!-- TAPA -->
+
+                    <rect x="35"
+                          y="59"
+                          width="160"
+                          height="58"
+                          rx="17"
+                          fill="#FFFFFF"/>
+
+                    <!-- CIERRE -->
+
+                    <rect x="101"
+                          y="104"
+                          width="29"
+                          height="23"
+                          rx="6"
+                          fill="#F5DF96"/>
+
+                    <rect x="111"
+                          y="110"
+                          width="9"
+                          height="8"
+                          rx="3"
+                          fill="#D8AE47"/>
+
+                    <!-- DETALLES -->
+
+                    <path d="M52 148 H178"
+                          stroke="#CCC3F2"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-dasharray="5 6"/>
+
+                </g>
+
+                <!-- CONFIRMACIÓN DECORATIVA -->
+
+                <circle cx="184"
+                        cy="151"
+                        r="29"
+                        fill="#65C8C4"
+                        stroke="#FFFFFF"
+                        stroke-width="3"/>
+
+                <path d="M171 151 L180 160 L197 142"
+                      stroke="#FFFFFF"
+                      stroke-width="4"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+            </svg>
+
+        </div>
+
+    </section>
+
+    <!-- =============================================
+         ENCABEZADO DE PUBLICACIONES
+         ============================================= -->
+
+    <div class="opportunity-list-heading">
+
+        <div class="opportunity-list-identity">
+
+            <div class="opportunity-list-icon">
+
+                <i class="bi bi-briefcase"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div>
+
+                <h2>Publicaciones disponibles</h2>
+
+                <p>
+
+                    Consulta las oportunidades
+                    registradas por la institución.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="opportunity-heading-actions">
+
+            <!-- CONTADOR ORIGINAL -->
+
+            <span class="opportunity-total">
+
+                <i class="bi bi-grid"
+                   aria-hidden="true"></i>
+
+                {{ oportunidades|length }}
+                oportunidades
+
+            </span>
+
+            <!-- PERMISOS ORIGINALES -->
+
+            {% if request.user.is_staff or request.user.is_superuser %}
+
+                <a href="{% url 'oportunidades:crear' %}"
+                   class="btn btn-primary opportunity-create">
+
+                    <i class="bi bi-plus-circle"
+                       aria-hidden="true"></i>
+
+                    Nueva oportunidad
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- =============================================
+         LISTADO ORIGINAL DE OPORTUNIDADES
+         ============================================= -->
+
+    <div class="row g-4 opportunity-grid">
 
         {% for oportunidad in oportunidades %}
 
-            <div class="col-sm-6 col-xl-4">
-                <article class="oportunidad-card">
+            <div class="col-12 col-md-6 col-xl-4 d-flex">
 
-                    <span class="tipo-oportunidad">
-                        {{ oportunidad.get_tipo_display }}
-                    </span>
+                {% with tipo=oportunidad.get_tipo_display|lower %}
 
-                    <h5 class="titulo-oportunidad">
-                        {{ oportunidad.titulo }}
-                    </h5>
+                    <article class="opportunity-card {% if 'capacitaci' in tipo or 'curso' in tipo %}opportunity-training{% elif 'convocatoria' in tipo %}opportunity-call{% endif %}"
+                             aria-labelledby="opportunity-title-{{ oportunidad.id }}">
 
-                    <p class="detalle-oportunidad">
-                        <i class="bi bi-building me-1"></i>
-                        {{ oportunidad.entidad }}
-                    </p>
+                        <!-- =================================
+                             TIPO DE OPORTUNIDAD
+                             ================================= -->
 
-                    <p class="small text-secondary">
-                        {{ oportunidad.descripcion|truncatewords:30 }}
-                    </p>
+                        <div class="opportunity-card-header">
 
-                    {% if oportunidad.requisitos %}
-                        <div class="requisitos-oportunidad">
-                            <strong style="color:#102747">
-                                <i class="bi bi-check2-circle me-1"></i>
-                                Requisitos
-                            </strong>
+                            <div class="opportunity-type-icon">
 
-                            <div class="text-secondary mt-2">
-                                {{ oportunidad.requisitos|linebreaksbr }}
+                                {% if 'capacitaci' in tipo or 'curso' in tipo %}
+
+                                    <i class="bi bi-mortarboard"
+                                       aria-hidden="true"></i>
+
+                                {% elif 'convocatoria' in tipo %}
+
+                                    <i class="bi bi-megaphone"
+                                       aria-hidden="true"></i>
+
+                                {% else %}
+
+                                    <i class="bi bi-briefcase"
+                                       aria-hidden="true"></i>
+
+                                {% endif %}
+
                             </div>
+
+                            <span class="opportunity-type">
+
+                                <span class="opportunity-type-dot"
+                                      aria-hidden="true"></span>
+
+                                {{ oportunidad.get_tipo_display }}
+
+                            </span>
+
                         </div>
-                    {% endif %}
 
-                    {% if oportunidad.modalidad %}
-                        <p class="detalle-oportunidad">
-                            <i class="bi bi-laptop me-2"></i>
-                            {{ oportunidad.modalidad }}
-                        </p>
-                    {% endif %}
+                        <!-- =================================
+                             INFORMACIÓN PRINCIPAL
+                             ================================= -->
 
-                    {% if oportunidad.ubicacion %}
-                        <p class="detalle-oportunidad">
-                            <i class="bi bi-geo-alt me-2"></i>
-                            {{ oportunidad.ubicacion }}
-                        </p>
-                    {% endif %}
+                        <div class="opportunity-card-content">
 
-                    {% if oportunidad.contacto %}
-                        <p class="detalle-oportunidad">
-                            <i class="bi bi-person-lines-fill me-2"></i>
-                            {{ oportunidad.contacto }}
-                        </p>
-                    {% endif %}
+                            <h3 class="opportunity-title"
+                                id="opportunity-title-{{ oportunidad.id }}">
 
-                    {% if oportunidad.fecha_cierre %}
-                        <p class="small text-danger mb-3">
-                            <i class="bi bi-calendar-event me-2"></i>
-                            Cierre:
-                            {{ oportunidad.fecha_cierre|date:"d/m/Y" }}
-                        </p>
-                    {% endif %}
+                                {{ oportunidad.titulo }}
 
-                    
-                    <div class="d-flex gap-2 mt-auto">
+                            </h3>
 
-                        {% if oportunidad.enlace_postulacion %}
-                            <a href="{{ oportunidad.enlace_postulacion }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn-postular flex-grow-1">
-                                Ver oportunidad <i class="bi bi-arrow-up-right ms-1"></i>
-                            </a>
+                            <p class="opportunity-entity">
+
+                                <i class="bi bi-building"
+                                   aria-hidden="true"></i>
+
+                                <span>
+
+                                    {{ oportunidad.entidad }}
+
+                                </span>
+
+                            </p>
+
+                            <p class="opportunity-description">
+
+                                {{ oportunidad.descripcion|truncatewords:30 }}
+
+                            </p>
+
+                            <!-- =================================
+                                 REQUISITOS ORIGINALES
+                                 ================================= -->
+
+                            {% if oportunidad.requisitos %}
+
+                                <div class="opportunity-requirements">
+
+                                    <div class="opportunity-requirements-header">
+
+                                        <i class="bi bi-check2-circle"
+                                           aria-hidden="true"></i>
+
+                                        Requisitos
+
+                                    </div>
+
+                                    <div class="opportunity-requirements-text">
+
+                                        {{ oportunidad.requisitos|linebreaksbr }}
+
+                                    </div>
+
+                                </div>
+
+                            {% endif %}
+
+                            <!-- =================================
+                                 DATOS COMPLEMENTARIOS
+                                 ================================= -->
+
+                            {% if oportunidad.modalidad or oportunidad.ubicacion or oportunidad.contacto %}
+
+                                <div class="opportunity-details">
+
+                                    <!-- MODALIDAD -->
+
+                                    {% if oportunidad.modalidad %}
+
+                                        <div class="opportunity-detail">
+
+                                            <div class="opportunity-detail-icon">
+
+                                                <i class="bi bi-laptop"
+                                                   aria-hidden="true"></i>
+
+                                            </div>
+
+                                            <div class="opportunity-detail-content">
+
+                                                <span class="opportunity-detail-label">
+
+                                                    Modalidad
+
+                                                </span>
+
+                                                <p class="opportunity-detail-value">
+
+                                                    {{ oportunidad.modalidad }}
+
+                                                </p>
+
+                                            </div>
+
+                                        </div>
+
+                                    {% endif %}
+
+                                    <!-- UBICACIÓN -->
+
+                                    {% if oportunidad.ubicacion %}
+
+                                        <div class="opportunity-detail">
+
+                                            <div class="opportunity-detail-icon">
+
+                                                <i class="bi bi-geo-alt"
+                                                   aria-hidden="true"></i>
+
+                                            </div>
+
+                                            <div class="opportunity-detail-content">
+
+                                                <span class="opportunity-detail-label">
+
+                                                    Ubicación
+
+                                                </span>
+
+                                                <p class="opportunity-detail-value">
+
+                                                    {{ oportunidad.ubicacion }}
+
+                                                </p>
+
+                                            </div>
+
+                                        </div>
+
+                                    {% endif %}
+
+                                    <!-- CONTACTO -->
+
+                                    {% if oportunidad.contacto %}
+
+                                        <div class="opportunity-detail">
+
+                                            <div class="opportunity-detail-icon">
+
+                                                <i class="bi bi-person-lines-fill"
+                                                   aria-hidden="true"></i>
+
+                                            </div>
+
+                                            <div class="opportunity-detail-content">
+
+                                                <span class="opportunity-detail-label">
+
+                                                    Contacto
+
+                                                </span>
+
+                                                <p class="opportunity-detail-value">
+
+                                                    {{ oportunidad.contacto }}
+
+                                                </p>
+
+                                            </div>
+
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                        <!-- =================================
+                             FECHA DE CIERRE ORIGINAL
+                             ================================= -->
+
+                        {% if oportunidad.fecha_cierre %}
+
+                            <div class="opportunity-deadline">
+
+                                <i class="bi bi-calendar-event"
+                                   aria-hidden="true"></i>
+
+                                <div>
+
+                                    <span class="opportunity-deadline-label">
+
+                                        Fecha de cierre
+
+                                    </span>
+
+                                    <p class="opportunity-deadline-value">
+
+                                        {{ oportunidad.fecha_cierre|date:"d/m/Y" }}
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
                         {% endif %}
 
-                        {% if request.user.is_staff or request.user.is_superuser %}
-                            <a href="{% url 'oportunidades:editar' oportunidad.id %}"
-                            class="btn btn-outline-primary"
-                            title="Editar oportunidad">
-                                <i class="bi bi-pencil-square"></i>
-                                Editar
-                            </a>
+                        <!-- =================================
+                             ACCIONES ORIGINALES
+                             ================================= -->
+
+                        {% if oportunidad.enlace_postulacion or request.user.is_staff or request.user.is_superuser %}
+
+                            <div class="opportunity-card-footer">
+
+                                <!-- ENLACE EXTERNO ORIGINAL -->
+
+                                {% if oportunidad.enlace_postulacion %}
+
+                                    <a href="{{ oportunidad.enlace_postulacion }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="btn btn-primary opportunity-view">
+
+                                        Ver oportunidad
+
+                                        <i class="bi bi-arrow-up-right"
+                                           aria-hidden="true"></i>
+
+                                    </a>
+
+                                {% endif %}
+
+                                <!-- EDICIÓN CON PERMISOS ORIGINALES -->
+
+                                {% if request.user.is_staff or request.user.is_superuser %}
+
+                                    <a href="{% url 'oportunidades:editar' oportunidad.id %}"
+                                       class="opportunity-edit"
+                                       title="Editar oportunidad">
+
+                                        <i class="bi bi-pencil-square"
+                                           aria-hidden="true"></i>
+
+                                        Editar
+
+                                    </a>
+
+                                {% endif %}
+
+                            </div>
+
                         {% endif %}
 
-                    </div>
+                    </article>
 
+                {% endwith %}
 
-                </article>
             </div>
 
         {% empty %}
 
+            <!-- =====================================
+                 ESTADO SIN OPORTUNIDADES
+                 ===================================== -->
+
             <div class="col-12">
-                <div class="sin-oportunidades">
-                    <i class="bi bi-briefcase display-4 text-secondary"></i>
 
-                    <h5 class="mt-3 fw-bold" style="color:#102747">
+                <div class="opportunity-empty">
+
+                    <div class="opportunity-empty-icon">
+
+                        <i class="bi bi-briefcase"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <h3>
+
                         No hay oportunidades disponibles
-                    </h5>
 
-                    <p class="text-secondary mb-0">
-                        Próximamente publicaremos nuevas oportunidades.
+                    </h3>
+
+                    <p>
+
+                        Próximamente publicaremos
+                        nuevas oportunidades.
+
                     </p>
+
                 </div>
+
             </div>
 
         {% endfor %}
+
+    </div>
+
+    <!-- =============================================
+         NOTA INFORMATIVA
+         ============================================= -->
+
+    <div class="opportunity-note">
+
+        <i class="bi bi-info-circle"
+           aria-hidden="true"></i>
+
+        <div>
+
+            <h3>Continúa creciendo profesionalmente</h3>
+
+            <p>
+
+                Revisa los requisitos, las fechas de cierre
+                y la información de contacto de cada oportunidad
+                antes de iniciar una postulación.
+
+            </p>
+
+        </div>
 
     </div>
 

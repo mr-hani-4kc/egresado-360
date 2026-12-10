@@ -1,95 +1,1452 @@
-
 {% extends 'base.html' %}
+
+{% block title %}Preguntas de la encuesta | Egresado 360{% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
+<style>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h4 class="fw-bold mb-1">Preguntas de la encuesta</h4>
-            <p class="text-muted mb-0">{{ encuesta.titulo }}</p>
-        </div>
+    /* =============================================
+       GESTIÓN DE PREGUNTAS - EGRESADO 360
+       ============================================= */
+
+    .question-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* ENCABEZADO PRINCIPAL */
+
+    .question-heading {
+        margin-bottom: 26px;
+    }
+
+    .question-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        margin-bottom: 18px;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .question-back i {
+        font-size: 16px;
+    }
+
+    .question-back:hover {
+        color: #5063DF;
+    }
+
+    .question-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .question-heading p {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       PORTADA DE LA ENCUESTA
+       ============================================= */
+
+    .question-cover {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        min-height: 165px;
+        padding: 28px 32px;
+        margin-bottom: 26px;
+        background: linear-gradient(
+            115deg,
+            #5063DF 0%,
+            #6860EF 65%,
+            #8067EF 100%
+        );
+        border-radius: 18px;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    .question-cover::before {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        top: -155px;
+        right: -30px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .08);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .question-cover::after {
+        content: "";
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        bottom: -155px;
+        right: 130px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .06);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .question-cover-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 85px;
+        height: 85px;
+        min-width: 85px;
+        border-radius: 21px;
+        background: rgba(255, 255, 255, .18);
+        border: 1px solid rgba(255, 255, 255, .24);
+        color: #FFFFFF;
+        font-size: 36px;
+    }
+
+    .question-cover-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .question-cover-eyebrow {
+        display: block;
+        color: #E5E1FA;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 9px;
+    }
+
+    .question-cover-title {
+        color: #FFFFFF;
+        font-size: 25px;
+        font-weight: 500;
+        letter-spacing: -.6px;
+        line-height: 1.5;
+        margin-bottom: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .question-cover-description {
+        color: #F0EDFC;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       ENCABEZADO DE PREGUNTAS
+       ============================================= */
+
+    .question-list-heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .question-list-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+        border-radius: 12px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 20px;
+    }
+
+    .question-list-heading h2 {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    .question-list-heading p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       TARJETAS INDIVIDUALES DE PREGUNTAS
+       ============================================= */
+
+    .question-card {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        margin-bottom: 22px;
+        overflow: hidden;
+        transition: border-color .2s ease,
+                    background-color .2s ease;
+    }
+
+    .question-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 21px 26px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .question-card-identity {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-width: 0;
+    }
+
+    .question-number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        border-radius: 12px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 19px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .question-card-header h3 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    .question-card-header p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .question-card-body {
+        padding: 26px;
+    }
+
+    /* =============================================
+       ESTADOS VISUALES DE LAS PREGUNTAS
+       ============================================= */
+
+    .question-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .question-status-dot {
+        width: 6px;
+        height: 6px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .question-status-saved {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .question-status-new {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .question-status-delete {
+        background: #FCE3E7;
+        color: #A53C51;
+    }
+
+    .question-card.is-marked-delete {
+        border-color: #EAB5C0;
+    }
+
+    .question-card.is-marked-delete .question-card-header {
+        background: #FFF6F8;
+    }
+
+    /* =============================================
+       CAMPOS DEL FORMULARIO
+       ============================================= */
+
+    .question-field {
+        min-width: 0;
+    }
+
+    .question-field .form-label {
+        display: inline-block;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 9px;
+    }
+
+    .question-required {
+        color: #B84D5C;
+        margin-left: 3px;
+    }
+
+    /* WIDGETS ORIGINALES DE DJANGO */
+
+    .question-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .question-field select,
+    .question-field textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 11px 14px;
+        background: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #192437;
+        font-family: 'Manrope', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.6;
+        transition: border-color .2s ease,
+                    box-shadow .2s ease;
+    }
+
+    .question-field select {
+        padding-right: 36px;
+    }
+
+    .question-field textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .question-field input::placeholder,
+    .question-field textarea::placeholder {
+        color: #87909F;
+        font-size: 12px;
+    }
+
+    .question-field input:focus,
+    .question-field select:focus,
+    .question-field textarea:focus {
+        outline: none;
+        border-color: #6860EF;
+        box-shadow: 0 0 0 3px rgba(104, 96, 239, .09);
+    }
+
+    .question-field input:disabled,
+    .question-field select:disabled,
+    .question-field textarea:disabled {
+        background: #F3F2F7;
+        color: #69738A;
+        cursor: not-allowed;
+    }
+
+    .question-field input[readonly],
+    .question-field textarea[readonly] {
+        background: #F7F6FC;
+    }
+
+    /* =============================================
+       CASILLAS DE VERIFICACIÓN
+       ============================================= */
+
+    .question-checkbox-panel {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 16px;
+        background: #F7F6FC;
+        border: 1px solid #EFEDF5;
+        border-radius: 11px;
+    }
+
+    .question-field input[type="checkbox"],
+    .question-field input[type="radio"] {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        accent-color: #5063DF;
+        cursor: pointer;
+    }
+
+    .question-checkbox-panel input[type="checkbox"] {
+        float: none;
+        margin: 0;
+    }
+
+    .question-field input[type="checkbox"]:checked,
+    .question-field input[type="radio"]:checked {
+        background-color: #5063DF;
+        border-color: #5063DF;
+    }
+
+    .question-checkbox-panel label {
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    /* =============================================
+       TEXTOS DE AYUDA
+       ============================================= */
+
+    .question-help {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        margin-top: 8px;
+        color: #69738A;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .question-help i {
+        color: #6860EF;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    /* =============================================
+       ERRORES Y VALIDACIONES
+       ============================================= */
+
+    .question-error-summary {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 17px 20px;
+        margin-bottom: 22px;
+        background: #FCE3E7;
+        border: 1px solid #F4CDD5;
+        border-radius: 12px;
+        color: #A53C51;
+    }
+
+    .question-error-summary > i {
+        font-size: 21px;
+        flex-shrink: 0;
+    }
+
+    .question-error-summary h3 {
+        color: #A53C51;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 7px;
+    }
+
+    .question-error-summary .errorlist {
+        padding-left: 17px;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .question-field.has-error input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .question-field.has-error select,
+    .question-field.has-error textarea {
+        border-color: #D95C5C;
+    }
+
+    .question-field-error {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        color: #A53C51;
+        font-size: 11px;
+        line-height: 1.7;
+        margin-top: 7px;
+    }
+
+    .question-field-error i {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    /* =============================================
+       ACCIONES DE CADA PREGUNTA
+       ============================================= */
+
+    .question-card-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 19px 26px;
+        border-top: 1px solid #EFEDF5;
+    }
+
+    /* GESTIONAR ALTERNATIVAS */
+
+    .question-options-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 39px;
+        padding: 9px 14px;
+        border: 1px solid #D3E3FA;
+        border-radius: 9px;
+        background: #DFEDFF;
+        color: #285C96;
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .question-options-button:hover {
+        background: #CDDEFA;
+        border-color: #BAD1F1;
+        color: #285C96;
+    }
+
+    .question-options-button i {
+        font-size: 15px;
+    }
+
+    /* ELIMINAR PREGUNTA */
+
+    .question-delete-control {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-left: auto;
+        padding: 9px 12px;
+        border: 1px solid #F2D4DC;
+        border-radius: 8px;
+        background: #FFF6F8;
+    }
+
+    .question-delete-control input[type="checkbox"] {
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+        float: none;
+        margin: 0;
+        accent-color: #BE5066;
+        cursor: pointer;
+    }
+
+    .question-delete-control input[type="checkbox"]:checked {
+        background-color: #BE5066;
+        border-color: #BE5066;
+    }
+
+    .question-delete-control label {
+        color: #A53C51;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    /* =============================================
+       ESTADO VACÍO
+       ============================================= */
+
+    .question-empty {
+        padding: 45px 25px;
+        margin-bottom: 23px;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        background: #FFFFFF;
+        text-align: center;
+    }
+
+    .question-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 16px;
+        border-radius: 18px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 30px;
+    }
+
+    .question-empty h3 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .question-empty p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       NOTA INFORMATIVA
+       ============================================= */
+
+    .question-information-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 17px 19px;
+        margin: 24px 0;
+        background: #F0EDFC;
+        border: 1px solid #E5E1FA;
+        border-radius: 12px;
+    }
+
+    .question-information-note > i {
+        flex-shrink: 0;
+        color: #6860EF;
+        font-size: 19px;
+    }
+
+    .question-information-note h3 {
+        color: #5063DF;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    .question-information-note p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       ACCIONES GENERALES DEL FORMSET
+       ============================================= */
+
+    .question-form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 17px;
+        margin: 26px 0;
+    }
+
+    .question-required-note {
+        color: #69738A;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .question-required-note span {
+        color: #B84D5C;
+    }
+
+    .question-form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 11px;
+    }
+
+    .question-finish,
+    .question-save {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 21px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .question-finish {
+        background: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        color: #69738A;
+        transition: .2s ease;
+    }
+
+    .question-finish:hover {
+        background: #F0EDFC;
+        border-color: #D6D2F0;
+        color: #5063DF;
+    }
+
+    .question-save i,
+    .question-finish i {
+        font-size: 16px;
+    }
+
+    .question-back:focus-visible,
+    .question-finish:focus-visible,
+    .question-options-button:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 3px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .question-heading h1 {
+            font-size: 23px;
+        }
+
+        .question-cover {
+            padding: 24px;
+            gap: 16px;
+        }
+
+        .question-cover-icon {
+            width: 70px;
+            height: 70px;
+            min-width: 70px;
+            font-size: 30px;
+            border-radius: 17px;
+        }
+
+        .question-cover-title {
+            font-size: 21px;
+        }
+
+        .question-card-header,
+        .question-card-body,
+        .question-card-actions {
+            padding: 19px;
+        }
+
+        .question-card-header h3 {
+            font-size: 16px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .question-cover {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 21px;
+            border-radius: 15px;
+        }
+
+        .question-cover-icon {
+            width: 60px;
+            height: 60px;
+            min-width: 60px;
+            font-size: 26px;
+        }
+
+        .question-cover-title {
+            font-size: 19px;
+        }
+
+        .question-card {
+            border-radius: 14px;
+        }
+
+        .question-card-header,
+        .question-card-body,
+        .question-card-actions {
+            padding: 16px;
+        }
+
+        .question-card-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .question-delete-control {
+            margin-left: 0;
+        }
+
+        .question-form-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .question-form-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .question-save,
+        .question-finish {
+            width: 100%;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .question-page *,
+        .question-page *::before,
+        .question-page *::after {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="question-page">
+
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
+
+    <div class="question-heading">
 
         <a href="{% url 'encuestas:administrar_encuestas' %}"
-           class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left me-1"></i>
-            Volver
+           class="question-back">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver a encuestas
+
         </a>
+
+        <h1>Preguntas de la encuesta</h1>
+
+        <p>
+            Administra las preguntas y alternativas
+            de respuesta de la encuesta.
+        </p>
+
     </div>
 
+    <!-- =============================================
+         PORTADA DE LA ENCUESTA SELECCIONADA
+         ============================================= -->
+
+    <section class="question-cover"
+             aria-labelledby="question-cover-title">
+
+        <div class="question-cover-icon">
+
+            <i class="bi bi-clipboard-check"
+               aria-hidden="true"></i>
+
+        </div>
+
+        <div class="question-cover-content">
+
+            <span class="question-cover-eyebrow">
+                Encuesta seleccionada
+            </span>
+
+            <h2 class="question-cover-title"
+                id="question-cover-title">
+
+                {{ encuesta.titulo }}
+
+            </h2>
+
+            <p class="question-cover-description">
+                Configuración de preguntas y alternativas.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =============================================
+         ENCABEZADO DEL LISTADO
+         ============================================= -->
+
+    <div class="question-list-heading">
+
+        <div class="question-list-icon">
+
+            <i class="bi bi-list-check"
+               aria-hidden="true"></i>
+
+        </div>
+
+        <div>
+
+            <h2>Preguntas de la encuesta</h2>
+
+            <p>
+                Completa o actualiza la configuración
+                de cada pregunta.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =============================================
+         FORMSET ORIGINAL DE DJANGO
+         ============================================= -->
+
     <form method="POST">
+
         {% csrf_token %}
+
+        <!-- IMPORTANTE: CONSERVAR MANAGEMENT FORM -->
 
         {{ formset.management_form }}
 
+        <!-- ERRORES GENERALES DEL FORMSET -->
+
+        {% if formset.non_form_errors %}
+
+            <div class="question-error-summary"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <h3>
+                        Revisa la configuración de las preguntas
+                    </h3>
+
+                    {{ formset.non_form_errors }}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+        {% if formset.management_form.errors %}
+
+            <div class="question-error-summary"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <h3>Error en el formulario de preguntas</h3>
+
+                    {{ formset.management_form.errors }}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+        <!-- =========================================
+             PREGUNTAS DEL FORMSET
+             ========================================= -->
+
         {% for formulario in formset %}
-            <div class="card border-0 shadow-sm mb-3">
-                <div class="card-body">
 
-                    <h6 class="fw-bold mb-3">
-                        Pregunta {{ forloop.counter }}
-                    </h6>
+            <section class="question-card"
+                     data-question-card
+                     aria-labelledby="question-title-{{ forloop.counter }}">
 
-                    {% for campo in formulario %}
-                        {% if campo.name != 'DELETE' and campo.name != 'id' and campo.name != 'encuesta' %}
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold">
-                                    {{ campo.label }}
-                                </label>
+                <!-- ENCABEZADO DE LA PREGUNTA -->
 
-                                {{ campo }}
+                <div class="question-card-header">
 
-                                {% if campo.errors %}
-                                    <div class="text-danger small">
-                                        {{ campo.errors }}
-                                    </div>
-                                {% endif %}
-                            </div>
-                        {% endif %}
-                    {% endfor %}
+                    <div class="question-card-identity">
+
+                        <div class="question-number"
+                             aria-hidden="true">
+
+                            {{ forloop.counter|stringformat:"02d" }}
+
+                        </div>
+
+                        <div>
+
+                            <h3 id="question-title-{{ forloop.counter }}">
+
+                                Pregunta {{ forloop.counter }}
+
+                            </h3>
+
+                            <p>
+                                Información y configuración de la pregunta.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ESTADO VISUAL DE REGISTRO -->
 
                     {% if formulario.instance.pk %}
 
-                        {% if formulario.instance.tipo == 'OPCION_UNICA' or formulario.instance.tipo == 'OPCION_MULTIPLE' %}
-                            <a href="{% url 'encuestas:gestionar_opciones' formulario.instance.id %}"
-                            class="btn btn-sm btn-outline-primary mb-3">
-                                <i class="bi bi-list-check me-1"></i>
-                                Gestionar alternativas
-                            </a>
-                        {% endif %}
+                        <span class="question-status question-status-saved"
+                              data-question-status>
 
-                        <div class="form-check">
-                            {{ formulario.DELETE }}
-                            <label class="form-check-label text-danger">
-                                Eliminar esta pregunta
-                            </label>
+                            <span class="question-status-dot"
+                                  aria-hidden="true"></span>
+
+                            <span data-question-status-text>
+                                Registrada
+                            </span>
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="question-status question-status-new">
+
+                            <span class="question-status-dot"
+                                  aria-hidden="true"></span>
+
+                            Nueva pregunta
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- =================================
+                     CAMPOS ORIGINALES DE DJANGO
+                     ================================= -->
+
+                <div class="question-card-body">
+
+                    <!-- ERRORES GENERALES DE LA PREGUNTA -->
+
+                    {% if formulario.non_field_errors %}
+
+                        <div class="question-error-summary"
+                             role="alert">
+
+                            <i class="bi bi-exclamation-circle"
+                               aria-hidden="true"></i>
+
+                            <div>
+
+                                <h3>Revisa esta pregunta</h3>
+
+                                {{ formulario.non_field_errors }}
+
+                            </div>
+
                         </div>
 
                     {% endif %}
 
+                    <div class="row g-4">
+
+                        {% for campo in formulario.visible_fields %}
+
+                            {% if campo.name != 'DELETE' and campo.name != 'id' and campo.name != 'encuesta' %}
+
+                                <div class="col-12 col-md-6 question-field {% if campo.errors %}has-error{% endif %}"
+                                     data-question-field>
+
+                                    <!-- CHECKBOX -->
+
+                                    {% if campo.field.widget.input_type == 'checkbox' %}
+
+                                        <div class="question-checkbox-panel">
+
+                                            {{ campo }}
+
+                                            <label for="{{ campo.id_for_label }}">
+
+                                                {{ campo.label }}
+
+                                                {% if campo.field.required %}
+
+                                                    <span class="question-required"
+                                                          aria-hidden="true">*</span>
+
+                                                {% endif %}
+
+                                            </label>
+
+                                        </div>
+
+                                    {% else %}
+
+                                        <!-- OTROS CONTROLES -->
+
+                                        <label class="form-label"
+                                               for="{{ campo.id_for_label }}">
+
+                                            {{ campo.label }}
+
+                                            {% if campo.field.required %}
+
+                                                <span class="question-required"
+                                                      aria-hidden="true">*</span>
+
+                                            {% endif %}
+
+                                        </label>
+
+                                        {{ campo }}
+
+                                    {% endif %}
+
+                                    <!-- TEXTO DE AYUDA -->
+
+                                    {% if campo.help_text %}
+
+                                        <div class="question-help"
+                                             id="{{ campo.auto_id }}_helptext">
+
+                                            <i class="bi bi-info-circle"
+                                               aria-hidden="true"></i>
+
+                                            <span>{{ campo.help_text }}</span>
+
+                                        </div>
+
+                                    {% endif %}
+
+                                    <!-- ERRORES DEL CAMPO -->
+
+                                    {% if campo.errors %}
+
+                                        <div id="{{ campo.auto_id }}_error">
+
+                                            {% for error in campo.errors %}
+
+                                                <div class="question-field-error">
+
+                                                    <i class="bi bi-exclamation-circle"
+                                                       aria-hidden="true"></i>
+
+                                                    <span>{{ error }}</span>
+
+                                                </div>
+
+                                            {% endfor %}
+
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- =================================
+                         CAMPOS OCULTOS DEL FORMSET
+
+                         Conserva identificadores y
+                         relaciones originales.
+                         ================================= -->
+
                     {% for hidden in formulario.hidden_fields %}
+
                         {{ hidden }}
+
+                        {% for error in hidden.errors %}
+
+                            <div class="question-field-error">
+
+                                {{ hidden.label }}: {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
                     {% endfor %}
 
                 </div>
+
+                <!-- =================================
+                     ACCIONES DE PREGUNTAS REGISTRADAS
+                     ================================= -->
+
+                {% if formulario.instance.pk %}
+
+                    <div class="question-card-actions">
+
+                        <!-- GESTIONAR ALTERNATIVAS -->
+
+                        {% if formulario.instance.tipo == 'OPCION_UNICA' or formulario.instance.tipo == 'OPCION_MULTIPLE' %}
+
+                            <a href="{% url 'encuestas:gestionar_opciones' formulario.instance.id %}"
+                               class="question-options-button">
+
+                                <i class="bi bi-list-check"
+                                   aria-hidden="true"></i>
+
+                                Gestionar alternativas
+
+                            </a>
+
+                        {% endif %}
+
+                        <!-- ELIMINACIÓN ORIGINAL -->
+
+                        <div class="question-delete-control">
+
+                            {{ formulario.DELETE }}
+
+                            <label for="{{ formulario.DELETE.id_for_label }}">
+
+                                Eliminar esta pregunta
+
+                            </label>
+
+                        </div>
+
+                        {% if formulario.DELETE.errors %}
+
+                            <div class="question-field-error w-100">
+
+                                {{ formulario.DELETE.errors }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        {% empty %}
+
+            <!-- ESTADO SIN FORMULARIOS -->
+
+            <div class="question-empty">
+
+                <div class="question-empty-icon">
+
+                    <i class="bi bi-clipboard2-x"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <h3>No hay preguntas para mostrar</h3>
+
+                <p>
+                    No se encontraron formularios de preguntas.
+                </p>
+
             </div>
+
         {% endfor %}
 
-        <div class="d-flex gap-2 mt-4">
-            <button type="submit" class="btn btn-primary">
-                <i class="bi bi-save me-1"></i>
-                Guardar preguntas
-            </button>
+        <!-- =========================================
+             NOTA INFORMATIVA
+             ========================================= -->
 
-            <a href="{% url 'encuestas:administrar_encuestas' %}"
-               class="btn btn-outline-secondary">
-                Finalizar
-            </a>
+        <div class="question-information-note">
+
+            <i class="bi bi-info-circle"
+               aria-hidden="true"></i>
+
+            <div>
+
+                <h3>Gestión de preguntas</h3>
+
+                <p>
+                    Guarda las preguntas para conservar los cambios.
+                    Las alternativas pueden gestionarse desde las
+                    preguntas registradas de opción única o múltiple.
+                    Revisa las preguntas marcadas para eliminación
+                    antes de guardar.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- =========================================
+             ACCIONES GENERALES
+             ========================================= -->
+
+        <div class="question-form-footer">
+
+            <p class="question-required-note">
+
+                Los campos marcados con
+                <span>*</span>
+                son obligatorios cuando se completa la pregunta.
+
+            </p>
+
+            <div class="question-form-actions">
+
+                <!-- FINALIZAR -->
+
+                <a href="{% url 'encuestas:administrar_encuestas' %}"
+                   class="question-finish">
+
+                    <i class="bi bi-check-lg"
+                       aria-hidden="true"></i>
+
+                    Finalizar
+
+                </a>
+
+                <!-- GUARDAR PREGUNTAS -->
+
+                <button type="submit"
+                        class="btn btn-primary question-save">
+
+                    <i class="bi bi-save"
+                       aria-hidden="true"></i>
+
+                    Guardar preguntas
+
+                </button>
+
+            </div>
+
         </div>
 
     </form>
 
 </div>
+
+<!-- =============================================
+     JAVASCRIPT EXCLUSIVAMENTE VISUAL
+
+     No modifica el management form, los valores,
+     identificadores ni validaciones de Django.
+     ============================================= -->
+
+<script>
+
+    (function () {
+
+        const page = document.querySelector('.question-page');
+
+        if (!page) {
+            return;
+        }
+
+        // Campos de texto largo y casillas a ancho completo.
+
+        const fields = page.querySelectorAll(
+            '[data-question-field]'
+        );
+
+        fields.forEach(function (field) {
+
+            if (
+                field.querySelector('textarea') ||
+                field.querySelector('.question-checkbox-panel')
+            ) {
+
+                field.classList.remove('col-md-6');
+
+            }
+
+        });
+
+        // Resaltar visualmente las preguntas
+        // marcadas para eliminación.
+
+        const cards = page.querySelectorAll(
+            '[data-question-card]'
+        );
+
+        cards.forEach(function (card) {
+
+            const checkbox = card.querySelector(
+                '.question-delete-control input[type="checkbox"]'
+            );
+
+            const status = card.querySelector(
+                '[data-question-status]'
+            );
+
+            const statusText = card.querySelector(
+                '[data-question-status-text]'
+            );
+
+            if (!checkbox || !status || !statusText) {
+                return;
+            }
+
+            function updateDeleteAppearance() {
+
+                const marked = checkbox.checked;
+
+                card.classList.toggle(
+                    'is-marked-delete',
+                    marked
+                );
+
+                status.classList.toggle(
+                    'question-status-saved',
+                    !marked
+                );
+
+                status.classList.toggle(
+                    'question-status-delete',
+                    marked
+                );
+
+                statusText.textContent = marked
+                    ? 'Marcada para eliminar'
+                    : 'Registrada';
+
+            }
+
+            checkbox.addEventListener(
+                'change',
+                updateDeleteAppearance
+            );
+
+            updateDeleteAppearance();
+
+        });
+
+    })();
+
+</script>
 
 {% endblock %}

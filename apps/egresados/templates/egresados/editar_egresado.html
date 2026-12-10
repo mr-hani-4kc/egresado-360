@@ -1,118 +1,1189 @@
-
 {% extends 'base.html' %}
 
 {% block title %}Editar egresado | Egresado 360{% endblock %}
 
 {% block content %}
 
-<div class="mb-4">
-    <a href="{% url 'egresados:listar' %}" class="text-decoration-none text-secondary">
-        <i class="bi bi-arrow-left me-1"></i> Volver al listado
-    </a>
+<style>
 
-    <h3 class="fw-bold mt-3 mb-1" style="color:#102747;">
-        Editar egresado
-    </h3>
-    <p class="text-secondary mb-0">
-        Actualiza la información de {{ egresado.nombres }} {{ egresado.apellidos }}.
-    </p>
-</div>
+    /* =============================================
+       EDICIÓN DE EGRESADOS - EGRESADO 360
+       ============================================= */
 
-<form method="POST">
-    {% csrf_token %}
+    .graduate-form-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        min-width: 0;
+    }
 
-    {% if form.non_field_errors %}
-        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
-    {% endif %}
+    /* ENCABEZADO */
 
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-body p-4">
-            <h5 class="fw-bold mb-3" style="color:#102747;">
-                <i class="bi bi-person-vcard me-2"></i>Datos personales
-            </h5>
+    .graduate-form-heading {
+        margin-bottom: 26px;
+    }
 
-            <div class="row g-3">
-                {% for field in form %}
-                    {% if field.name in 'codigo_institucional tipo_documento numero_documento nombres apellidos sexo fecha_nacimiento' %}
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold">{{ field.label }}</label>
-                            {{ field }}
-                            {% for error in field.errors %}
-                                <div class="text-danger small">{{ error }}</div>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
-                {% endfor %}
-            </div>
-        </div>
-    </div>
+    .graduate-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        margin-bottom: 18px;
+        transition: color .2s ease;
+    }
 
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-body p-4">
-            <h5 class="fw-bold mb-3" style="color:#102747;">
-                <i class="bi bi-telephone me-2"></i>Información de contacto
-            </h5>
+    .graduate-back i {
+        font-size: 16px;
+    }
 
-            <div class="row g-3">
-                {% for field in form %}
-                    {% if field.name == 'correo_electronico' or field.name == 'telefono' or field.name == 'direccion' %}
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold">{{ field.label }}</label>
-                            {{ field }}
-                            {% for error in field.errors %}
-                                <div class="text-danger small">{{ error }}</div>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
-                {% endfor %}
-            </div>
-        </div>
-    </div>
+    .graduate-back:hover {
+        color: #5063DF;
+    }
 
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-body p-4">
-            <h5 class="fw-bold mb-3" style="color:#102747;">
-                <i class="bi bi-mortarboard me-2"></i>Información académica
-            </h5>
+    .graduate-form-heading h1 {
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        color: #192437;
+        margin-bottom: 7px;
+    }
 
-            <div class="row g-3">
-                {% for field in form %}
-                    {% if field.name == 'promocion' or field.name == 'fecha_egreso' %}
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold">{{ field.label }}</label>
-                            {{ field }}
-                            {% for error in field.errors %}
-                                <div class="text-danger small">{{ error }}</div>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
-                {% endfor %}
-            </div>
-        </div>
-    </div>
+    .graduate-form-heading p {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+        overflow-wrap: anywhere;
+    }
 
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-body p-4">
-            {% for field in form %}
-                {% if field.name == 'activo' %}
-                    <div class="form-check">
-                        {{ field }}
-                        <label class="form-check-label fw-semibold">{{ field.label }}</label>
-                    </div>
-                {% endif %}
-            {% endfor %}
-        </div>
-    </div>
+    /* =============================================
+       TARJETA DE IDENTIFICACIÓN
+       ============================================= */
 
-    <div class="d-flex justify-content-end gap-2 mb-4">
-        <a href="{% url 'egresados:listar' %}" class="btn btn-light border">
-            Cancelar
+    .graduate-edit-profile {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 17px;
+        padding: 22px 26px;
+        margin-bottom: 25px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+    }
+
+    .graduate-edit-avatar {
+        width: 65px;
+        height: 65px;
+        min-width: 65px;
+        border-radius: 50%;
+        background: #E5E1FA;
+        color: #5063DF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        font-weight: 500;
+        letter-spacing: .5px;
+    }
+
+    .graduate-edit-identity {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .graduate-edit-name {
+        color: #192437;
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 6px;
+        overflow-wrap: anywhere;
+    }
+
+    .graduate-edit-description {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        margin-bottom: 0;
+    }
+
+    .graduate-edit-label {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 9px 14px;
+        border-radius: 9px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    /* =============================================
+       SECCIONES DEL FORMULARIO
+       ============================================= */
+
+    .graduate-form-section {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        margin-bottom: 23px;
+        overflow: hidden;
+    }
+
+    .graduate-section-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 23px 26px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .graduate-section-icon {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .graduate-icon-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .graduate-icon-green {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .graduate-icon-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .graduate-icon-yellow {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    .graduate-section-header h2 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .graduate-section-header p {
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.6;
+        color: #69738A;
+        margin-bottom: 0;
+    }
+
+    .graduate-section-body {
+        padding: 26px;
+    }
+
+    /* =============================================
+       CAMPOS DEL FORMULARIO
+       ============================================= */
+
+    .graduate-field {
+        min-width: 0;
+    }
+
+    .graduate-field .form-label {
+        display: inline-block;
+        margin-bottom: 9px;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .graduate-required {
+        color: #B84D5C;
+        margin-left: 3px;
+    }
+
+    /* WIDGETS ORIGINALES DE DJANGO */
+
+    .graduate-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .graduate-field select,
+    .graduate-field textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 11px 14px;
+        background-color: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #192437;
+        font-family: 'Manrope', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.5;
+        transition:
+            border-color .2s ease,
+            box-shadow .2s ease;
+    }
+
+    .graduate-field select {
+        padding-right: 36px;
+    }
+
+    .graduate-field textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .graduate-field input::placeholder,
+    .graduate-field textarea::placeholder {
+        color: #87909F;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .graduate-field input:focus,
+    .graduate-field select:focus,
+    .graduate-field textarea:focus {
+        outline: none;
+        border-color: #6860EF;
+        box-shadow: 0 0 0 3px rgba(104, 96, 239, .09);
+    }
+
+    .graduate-field input:disabled,
+    .graduate-field select:disabled,
+    .graduate-field textarea:disabled {
+        background: #F3F2F7;
+        color: #69738A;
+        cursor: not-allowed;
+    }
+
+    .graduate-field input[readonly],
+    .graduate-field textarea[readonly] {
+        background: #F7F6FC;
+    }
+
+    .graduate-field input[type="radio"],
+    .graduate-field input[type="checkbox"] {
+        accent-color: #5063DF;
+    }
+
+    /* =============================================
+       TEXTOS DE AYUDA
+       ============================================= */
+
+    .graduate-help {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        margin-top: 8px;
+        color: #69738A;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.7;
+    }
+
+    .graduate-help i {
+        margin-top: 2px;
+        flex-shrink: 0;
+        color: #6860EF;
+        font-size: 12px;
+    }
+
+    /* =============================================
+       ERRORES Y VALIDACIONES
+       ============================================= */
+
+    .graduate-field.has-error input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .graduate-field.has-error select,
+    .graduate-field.has-error textarea {
+        border-color: #D95C5C;
+    }
+
+    .graduate-field.has-error input:focus,
+    .graduate-field.has-error select:focus,
+    .graduate-field.has-error textarea:focus {
+        box-shadow: 0 0 0 3px rgba(217, 92, 92, .08);
+    }
+
+    .graduate-field-error {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        color: #A53C51;
+        margin-top: 7px;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.6;
+    }
+
+    .graduate-field-error i {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .graduate-error-summary {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        background: #FCE3E7;
+        border: 1px solid #F4CDD5;
+        border-radius: 13px;
+        padding: 17px 20px;
+        margin-bottom: 24px;
+        color: #A53C51;
+    }
+
+    .graduate-error-summary > i {
+        flex-shrink: 0;
+        font-size: 21px;
+    }
+
+    .graduate-error-summary h2 {
+        color: #A53C51;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 7px;
+    }
+
+    .graduate-error-summary .errorlist {
+        padding-left: 17px;
+        margin-bottom: 0;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    /* =============================================
+       ESTADO DEL EGRESADO
+       ============================================= */
+
+    .graduate-status-panel {
+        background: #F7F6FC;
+        border: 1px solid #EFEDF5;
+        border-radius: 12px;
+        padding: 19px;
+    }
+
+    .graduate-status-control {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .graduate-status-control input[type="checkbox"] {
+        width: 19px;
+        height: 19px;
+        margin: 0;
+        float: none;
+        flex-shrink: 0;
+        accent-color: #5063DF;
+        cursor: pointer;
+    }
+
+    .graduate-status-control input[type="checkbox"]:checked {
+        background-color: #5063DF;
+        border-color: #5063DF;
+    }
+
+    .graduate-status-control input[type="checkbox"]:focus {
+        box-shadow: 0 0 0 3px rgba(80, 99, 223, .10);
+    }
+
+    .graduate-status-control label {
+        margin: 0;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    /* =============================================
+       BOTONES DEL FORMULARIO
+       ============================================= */
+
+    .graduate-form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 17px;
+        margin-top: 27px;
+        margin-bottom: 24px;
+    }
+
+    .graduate-required-note {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        margin: 0;
+    }
+
+    .graduate-required-note span {
+        color: #B84D5C;
+    }
+
+    .graduate-form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 11px;
+    }
+
+    .graduate-cancel {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 11px 21px;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #69738A;
+        background: #FFFFFF;
+        font-size: 13px;
+        font-weight: 500;
+        transition: .2s ease;
+    }
+
+    .graduate-cancel:hover {
+        color: #5063DF;
+        background: #F0EDFC;
+        border-color: #D6D2F0;
+    }
+
+    .graduate-save {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 23px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .graduate-save i,
+    .graduate-cancel i {
+        font-size: 16px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .graduate-form-heading {
+            margin-bottom: 22px;
+        }
+
+        .graduate-form-heading h1 {
+            font-size: 23px;
+        }
+
+        .graduate-edit-profile {
+            padding: 19px;
+        }
+
+        .graduate-section-header {
+            padding: 19px;
+        }
+
+        .graduate-section-body {
+            padding: 20px;
+        }
+
+        .graduate-section-header h2 {
+            font-size: 16px;
+        }
+
+        .graduate-section-icon {
+            width: 41px;
+            height: 41px;
+            min-width: 41px;
+            font-size: 19px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .graduate-edit-profile {
+            padding: 16px;
+            gap: 12px;
+        }
+
+        .graduate-edit-avatar {
+            width: 53px;
+            height: 53px;
+            min-width: 53px;
+            font-size: 19px;
+        }
+
+        .graduate-edit-name {
+            font-size: 16px;
+        }
+
+        .graduate-edit-label {
+            font-size: 11px;
+        }
+
+        .graduate-section-header {
+            padding: 16px;
+            gap: 10px;
+        }
+
+        .graduate-section-body {
+            padding: 17px;
+        }
+
+        .graduate-form-section {
+            border-radius: 14px;
+        }
+
+        .graduate-form-footer {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .graduate-form-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+        }
+
+        .graduate-cancel,
+        .graduate-save {
+            padding: 11px 12px;
+            font-size: 12px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .graduate-back,
+        .graduate-field input,
+        .graduate-field select,
+        .graduate-field textarea,
+        .graduate-cancel,
+        .graduate-save {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="graduate-form-page">
+
+    <!-- =============================================
+         ENCABEZADO DEL FORMULARIO
+         ============================================= -->
+
+    <div class="graduate-form-heading">
+
+        <a href="{% url 'egresados:listar' %}"
+           class="graduate-back">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver al listado
+
         </a>
 
-        <button type="submit" class="btn text-white" style="background:#102747;">
-            <i class="bi bi-save me-2"></i>Guardar cambios
-        </button>
+        <h1>Editar egresado</h1>
+
+        <p>
+
+            Actualiza la información de
+            {{ egresado.nombres }} {{ egresado.apellidos }}.
+
+        </p>
+
     </div>
-</form>
+
+    <!-- =============================================
+         IDENTIFICACIÓN DEL EGRESADO
+         ============================================= -->
+
+    <div class="graduate-edit-profile">
+
+        <div class="graduate-edit-avatar"
+             aria-hidden="true">
+
+            {{ egresado.nombres|first|upper }}{{ egresado.apellidos|first|upper }}
+
+        </div>
+
+        <div class="graduate-edit-identity">
+
+            <h2 class="graduate-edit-name">
+
+                {{ egresado.nombres }} {{ egresado.apellidos }}
+
+            </h2>
+
+            <p class="graduate-edit-description">
+
+                Editando registro del egresado
+
+            </p>
+
+        </div>
+
+        <div class="graduate-edit-label">
+
+            <i class="bi bi-pencil-square"
+               aria-hidden="true"></i>
+
+            Edición
+
+        </div>
+
+    </div>
+
+    <!-- =============================================
+         FORMULARIO ORIGINAL DE DJANGO
+         ============================================= -->
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <!-- ERRORES GENERALES -->
+
+        {% if form.non_field_errors %}
+
+            <div class="graduate-error-summary"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <h2>
+                        Revisa la información ingresada
+                    </h2>
+
+                    {{ form.non_field_errors }}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+        <!-- =============================================
+             DATOS PERSONALES
+             ============================================= -->
+
+        <section class="graduate-form-section"
+                 aria-labelledby="personal-title">
+
+            <div class="graduate-section-header">
+
+                <div class="graduate-section-icon graduate-icon-purple">
+
+                    <i class="bi bi-person-vcard"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="personal-title">
+
+                        Datos personales
+
+                    </h2>
+
+                    <p>
+
+                        Actualiza los datos de identificación del egresado.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="graduate-section-body">
+
+                <div class="row g-4">
+
+                    {% for field in form %}
+
+                        {% if field.name == 'codigo_institucional' or field.name == 'tipo_documento' or field.name == 'numero_documento' or field.name == 'nombres' or field.name == 'apellidos' or field.name == 'sexo' or field.name == 'fecha_nacimiento' %}
+
+                            <div class="col-12 col-md-6 graduate-field {% if field.errors %}has-error{% endif %}">
+
+                                <!-- ETIQUETA -->
+
+                                <label
+                                    class="form-label"
+                                    {% if field.id_for_label %}
+                                        for="{{ field.id_for_label }}"
+                                    {% endif %}>
+
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+
+                                        <span class="graduate-required"
+                                              aria-hidden="true">*</span>
+
+                                    {% endif %}
+
+                                </label>
+
+                                <!-- CAMPO ORIGINAL -->
+
+                                {{ field }}
+
+                                <!-- TEXTO DE AYUDA -->
+
+                                {% if field.help_text %}
+
+                                    <div class="graduate-help">
+
+                                        <i class="bi bi-info-circle"
+                                           aria-hidden="true"></i>
+
+                                        <span>
+                                            {{ field.help_text }}
+                                        </span>
+
+                                    </div>
+
+                                {% endif %}
+
+                                <!-- VALIDACIONES -->
+
+                                {% for error in field.errors %}
+
+                                    <div class="graduate-field-error">
+
+                                        <i class="bi bi-exclamation-circle"
+                                           aria-hidden="true"></i>
+
+                                        <span>
+                                            {{ error }}
+                                        </span>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =============================================
+             INFORMACIÓN DE CONTACTO
+             ============================================= -->
+
+        <section class="graduate-form-section"
+                 aria-labelledby="contact-title">
+
+            <div class="graduate-section-header">
+
+                <div class="graduate-section-icon graduate-icon-green">
+
+                    <i class="bi bi-telephone"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="contact-title">
+
+                        Información de contacto
+
+                    </h2>
+
+                    <p>
+
+                        Mantén actualizados los datos de comunicación.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="graduate-section-body">
+
+                <div class="row g-4">
+
+                    {% for field in form %}
+
+                        {% if field.name == 'correo_electronico' or field.name == 'telefono' or field.name == 'direccion' %}
+
+                            <div class="{% if field.name == 'direccion' %}col-12{% else %}col-12 col-md-6{% endif %} graduate-field {% if field.errors %}has-error{% endif %}">
+
+                                <!-- ETIQUETA -->
+
+                                <label
+                                    class="form-label"
+                                    {% if field.id_for_label %}
+                                        for="{{ field.id_for_label }}"
+                                    {% endif %}>
+
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+
+                                        <span class="graduate-required"
+                                              aria-hidden="true">*</span>
+
+                                    {% endif %}
+
+                                </label>
+
+                                <!-- CAMPO ORIGINAL -->
+
+                                {{ field }}
+
+                                <!-- TEXTO DE AYUDA -->
+
+                                {% if field.help_text %}
+
+                                    <div class="graduate-help">
+
+                                        <i class="bi bi-info-circle"
+                                           aria-hidden="true"></i>
+
+                                        <span>
+                                            {{ field.help_text }}
+                                        </span>
+
+                                    </div>
+
+                                {% endif %}
+
+                                <!-- VALIDACIONES -->
+
+                                {% for error in field.errors %}
+
+                                    <div class="graduate-field-error">
+
+                                        <i class="bi bi-exclamation-circle"
+                                           aria-hidden="true"></i>
+
+                                        <span>
+                                            {{ error }}
+                                        </span>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =============================================
+             INFORMACIÓN ACADÉMICA
+             ============================================= -->
+
+        <section class="graduate-form-section"
+                 aria-labelledby="academic-title">
+
+            <div class="graduate-section-header">
+
+                <div class="graduate-section-icon graduate-icon-blue">
+
+                    <i class="bi bi-mortarboard"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="academic-title">
+
+                        Información académica
+
+                    </h2>
+
+                    <p>
+
+                        Actualiza la promoción y la fecha de egreso.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="graduate-section-body">
+
+                <div class="row g-4">
+
+                    {% for field in form %}
+
+                        {% if field.name == 'promocion' or field.name == 'fecha_egreso' %}
+
+                            <div class="col-12 col-md-6 graduate-field {% if field.errors %}has-error{% endif %}">
+
+                                <!-- ETIQUETA -->
+
+                                <label
+                                    class="form-label"
+                                    {% if field.id_for_label %}
+                                        for="{{ field.id_for_label }}"
+                                    {% endif %}>
+
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+
+                                        <span class="graduate-required"
+                                              aria-hidden="true">*</span>
+
+                                    {% endif %}
+
+                                </label>
+
+                                <!-- CAMPO ORIGINAL -->
+
+                                {{ field }}
+
+                                <!-- TEXTO DE AYUDA -->
+
+                                {% if field.help_text %}
+
+                                    <div class="graduate-help">
+
+                                        <i class="bi bi-info-circle"
+                                           aria-hidden="true"></i>
+
+                                        <span>
+                                            {{ field.help_text }}
+                                        </span>
+
+                                    </div>
+
+                                {% endif %}
+
+                                <!-- VALIDACIONES -->
+
+                                {% for error in field.errors %}
+
+                                    <div class="graduate-field-error">
+
+                                        <i class="bi bi-exclamation-circle"
+                                           aria-hidden="true"></i>
+
+                                        <span>
+                                            {{ error }}
+                                        </span>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =============================================
+             ESTADO DEL EGRESADO
+             ============================================= -->
+
+        <section class="graduate-form-section"
+                 aria-labelledby="status-title">
+
+            <div class="graduate-section-header">
+
+                <div class="graduate-section-icon graduate-icon-yellow">
+
+                    <i class="bi bi-shield-check"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="status-title">
+
+                        Estado del egresado
+
+                    </h2>
+
+                    <p>
+
+                        Actualiza el estado del registro institucional.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="graduate-section-body">
+
+                {% for field in form %}
+
+                    {% if field.name == 'activo' %}
+
+                        <div class="graduate-status-panel">
+
+                            <div class="graduate-status-control">
+
+                                {{ field }}
+
+                                <label
+                                    {% if field.id_for_label %}
+                                        for="{{ field.id_for_label }}"
+                                    {% endif %}>
+
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+
+                                        <span class="graduate-required"
+                                              aria-hidden="true">*</span>
+
+                                    {% endif %}
+
+                                </label>
+
+                            </div>
+
+                            <!-- TEXTO DE AYUDA -->
+
+                            {% if field.help_text %}
+
+                                <div class="graduate-help">
+
+                                    <i class="bi bi-info-circle"
+                                       aria-hidden="true"></i>
+
+                                    <span>
+                                        {{ field.help_text }}
+                                    </span>
+
+                                </div>
+
+                            {% endif %}
+
+                            <!-- VALIDACIONES -->
+
+                            {% for error in field.errors %}
+
+                                <div class="graduate-field-error">
+
+                                    <i class="bi bi-exclamation-circle"
+                                       aria-hidden="true"></i>
+
+                                    <span>
+                                        {{ error }}
+                                    </span>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- =============================================
+             ACCIONES DEL FORMULARIO
+             ============================================= -->
+
+        <div class="graduate-form-footer">
+
+            <p class="graduate-required-note">
+
+                Los campos marcados con
+                <span>*</span>
+                son obligatorios.
+
+            </p>
+
+            <div class="graduate-form-actions">
+
+                <!-- CANCELAR -->
+
+                <a href="{% url 'egresados:listar' %}"
+                   class="graduate-cancel">
+
+                    <i class="bi bi-x-lg"
+                       aria-hidden="true"></i>
+
+                    Cancelar
+
+                </a>
+
+                <!-- GUARDAR CAMBIOS -->
+
+                <button type="submit"
+                        class="btn btn-primary graduate-save">
+
+                    <i class="bi bi-save"
+                       aria-hidden="true"></i>
+
+                    Guardar cambios
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
 
 {% endblock %}

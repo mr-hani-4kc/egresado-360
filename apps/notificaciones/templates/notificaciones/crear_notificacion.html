@@ -1,91 +1,1147 @@
-
 {% extends 'base.html' %}
 
-{% block content %}
-<div class="container-fluid">
+{% block title %}Crear notificación | Egresado 360{% endblock %}
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h3 class="fw-bold">Crear notificación</h3>
-            <p class="text-muted mb-0">
-                Envía comunicados a uno o varios egresados.
-            </p>
-        </div>
+{% block content %}
+
+<style>
+
+    /* =============================================
+       CREAR NOTIFICACIÓN - EGRESADO 360
+       ============================================= */
+
+    .notification-form-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* ENCABEZADO PRINCIPAL */
+
+    .notification-form-heading {
+        margin-bottom: 26px;
+    }
+
+    .notification-form-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #69738A;
+        font-size: 13px;
+        margin-bottom: 18px;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .notification-form-back i {
+        font-size: 16px;
+    }
+
+    .notification-form-back:hover {
+        color: #5063DF;
+    }
+
+    .notification-form-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .notification-form-heading p {
+        color: #69738A;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       TARJETAS DEL FORMULARIO
+       ============================================= */
+
+    .notification-form-section {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        margin-bottom: 23px;
+        overflow: hidden;
+    }
+
+    .notification-section-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 23px 26px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .notification-section-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .notification-icon-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .notification-icon-yellow {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    .notification-icon-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .notification-section-header h2 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .notification-section-header p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .notification-section-body {
+        padding: 26px;
+    }
+
+    /* =============================================
+       CAMPOS ORIGINALES DE DJANGO
+       ============================================= */
+
+    .notification-form-field {
+        min-width: 0;
+        margin-bottom: 22px;
+    }
+
+    .notification-form-field:last-child {
+        margin-bottom: 0;
+    }
+
+    .notification-form-field .form-label {
+        display: inline-block;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 9px;
+    }
+
+    .notification-form-required {
+        color: #B84D5C;
+        margin-left: 3px;
+    }
+
+    .notification-form-field input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+    .notification-form-field select,
+    .notification-form-field textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 11px 14px;
+        background-color: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #192437;
+        font-family: 'Manrope', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        transition: border-color .2s ease,
+                    box-shadow .2s ease;
+    }
+
+    .notification-form-field input::placeholder,
+    .notification-form-field textarea::placeholder {
+        color: #87909F;
+        font-size: 12px;
+    }
+
+    .notification-form-field input:focus,
+    .notification-form-field select:focus,
+    .notification-form-field textarea:focus {
+        outline: none;
+        border-color: #6860EF;
+        box-shadow: 0 0 0 3px rgba(104, 96, 239, .09);
+    }
+
+    .notification-form-field select:not([multiple]) {
+        padding-right: 36px;
+    }
+
+    .notification-form-field textarea {
+        min-height: 170px;
+        resize: vertical;
+    }
+
+    .notification-form-field input:disabled,
+    .notification-form-field select:disabled,
+    .notification-form-field textarea:disabled {
+        background: #F3F2F7;
+        color: #69738A;
+        cursor: not-allowed;
+    }
+
+    /* =============================================
+       OPCIÓN ENVIAR A TODOS LOS EGRESADOS
+       ============================================= */
+
+    .notification-all-panel {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 18px 20px;
+        background: #F5F4FC;
+        border: 1px solid #E5E1FA;
+        border-radius: 12px;
+        transition: border-color .2s ease,
+                    background-color .2s ease;
+    }
+
+    .notification-all-panel:focus-within {
+        border-color: #B9B0F1;
+    }
+
+    .notification-all-panel input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+        margin: 0;
+        float: none;
+        accent-color: #5063DF;
+        cursor: pointer;
+    }
+
+    .notification-all-panel input[type="checkbox"]:checked {
+        background-color: #5063DF;
+        border-color: #5063DF;
+    }
+
+    .notification-all-panel input[type="checkbox"]:focus-visible {
+        outline: 2px solid #6860EF;
+        outline-offset: 3px;
+    }
+
+    .notification-all-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .notification-all-content label {
+        display: block;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.7;
+        margin-bottom: 5px;
+        cursor: pointer;
+    }
+
+    .notification-all-content p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .notification-all-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 37px;
+        height: 37px;
+        min-width: 37px;
+        border-radius: 10px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 18px;
+    }
+
+    /* =============================================
+       SELECTOR MÚLTIPLE DE DESTINATARIOS
+       ============================================= */
+
+    .notification-recipients select[multiple] {
+        min-height: 210px;
+        padding: 8px;
+        background: #FFFFFF;
+        background-image: none;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #DDD9ED transparent;
+    }
+
+    .notification-recipients select[multiple] option {
+        padding: 10px 12px;
+        margin-bottom: 3px;
+        border-radius: 6px;
+        color: #192437;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .notification-recipients select[multiple] option:checked {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .notification-selection-guide {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        margin-top: 14px;
+        padding: 14px 16px;
+        background: #F0F6FF;
+        border: 1px solid #DFEDFF;
+        border-radius: 10px;
+    }
+
+    .notification-selection-guide > i {
+        color: #285C96;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .notification-selection-guide h3 {
+        color: #285C96;
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    .notification-selection-guide p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .notification-key {
+        display: inline-block;
+        padding: 1px 7px;
+        background: #FFFFFF;
+        border: 1px solid #CBD9EC;
+        border-radius: 5px;
+        color: #285C96;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    /* =============================================
+       TEXTOS DE AYUDA
+       ============================================= */
+
+    .notification-field-help {
+        margin-top: 8px;
+        color: #69738A;
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .notification-field-help ul {
+        padding-left: 17px;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       ERRORES Y VALIDACIONES
+       ============================================= */
+
+    .notification-error-summary {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 18px 20px;
+        margin-bottom: 24px;
+        background: #FCE3E7;
+        border: 1px solid #F4CDD5;
+        border-radius: 13px;
+        color: #A53C51;
+    }
+
+    .notification-error-summary > i {
+        font-size: 21px;
+        flex-shrink: 0;
+    }
+
+    .notification-error-summary h2 {
+        color: #A53C51;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 7px;
+    }
+
+    .notification-error-summary p {
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .notification-error-summary .errorlist {
+        padding-left: 17px;
+        margin-top: 8px;
+        margin-bottom: 0;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .notification-form-field.has-error input,
+    .notification-form-field.has-error select,
+    .notification-form-field.has-error textarea {
+        border-color: #D95C5C;
+    }
+
+    .notification-form-field.has-error .notification-all-panel {
+        border-color: #EAB5C0;
+    }
+
+    .notification-field-error {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        margin-top: 7px;
+        color: #A53C51;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .notification-field-error i {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    /* =============================================
+       NOTA PREVIA AL ENVÍO
+       ============================================= */
+
+    .notification-send-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 18px 20px;
+        margin: 24px 0;
+        background: #FFF8E9;
+        border: 1px solid #F5E7C9;
+        border-radius: 12px;
+    }
+
+    .notification-send-note > i {
+        color: #805817;
+        font-size: 21px;
+        flex-shrink: 0;
+    }
+
+    .notification-send-note h3 {
+        color: #805817;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    .notification-send-note p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       ACCIONES DEL FORMULARIO
+       ============================================= */
+
+    .notification-form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 17px;
+        margin: 27px 0;
+    }
+
+    .notification-required-note {
+        color: #69738A;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .notification-required-note span {
+        color: #B84D5C;
+    }
+
+    .notification-form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 11px;
+    }
+
+    .notification-form-cancel,
+    .notification-form-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 21px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .notification-form-cancel {
+        background: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        color: #69738A;
+        transition: .2s ease;
+    }
+
+    .notification-form-cancel:hover {
+        background: #F0EDFC;
+        border-color: #D6D2F0;
+        color: #5063DF;
+    }
+
+    .notification-form-cancel i,
+    .notification-form-submit i {
+        font-size: 16px;
+    }
+
+    .notification-form-back:focus-visible,
+    .notification-form-cancel:focus-visible,
+    .notification-form-submit:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 3px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .notification-form-heading h1 {
+            font-size: 23px;
+        }
+
+        .notification-section-header {
+            padding: 19px;
+        }
+
+        .notification-section-body {
+            padding: 20px;
+        }
+
+        .notification-section-header h2 {
+            font-size: 16px;
+        }
+
+        .notification-section-icon {
+            width: 41px;
+            height: 41px;
+            min-width: 41px;
+            font-size: 19px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .notification-form-section {
+            border-radius: 14px;
+        }
+
+        .notification-section-header {
+            padding: 16px;
+            gap: 10px;
+        }
+
+        .notification-section-body {
+            padding: 17px;
+        }
+
+        .notification-all-panel {
+            padding: 14px;
+            gap: 10px;
+        }
+
+        .notification-all-icon {
+            display: none;
+        }
+
+        .notification-selection-guide,
+        .notification-send-note {
+            padding: 13px;
+        }
+
+        .notification-form-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .notification-form-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .notification-form-cancel,
+        .notification-form-submit {
+            width: 100%;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .notification-form-page *,
+        .notification-form-page *::before,
+        .notification-form-page *::after {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="notification-form-page">
+
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
+
+    <div class="notification-form-heading">
 
         <a href="{% url 'notificaciones:listar_notificaciones' %}"
-           class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left"></i> Volver
+           class="notification-form-back">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver a notificaciones
+
         </a>
+
+        <h1>Crear notificación</h1>
+
+        <p>
+
+            Envía comunicados a uno o varios egresados.
+
+        </p>
+
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-4">
+    <!-- =============================================
+         FORMULARIO ORIGINAL DE DJANGO
+         ============================================= -->
 
-            <form method="POST">
-                {% csrf_token %}
+    <form method="POST">
 
-                {% if form.errors %}
-                    <div class="alert alert-danger">
-                        {{ form.errors }}
-                    </div>
-                {% endif %}
+        {% csrf_token %}
 
-                <h5 class="fw-bold mb-3">Destinatarios</h5>
+        <!-- CAMPOS OCULTOS -->
 
-                <div class="form-check mb-3">
-                    {{ form.enviar_a_todos }}
-                    <label class="form-check-label fw-semibold"
-                           for="{{ form.enviar_a_todos.id_for_label }}">
-                        Enviar a todos los egresados
-                    </label>
+        {% for field in form.hidden_fields %}
+
+            {{ field }}
+
+        {% endfor %}
+
+        <!-- ERRORES GENERALES -->
+
+        {% if form.errors %}
+
+            <div class="notification-error-summary"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <h2>Revisa la información ingresada</h2>
+
+                    <p>
+
+                        Hay información que necesita
+                        corregirse antes de enviar
+                        la notificación.
+
+                    </p>
+
+                    {{ form.non_field_errors }}
+
+                    {% for field in form.hidden_fields %}
+
+                        {% for error in field.errors %}
+
+                            <div class="notification-field-error">
+
+                                {{ field.label }}: {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endfor %}
+
                 </div>
 
-                <div class="mb-4">
-                    <label class="form-label fw-semibold">
+            </div>
+
+        {% endif %}
+
+        <!-- =========================================
+             DESTINATARIOS
+             ========================================= -->
+
+        <section class="notification-form-section"
+                 aria-labelledby="notification-recipients-title">
+
+            <div class="notification-section-header">
+
+                <div class="notification-section-icon notification-icon-yellow">
+
+                    <i class="bi bi-people"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="notification-recipients-title">
+
+                        Destinatarios
+
+                    </h2>
+
+                    <p>
+
+                        Selecciona a quiénes deseas
+                        enviar la notificación.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="notification-section-body">
+
+                <!-- =================================
+                     ENVIAR A TODOS LOS EGRESADOS
+                     ================================= -->
+
+                <div class="notification-form-field {% if form.enviar_a_todos.errors %}has-error{% endif %}">
+
+                    <div class="notification-all-panel">
+
+                        {{ form.enviar_a_todos }}
+
+                        <div class="notification-all-content">
+
+                            <label for="{{ form.enviar_a_todos.id_for_label }}">
+
+                                Enviar a todos los egresados
+
+                                {% if form.enviar_a_todos.field.required %}
+
+                                    <span class="notification-form-required"
+                                          aria-hidden="true">*</span>
+
+                                {% endif %}
+
+                            </label>
+
+                            <p>
+
+                                Utiliza la opción de
+                                envío general disponible
+                                en el sistema.
+
+                            </p>
+
+                        </div>
+
+                        <div class="notification-all-icon"
+                             aria-hidden="true">
+
+                            <i class="bi bi-people-fill"></i>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TEXTO DE AYUDA ORIGINAL -->
+
+                    {% if form.enviar_a_todos.help_text %}
+
+                        <div class="notification-field-help"
+                             id="{{ form.enviar_a_todos.auto_id }}_helptext">
+
+                            {{ form.enviar_a_todos.help_text }}
+
+                        </div>
+
+                    {% endif %}
+
+                    <!-- ERRORES DEL CAMPO -->
+
+                    {% if form.enviar_a_todos.errors %}
+
+                        <div id="{{ form.enviar_a_todos.auto_id }}_error">
+
+                            {% for error in form.enviar_a_todos.errors %}
+
+                                <div class="notification-field-error">
+
+                                    <i class="bi bi-exclamation-circle"
+                                       aria-hidden="true"></i>
+
+                                    <span>{{ error }}</span>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- =================================
+                     SELECTOR ORIGINAL DE DESTINATARIOS
+                     ================================= -->
+
+                <div class="notification-form-field notification-recipients {% if form.destinatarios.errors %}has-error{% endif %}">
+
+                    <label class="form-label"
+                           for="{{ form.destinatarios.id_for_label }}">
+
                         {{ form.destinatarios.label }}
+
+                        {% if form.destinatarios.field.required %}
+
+                            <span class="notification-form-required"
+                                  aria-hidden="true">*</span>
+
+                        {% endif %}
+
                     </label>
 
                     {{ form.destinatarios }}
 
-                    <small class="text-muted">
-                        Puedes seleccionar uno o varios egresados.
-                        Para seleccionar varios, mantén presionada la tecla
-                        Ctrl mientras haces clic.
-                    </small>
+                    <!-- TEXTO DE AYUDA ORIGINAL -->
+
+                    {% if form.destinatarios.help_text %}
+
+                        <div class="notification-field-help"
+                             id="{{ form.destinatarios.auto_id }}_helptext">
+
+                            {{ form.destinatarios.help_text }}
+
+                        </div>
+
+                    {% endif %}
+
+                    <!-- ERRORES DEL CAMPO -->
+
+                    {% if form.destinatarios.errors %}
+
+                        <div id="{{ form.destinatarios.auto_id }}_error">
+
+                            {% for error in form.destinatarios.errors %}
+
+                                <div class="notification-field-error">
+
+                                    <i class="bi bi-exclamation-circle"
+                                       aria-hidden="true"></i>
+
+                                    <span>{{ error }}</span>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                    <!-- INSTRUCCIONES DE SELECCIÓN -->
+
+                    <div class="notification-selection-guide">
+
+                        <i class="bi bi-info-circle"
+                           aria-hidden="true"></i>
+
+                        <div>
+
+                            <h3>Selección de destinatarios</h3>
+
+                            <p>
+
+                                Puedes seleccionar uno
+                                o varios egresados.
+
+                                Para seleccionar varios,
+                                mantén presionada la tecla
+
+                                <kbd class="notification-key">
+                                    Ctrl
+                                </kbd>
+
+                                mientras haces clic en
+                                los destinatarios.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
-                <hr>
+            </div>
 
-                <h5 class="fw-bold mb-3">Contenido del mensaje</h5>
+        </section>
 
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">
-                        {{ form.titulo.label }}
-                    </label>
-                    {{ form.titulo }}
+        <!-- =========================================
+             CONTENIDO DEL MENSAJE
+             ========================================= -->
+
+        <section class="notification-form-section"
+                 aria-labelledby="notification-content-title">
+
+            <div class="notification-section-header">
+
+                <div class="notification-section-icon notification-icon-purple">
+
+                    <i class="bi bi-chat-left-text"
+                       aria-hidden="true"></i>
+
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">
-                        {{ form.mensaje.label }}
-                    </label>
-                    {{ form.mensaje }}
+                <div>
+
+                    <h2 id="notification-content-title">
+
+                        Contenido del mensaje
+
+                    </h2>
+
+                    <p>
+
+                        Redacta la información que
+                        deseas comunicar a los egresados.
+
+                    </p>
+
                 </div>
 
-                <div class="mb-4">
-                    <label class="form-label fw-semibold">
-                        {{ form.tipo.label }}
-                    </label>
-                    {{ form.tipo }}
-                </div>
+            </div>
 
-                <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-send me-1"></i>
+            <div class="notification-section-body">
+
+                <!-- =================================
+                     TÍTULO, MENSAJE Y TIPO
+
+                     Se mantienen los campos originales
+                     sin modificar sus atributos.
+                     ================================= -->
+
+                {% for field in form.visible_fields %}
+
+                    {% if field.name == 'titulo' or field.name == 'mensaje' or field.name == 'tipo' %}
+
+                        <div class="notification-form-field {% if field.errors %}has-error{% endif %}">
+
+                            <label class="form-label"
+                                   for="{{ field.id_for_label }}">
+
+                                {{ field.label }}
+
+                                {% if field.field.required %}
+
+                                    <span class="notification-form-required"
+                                          aria-hidden="true">*</span>
+
+                                {% endif %}
+
+                            </label>
+
+                            {{ field }}
+
+                            <!-- TEXTO DE AYUDA -->
+
+                            {% if field.help_text %}
+
+                                <div class="notification-field-help"
+                                     id="{{ field.auto_id }}_helptext">
+
+                                    {{ field.help_text }}
+
+                                </div>
+
+                            {% endif %}
+
+                            <!-- ERRORES INDIVIDUALES -->
+
+                            {% if field.errors %}
+
+                                <div id="{{ field.auto_id }}_error">
+
+                                    {% for error in field.errors %}
+
+                                        <div class="notification-field-error">
+
+                                            <i class="bi bi-exclamation-circle"
+                                               aria-hidden="true"></i>
+
+                                            <span>{{ error }}</span>
+
+                                        </div>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- ERRORES DE OTROS CAMPOS, SI EXISTEN -->
+
+        {% for field in form.visible_fields %}
+
+            {% if field.name != 'enviar_a_todos' and field.name != 'destinatarios' and field.name != 'titulo' and field.name != 'mensaje' and field.name != 'tipo' %}
+
+                {% if field.errors %}
+
+                    <div class="notification-error-summary"
+                         role="alert">
+
+                        <i class="bi bi-exclamation-circle"
+                           aria-hidden="true"></i>
+
+                        <div>
+
+                            <h2>{{ field.label }}</h2>
+
+                            {{ field.errors }}
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            {% endif %}
+
+        {% endfor %}
+
+        <!-- =========================================
+             NOTA PREVIA AL ENVÍO
+             ========================================= -->
+
+        <div class="notification-send-note">
+
+            <i class="bi bi-shield-check"
+               aria-hidden="true"></i>
+
+            <div>
+
+                <h3>Antes de enviar</h3>
+
+                <p>
+
+                    Verifica los destinatarios
+                    seleccionados, el título y el
+                    contenido del mensaje antes de
+                    enviar la notificación.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- =========================================
+             ACCIONES DEL FORMULARIO
+             ========================================= -->
+
+        <div class="notification-form-footer">
+
+            <p class="notification-required-note">
+
+                Los campos marcados con
+
+                <span>*</span>
+
+                son obligatorios.
+
+            </p>
+
+            <div class="notification-form-actions">
+
+                <!-- CANCELAR -->
+
+                <a href="{% url 'notificaciones:listar_notificaciones' %}"
+                   class="notification-form-cancel">
+
+                    <i class="bi bi-x-lg"
+                       aria-hidden="true"></i>
+
+                    Cancelar
+
+                </a>
+
+                <!-- ENVIAR NOTIFICACIÓN -->
+
+                <button type="submit"
+                        class="btn btn-primary notification-form-submit">
+
+                    <i class="bi bi-send"
+                       aria-hidden="true"></i>
+
                     Enviar notificación
+
                 </button>
 
-            </form>
+            </div>
+
         </div>
-    </div>
+
+    </form>
+
 </div>
+
 {% endblock %}

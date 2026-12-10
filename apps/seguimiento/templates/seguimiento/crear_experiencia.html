@@ -1,74 +1,1121 @@
-
 {% extends 'base.html' %}
 
-{% block title %}Nueva experiencia laboral{% endblock %}
+{% block title %}Nueva experiencia laboral | Egresado 360{% endblock %}
 
 {% block content %}
-<div class="container-fluid">
 
-    <div class="mb-4">
+<style>
+
+    /* =============================================
+       EXPERIENCIA LABORAL - EGRESADO 360
+       ============================================= */
+
+    .experience-form-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* ENCABEZADO */
+
+    .experience-form-heading {
+        margin-bottom: 26px;
+    }
+
+    .experience-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        margin-bottom: 18px;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .experience-back i {
+        font-size: 16px;
+    }
+
+    .experience-back:hover {
+        color: #5063DF;
+    }
+
+    .experience-form-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .experience-form-heading p {
+        color: #69738A;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* TARJETAS DEL FORMULARIO */
+
+    .experience-form-section {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        margin-bottom: 23px;
+        overflow: hidden;
+    }
+
+    .experience-section-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 23px 26px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .experience-section-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .experience-icon-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .experience-icon-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .experience-icon-yellow {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    .experience-icon-green {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .experience-icon-pink {
+        background: #FCE3E7;
+        color: #A53C51;
+    }
+
+    .experience-section-header h2 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .experience-section-header p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .experience-section-body {
+        padding: 26px;
+    }
+
+    /* CAMPOS DEL FORMULARIO */
+
+    .experience-field {
+        min-width: 0;
+    }
+
+    .experience-field .form-label {
+        display: inline-block;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 9px;
+    }
+
+    .experience-required {
+        color: #B84D5C;
+        margin-left: 3px;
+    }
+
+    /* CONTROLES ORIGINALES DE DJANGO */
+
+    .experience-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .experience-field select,
+    .experience-field textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 11px 14px;
+        background-color: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #192437;
+        font-family: 'Manrope', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.6;
+        transition: border-color .2s ease,
+                    box-shadow .2s ease;
+    }
+
+    .experience-field select {
+        padding-right: 36px;
+    }
+
+    .experience-field textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .experience-field input::placeholder,
+    .experience-field textarea::placeholder {
+        color: #87909F;
+        font-size: 12px;
+    }
+
+    .experience-field input:focus,
+    .experience-field select:focus,
+    .experience-field textarea:focus {
+        outline: none;
+        border-color: #6860EF;
+        box-shadow: 0 0 0 3px rgba(104, 96, 239, .09);
+    }
+
+    .experience-field input:disabled,
+    .experience-field select:disabled,
+    .experience-field textarea:disabled {
+        background: #F3F2F7;
+        color: #69738A;
+        cursor: not-allowed;
+    }
+
+    .experience-field input[readonly],
+    .experience-field textarea[readonly] {
+        background: #F7F6FC;
+    }
+
+    /* CHECKBOX Y RADIO BUTTONS */
+
+    .experience-checkbox-panel {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 16px 18px;
+        background: #F7F6FC;
+        border: 1px solid #EFEDF5;
+        border-radius: 11px;
+    }
+
+    .experience-field input[type="checkbox"],
+    .experience-field input[type="radio"] {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        accent-color: #5063DF;
+        cursor: pointer;
+    }
+
+    .experience-checkbox-panel input[type="checkbox"] {
+        margin: 0;
+        float: none;
+    }
+
+    .experience-field input[type="checkbox"]:checked,
+    .experience-field input[type="radio"]:checked {
+        background-color: #5063DF;
+        border-color: #5063DF;
+    }
+
+    .experience-checkbox-panel label {
+        margin: 0;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    /* TEXTOS DE AYUDA */
+
+    .experience-help {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        color: #69738A;
+        font-size: 11px;
+        line-height: 1.7;
+        margin-top: 8px;
+    }
+
+    .experience-help i {
+        flex-shrink: 0;
+        margin-top: 2px;
+        color: #6860EF;
+        font-size: 12px;
+    }
+
+    /* ERRORES Y VALIDACIONES */
+
+    .experience-error-summary {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 17px 20px;
+        margin-bottom: 24px;
+        background: #FCE3E7;
+        border: 1px solid #F4CDD5;
+        border-radius: 13px;
+        color: #A53C51;
+    }
+
+    .experience-error-summary > i {
+        flex-shrink: 0;
+        font-size: 21px;
+    }
+
+    .experience-error-summary h2 {
+        color: #A53C51;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 7px;
+    }
+
+    .experience-error-summary p {
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .experience-error-summary .errorlist {
+        padding-left: 17px;
+        margin-bottom: 0;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .experience-field.has-error input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .experience-field.has-error select,
+    .experience-field.has-error textarea {
+        border-color: #D95C5C;
+    }
+
+    .experience-field.has-error input:focus,
+    .experience-field.has-error select:focus,
+    .experience-field.has-error textarea:focus {
+        box-shadow: 0 0 0 3px rgba(217, 92, 92, .08);
+    }
+
+    .experience-field-error {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        color: #A53C51;
+        font-size: 11px;
+        line-height: 1.6;
+        margin-top: 7px;
+    }
+
+    .experience-field-error i {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    /* NOTA INFORMATIVA */
+
+    .experience-information-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px 18px;
+        margin-top: 23px;
+        background: #F5F4FC;
+        border: 1px solid #EAE6F9;
+        border-radius: 11px;
+    }
+
+    .experience-information-note > i {
+        color: #6860EF;
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .experience-information-note h3 {
+        color: #5063DF;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    .experience-information-note p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* PIE DEL FORMULARIO */
+
+    .experience-form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 17px;
+        margin-top: 27px;
+        margin-bottom: 24px;
+    }
+
+    .experience-required-note {
+        color: #69738A;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .experience-required-note span {
+        color: #B84D5C;
+    }
+
+    .experience-form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 11px;
+    }
+
+    .experience-cancel,
+    .experience-save {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 21px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .experience-cancel {
+        background: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        color: #69738A;
+        transition: .2s ease;
+    }
+
+    .experience-cancel:hover {
+        color: #5063DF;
+        background: #F0EDFC;
+        border-color: #D6D2F0;
+    }
+
+    .experience-save i,
+    .experience-cancel i {
+        font-size: 16px;
+    }
+
+    .experience-back:focus-visible,
+    .experience-cancel:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 2px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .experience-form-heading {
+            margin-bottom: 22px;
+        }
+
+        .experience-form-heading h1 {
+            font-size: 23px;
+        }
+
+        .experience-section-header {
+            padding: 19px;
+        }
+
+        .experience-section-body {
+            padding: 20px;
+        }
+
+        .experience-section-header h2 {
+            font-size: 16px;
+        }
+
+        .experience-section-icon {
+            width: 41px;
+            height: 41px;
+            min-width: 41px;
+            font-size: 19px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .experience-form-section {
+            border-radius: 14px;
+        }
+
+        .experience-section-header {
+            padding: 16px;
+            gap: 10px;
+        }
+
+        .experience-section-body {
+            padding: 17px;
+        }
+
+        .experience-checkbox-panel {
+            padding: 13px;
+        }
+
+        .experience-information-note {
+            padding: 13px;
+        }
+
+        .experience-form-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .experience-form-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 9px;
+        }
+
+        .experience-cancel,
+        .experience-save {
+            padding: 11px 12px;
+            font-size: 12px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .experience-form-page *,
+        .experience-form-page *::before,
+        .experience-form-page *::after {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="experience-form-page">
+
+    <!-- ENCABEZADO -->
+
+    <div class="experience-form-heading">
+
         <a href="{% url 'seguimiento:listar_experiencias' %}"
-           class="text-decoration-none">
-            <i class="bi bi-arrow-left"></i> Volver a experiencias
+           class="experience-back">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver a experiencias
+
         </a>
 
-        <h2 class="fw-bold mt-3">Registrar experiencia laboral</h2>
-        <p class="text-muted">
+        <h1>Registrar experiencia laboral</h1>
+
+        <p>
             Registra la información laboral del egresado.
         </p>
+
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-4">
+    <!-- FORMULARIO ORIGINAL -->
 
-            <form method="POST">
-                {% csrf_token %}
+    <form method="POST">
 
-                {% if form.non_field_errors %}
-                    <div class="alert alert-danger">
-                        {{ form.non_field_errors }}
+        {% csrf_token %}
+
+        <!-- CAMPOS OCULTOS -->
+
+        {% for hidden in form.hidden_fields %}
+            {{ hidden }}
+        {% endfor %}
+
+        <!-- ERRORES GENERALES -->
+
+        {% if form.errors %}
+
+            <div class="experience-error-summary"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <h2>Revisa la información ingresada</h2>
+
+                    <p>
+                        Algunos datos son incorrectos
+                        o están incompletos.
+                    </p>
+
+                    {{ form.non_field_errors }}
+
+                    {% for hidden in form.hidden_fields %}
+
+                        {% for error in hidden.errors %}
+
+                            <div class="experience-field-error">
+
+                                {{ hidden.label }}: {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+        <!-- =========================================
+             IDENTIFICACIÓN DEL EGRESADO
+             ========================================= -->
+
+        <section class="experience-form-section"
+                 data-experience-section="graduate"
+                 aria-labelledby="experience-graduate-title">
+
+            <div class="experience-section-header">
+
+                <div class="experience-section-icon experience-icon-purple">
+
+                    <i class="bi bi-person-vcard"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="experience-graduate-title">
+                        Identificación del egresado
+                    </h2>
+
+                    <p>
+                        Selecciona al egresado correspondiente
+                        a la experiencia laboral.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="experience-section-body">
+
+                <div class="row g-4"
+                     data-experience-fields="graduate">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             INFORMACIÓN LABORAL
+             ========================================= -->
+
+        <section class="experience-form-section"
+                 data-experience-section="employment"
+                 aria-labelledby="experience-employment-title">
+
+            <div class="experience-section-header">
+
+                <div class="experience-section-icon experience-icon-blue">
+
+                    <i class="bi bi-briefcase"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="experience-employment-title">
+                        Información laboral
+                    </h2>
+
+                    <p>
+                        Registra los datos de la empresa
+                        y del puesto de trabajo.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="experience-section-body">
+
+                <div class="row g-4"
+                     data-experience-fields="employment">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             PERIODO LABORAL
+             ========================================= -->
+
+        <section class="experience-form-section"
+                 data-experience-section="period"
+                 aria-labelledby="experience-period-title">
+
+            <div class="experience-section-header">
+
+                <div class="experience-section-icon experience-icon-yellow">
+
+                    <i class="bi bi-calendar-range"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="experience-period-title">
+                        Periodo laboral
+                    </h2>
+
+                    <p>
+                        Registra las fechas correspondientes
+                        a la experiencia laboral.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="experience-section-body">
+
+                <div class="row g-4"
+                     data-experience-fields="period">
+                </div>
+
+                <div class="experience-information-note">
+
+                    <i class="bi bi-info-circle"
+                       aria-hidden="true"></i>
+
+                    <div>
+
+                        <h3>Periodo de trabajo</h3>
+
+                        <p>
+                            Verifica que las fechas correspondan
+                            al periodo laboral del egresado.
+                        </p>
+
                     </div>
-                {% endif %}
 
-                <div class="row">
-                    {% for field in form %}
-                        <div class="col-md-6 mb-3">
+                </div>
 
-                            <label for="{{ field.id_for_label }}"
-                                   class="form-label fw-semibold">
-                                {{ field.label }}
-                            </label>
+            </div>
 
-                            {{ field }}
+        </section>
 
-                            {% for error in field.errors %}
-                                <div class="text-danger small">
-                                    {{ error }}
+        <!-- =========================================
+             SITUACIÓN LABORAL
+             ========================================= -->
+
+        <section class="experience-form-section"
+                 data-experience-section="status"
+                 aria-labelledby="experience-status-title">
+
+            <div class="experience-section-header">
+
+                <div class="experience-section-icon experience-icon-green">
+
+                    <i class="bi bi-clipboard-check"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="experience-status-title">
+                        Situación laboral
+                    </h2>
+
+                    <p>
+                        Indica el estado de la experiencia
+                        laboral registrada.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="experience-section-body">
+
+                <div class="row g-4"
+                     data-experience-fields="status">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             RELACIÓN CON LA CARRERA
+             ========================================= -->
+
+        <section class="experience-form-section"
+                 data-experience-section="career"
+                 aria-labelledby="experience-career-title">
+
+            <div class="experience-section-header">
+
+                <div class="experience-section-icon experience-icon-pink">
+
+                    <i class="bi bi-mortarboard"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="experience-career-title">
+                        Relación con la carrera
+                    </h2>
+
+                    <p>
+                        Registra la vinculación de la experiencia
+                        con la formación profesional del egresado.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="experience-section-body">
+
+                <div class="row g-4"
+                     data-experience-fields="career">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================
+             CAMPOS DINÁMICOS ORIGINALES
+
+             Todos los campos se generan una sola vez.
+             Los campos no clasificados permanecen
+             en Información adicional.
+             ========================================= -->
+
+        <section class="experience-form-section"
+                 data-experience-section="additional"
+                 aria-labelledby="experience-additional-title">
+
+            <div class="experience-section-header">
+
+                <div class="experience-section-icon experience-icon-purple">
+
+                    <i class="bi bi-journal-text"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="experience-additional-title">
+                        Información adicional
+                    </h2>
+
+                    <p>
+                        Datos complementarios de la experiencia laboral.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="experience-section-body">
+
+                <div class="row g-4"
+                     data-experience-fields="additional">
+
+                    {% for field in form.visible_fields %}
+
+                        <div class="col-12 col-md-6 experience-field {% if field.errors %}has-error{% endif %}"
+                             data-field-name="{{ field.name }}">
+
+                            {% if field.field.widget.input_type == 'checkbox' %}
+
+                                <div class="experience-checkbox-panel">
+
+                                    {{ field }}
+
+                                    <label for="{{ field.id_for_label }}">
+
+                                        {{ field.label }}
+
+                                        {% if field.field.required %}
+                                            <span class="experience-required"
+                                                  aria-hidden="true">*</span>
+                                        {% endif %}
+
+                                    </label>
+
                                 </div>
-                            {% endfor %}
+
+                            {% else %}
+
+                                <label class="form-label"
+                                       for="{{ field.id_for_label }}">
+
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+                                        <span class="experience-required"
+                                              aria-hidden="true">*</span>
+                                    {% endif %}
+
+                                </label>
+
+                                {{ field }}
+
+                            {% endif %}
+
+                            <!-- TEXTO DE AYUDA -->
+
+                            {% if field.help_text %}
+
+                                <div class="experience-help"
+                                     id="{{ field.auto_id }}_helptext">
+
+                                    <i class="bi bi-info-circle"
+                                       aria-hidden="true"></i>
+
+                                    <span>{{ field.help_text }}</span>
+
+                                </div>
+
+                            {% endif %}
+
+                            <!-- ERRORES DEL CAMPO -->
+
+                            {% if field.errors %}
+
+                                <div id="{{ field.auto_id }}_error">
+
+                                    {% for error in field.errors %}
+
+                                        <div class="experience-field-error">
+
+                                            <i class="bi bi-exclamation-circle"
+                                               aria-hidden="true"></i>
+
+                                            <span>{{ error }}</span>
+
+                                        </div>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            {% endif %}
 
                         </div>
+
                     {% endfor %}
+
                 </div>
 
-                <hr>
+            </div>
 
-                <div class="d-flex justify-content-end gap-2">
-                    <a href="{% url 'seguimiento:listar_experiencias' %}"
-                       class="btn btn-light">
-                        Cancelar
-                    </a>
+        </section>
 
-                    <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-save me-1"></i>
-                        Guardar experiencia
-                    </button>
-                </div>
+        <!-- =========================================
+             ACCIONES DEL FORMULARIO
+             ========================================= -->
 
-            </form>
+        <div class="experience-form-footer">
+
+            <p class="experience-required-note">
+
+                Los campos marcados con
+                <span>*</span>
+                son obligatorios.
+
+            </p>
+
+            <div class="experience-form-actions">
+
+                <a href="{% url 'seguimiento:listar_experiencias' %}"
+                   class="experience-cancel">
+
+                    <i class="bi bi-x-lg"
+                       aria-hidden="true"></i>
+
+                    Cancelar
+
+                </a>
+
+                <button type="submit"
+                        class="btn btn-primary experience-save">
+
+                    <i class="bi bi-save"
+                       aria-hidden="true"></i>
+
+                    Guardar experiencia
+
+                </button>
+
+            </div>
 
         </div>
-    </div>
+
+    </form>
 
 </div>
+
+<!-- =============================================
+     ORGANIZACIÓN EXCLUSIVAMENTE VISUAL
+
+     No modifica los valores, nombres, atributos
+     ni validaciones de los campos de Django.
+     ============================================= -->
+
+<script>
+
+    (function () {
+
+        const page = document.querySelector(
+            '.experience-form-page'
+        );
+
+        if (!page) {
+            return;
+        }
+
+        const fieldGroups = {
+
+            graduate: [
+                'egresado'
+            ],
+
+            employment: [
+                'empresa',
+                'nombre_empresa',
+                'empresa_registrada',
+                'cargo',
+                'tipo_contrato'
+            ],
+
+            period: [
+                'fecha_inicio',
+                'fecha_fin'
+            ],
+
+            status: [
+                'actualmente_trabaja'
+            ],
+
+            career: [
+                'relacionado_carrera'
+            ]
+
+        };
+
+        const fields = page.querySelectorAll(
+            '.experience-field[data-field-name]'
+        );
+
+        fields.forEach(function (field) {
+
+            const fieldName = field.dataset.fieldName;
+
+            let targetGroup = 'additional';
+
+            Object.keys(fieldGroups).forEach(function (group) {
+
+                if (fieldGroups[group].includes(fieldName)) {
+
+                    targetGroup = group;
+
+                }
+
+            });
+
+            const target = page.querySelector(
+                '[data-experience-fields="' + targetGroup + '"]'
+            );
+
+            if (target) {
+
+                target.appendChild(field);
+
+            }
+
+            // Distribución visual de campos de ancho completo.
+
+            if (
+                fieldName === 'egresado' ||
+                fieldName === 'actualmente_trabaja' ||
+                fieldName === 'relacionado_carrera' ||
+                field.querySelector('textarea') ||
+                field.querySelector('.experience-checkbox-panel')
+            ) {
+
+                field.classList.remove('col-md-6');
+
+            }
+
+        });
+
+        // Ocultar únicamente tarjetas sin campos.
+
+        const sections = page.querySelectorAll(
+            '[data-experience-section]'
+        );
+
+        sections.forEach(function (section) {
+
+            const sectionFields = section.querySelectorAll(
+                '.experience-field'
+            );
+
+            section.hidden = sectionFields.length === 0;
+
+        });
+
+    })();
+
+</script>
+
 {% endblock %}

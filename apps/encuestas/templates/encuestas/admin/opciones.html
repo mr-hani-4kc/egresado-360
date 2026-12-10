@@ -1,79 +1,1449 @@
-
 {% extends 'base.html' %}
+
+{% block title %}Opciones de respuesta | Egresado 360{% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
+<style>
 
-    <div class="mb-4">
-        <h4 class="fw-bold">Opciones de respuesta</h4>
-        <p class="text-muted mb-1">
-            Encuesta: {{ pregunta.encuesta.titulo }}
+    /* =============================================
+       OPCIONES DE RESPUESTA - EGRESADO 360
+       ============================================= */
+
+    .option-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* ENCABEZADO PRINCIPAL */
+
+    .option-heading {
+        margin-bottom: 26px;
+    }
+
+    .option-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        margin-bottom: 18px;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .option-back i {
+        font-size: 16px;
+    }
+
+    .option-back:hover {
+        color: #5063DF;
+    }
+
+    .option-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .option-heading p {
+        color: #69738A;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       PORTADA DE LA PREGUNTA SELECCIONADA
+       ============================================= */
+
+    .option-cover {
+        position: relative;
+        padding: 28px 32px;
+        margin-bottom: 27px;
+        background: linear-gradient(
+            115deg,
+            #5063DF 0%,
+            #6860EF 65%,
+            #8067EF 100%
+        );
+        border-radius: 18px;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    .option-cover::before {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        top: -155px;
+        right: -30px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .08);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .option-cover::after {
+        content: "";
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        bottom: -155px;
+        right: 130px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .06);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .option-cover-header {
+        display: flex;
+        align-items: center;
+        gap: 19px;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, .20);
+    }
+
+    .option-cover-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 66px;
+        height: 66px;
+        min-width: 66px;
+        border-radius: 17px;
+        background: rgba(255, 255, 255, .18);
+        border: 1px solid rgba(255, 255, 255, .24);
+        color: #FFFFFF;
+        font-size: 29px;
+    }
+
+    .option-cover-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .option-cover-label {
+        display: block;
+        color: #E5E1FA;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .option-cover-survey {
+        color: #FFFFFF;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 1.6;
+        margin-bottom: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .option-cover-question {
+        color: #FFFFFF;
+        font-size: 23px;
+        font-weight: 500;
+        letter-spacing: -.4px;
+        line-height: 1.6;
+        margin-bottom: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* =============================================
+       ENCABEZADO DE ALTERNATIVAS
+       ============================================= */
+
+    .option-list-heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .option-list-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        border-radius: 12px;
+        background: #FFF0D5;
+        color: #805817;
+        font-size: 21px;
+    }
+
+    .option-list-heading h2 {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    .option-list-heading p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       TARJETAS DE OPCIONES
+       ============================================= */
+
+    .option-card {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 16px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        margin-bottom: 19px;
+        overflow: hidden;
+        transition: border-color .2s ease;
+    }
+
+    .option-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 19px 24px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .option-card-identity {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .option-number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+        border-radius: 11px;
+        background: #FFF0D5;
+        color: #805817;
+        font-size: 17px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .option-card-header h3 {
+        color: #192437;
+        font-size: 16px;
+        font-weight: 500;
+        margin-bottom: 4px;
+    }
+
+    .option-card-header p {
+        color: #69738A;
+        font-size: 11px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .option-card-body {
+        padding: 24px;
+    }
+
+    /* =============================================
+       ESTADOS VISUALES
+       ============================================= */
+
+    .option-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .option-status-dot {
+        width: 6px;
+        height: 6px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .option-status-saved {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .option-status-new {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .option-status-delete {
+        background: #FCE3E7;
+        color: #A53C51;
+    }
+
+    .option-card.is-marked-delete {
+        border-color: #EAB5C0;
+    }
+
+    .option-card.is-marked-delete .option-card-header {
+        background: #FFF6F8;
+    }
+
+    /* =============================================
+       CAMPOS ORIGINALES DEL FORMSET
+       ============================================= */
+
+    .option-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .option-field {
+        min-width: 0;
+    }
+
+    .option-field-full {
+        grid-column: 1 / -1;
+    }
+
+    .option-field .form-label {
+        display: inline-block;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 9px;
+    }
+
+    .option-required {
+        color: #B84D5C;
+        margin-left: 3px;
+    }
+
+    .option-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .option-field select,
+    .option-field textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 11px 14px;
+        background-color: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        border-radius: 10px;
+        color: #192437;
+        font-family: 'Manrope', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.6;
+        transition: border-color .2s ease,
+                    box-shadow .2s ease;
+    }
+
+    .option-field select {
+        padding-right: 36px;
+    }
+
+    .option-field textarea {
+        min-height: 90px;
+        resize: vertical;
+    }
+
+    .option-field input::placeholder,
+    .option-field textarea::placeholder {
+        color: #87909F;
+        font-size: 12px;
+    }
+
+    .option-field input:focus,
+    .option-field select:focus,
+    .option-field textarea:focus {
+        outline: none;
+        border-color: #6860EF;
+        box-shadow: 0 0 0 3px rgba(104, 96, 239, .09);
+    }
+
+    .option-field input:disabled,
+    .option-field select:disabled,
+    .option-field textarea:disabled {
+        background-color: #F3F2F7;
+        color: #69738A;
+        cursor: not-allowed;
+    }
+
+    .option-field input[readonly],
+    .option-field textarea[readonly] {
+        background-color: #F7F6FC;
+    }
+
+    /* =============================================
+       CASILLAS DE VERIFICACIÓN
+       ============================================= */
+
+    .option-checkbox-panel {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 46px;
+        padding: 15px;
+        background: #F7F6FC;
+        border: 1px solid #EFEDF5;
+        border-radius: 10px;
+    }
+
+    .option-field input[type="checkbox"],
+    .option-field input[type="radio"] {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        accent-color: #5063DF;
+        cursor: pointer;
+    }
+
+    .option-checkbox-panel input[type="checkbox"] {
+        float: none;
+        margin: 0;
+    }
+
+    .option-field input[type="checkbox"]:checked,
+    .option-field input[type="radio"]:checked {
+        background-color: #5063DF;
+        border-color: #5063DF;
+    }
+
+    .option-checkbox-panel label {
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    /* =============================================
+       TEXTOS DE AYUDA
+       ============================================= */
+
+    .option-help {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        margin-top: 8px;
+        color: #69738A;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .option-help i {
+        color: #6860EF;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    /* =============================================
+       ERRORES Y VALIDACIONES
+       ============================================= */
+
+    .option-error-summary {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 17px 20px;
+        margin-bottom: 22px;
+        background: #FCE3E7;
+        border: 1px solid #F4CDD5;
+        border-radius: 12px;
+        color: #A53C51;
+    }
+
+    .option-error-summary > i {
+        font-size: 21px;
+        flex-shrink: 0;
+    }
+
+    .option-error-summary h3 {
+        color: #A53C51;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 7px;
+    }
+
+    .option-error-summary .errorlist {
+        padding-left: 17px;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .option-field.has-error input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .option-field.has-error select,
+    .option-field.has-error textarea {
+        border-color: #D95C5C;
+    }
+
+    .option-field-error {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        color: #A53C51;
+        font-size: 11px;
+        line-height: 1.7;
+        margin-top: 7px;
+    }
+
+    .option-field-error i {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    /* =============================================
+       ELIMINAR OPCIÓN
+       ============================================= */
+
+    .option-card-footer {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 15px 24px;
+        border-top: 1px solid #EFEDF5;
+    }
+
+    .option-delete-control {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 13px;
+        border: 1px solid #F2D4DC;
+        border-radius: 8px;
+        background: #FFF6F8;
+    }
+
+    .option-delete-control input[type="checkbox"] {
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+        float: none;
+        margin: 0;
+        accent-color: #BE5066;
+        cursor: pointer;
+    }
+
+    .option-delete-control input[type="checkbox"]:checked {
+        background-color: #BE5066;
+        border-color: #BE5066;
+    }
+
+    .option-delete-control label {
+        color: #A53C51;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    /* =============================================
+       ESTADO VACÍO
+       ============================================= */
+
+    .option-empty {
+        padding: 45px 25px;
+        margin-bottom: 23px;
+        border: 1px solid #E8E6F0;
+        border-radius: 16px;
+        background: #FFFFFF;
+        text-align: center;
+    }
+
+    .option-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 16px;
+        border-radius: 18px;
+        background: #FFF0D5;
+        color: #805817;
+        font-size: 29px;
+    }
+
+    .option-empty h3 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .option-empty p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       NOTA INFORMATIVA
+       ============================================= */
+
+    .option-information-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 17px 19px;
+        margin: 24px 0;
+        background: #F0EDFC;
+        border: 1px solid #E5E1FA;
+        border-radius: 12px;
+    }
+
+    .option-information-note > i {
+        flex-shrink: 0;
+        color: #6860EF;
+        font-size: 19px;
+    }
+
+    .option-information-note h3 {
+        color: #5063DF;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    .option-information-note p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       BOTONES GENERALES DEL FORMSET
+       ============================================= */
+
+    .option-form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 17px;
+        margin: 26px 0;
+    }
+
+    .option-required-note {
+        color: #69738A;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .option-required-note span {
+        color: #B84D5C;
+    }
+
+    .option-form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 11px;
+    }
+
+    .option-return,
+    .option-save {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 11px 21px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .option-return {
+        background: #FFFFFF;
+        border: 1px solid #E0DEEA;
+        color: #69738A;
+        transition: .2s ease;
+    }
+
+    .option-return:hover {
+        background: #F0EDFC;
+        border-color: #D6D2F0;
+        color: #5063DF;
+    }
+
+    .option-save i,
+    .option-return i {
+        font-size: 16px;
+    }
+
+    .option-back:focus-visible,
+    .option-return:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 3px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .option-heading h1 {
+            font-size: 23px;
+        }
+
+        .option-cover {
+            padding: 24px;
+        }
+
+        .option-cover-question {
+            font-size: 21px;
+        }
+
+        .option-cover-survey {
+            font-size: 16px;
+        }
+
+        .option-cover-icon {
+            width: 56px;
+            height: 56px;
+            min-width: 56px;
+            font-size: 25px;
+        }
+
+        .option-card-header,
+        .option-card-body,
+        .option-card-footer {
+            padding: 19px;
+        }
+
+        .option-fields {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .option-cover {
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .option-cover-header {
+            gap: 12px;
+        }
+
+        .option-cover-icon {
+            width: 46px;
+            height: 46px;
+            min-width: 46px;
+            font-size: 21px;
+            border-radius: 12px;
+        }
+
+        .option-cover-question {
+            font-size: 18px;
+        }
+
+        .option-card {
+            border-radius: 14px;
+        }
+
+        .option-card-header,
+        .option-card-body,
+        .option-card-footer {
+            padding: 16px;
+        }
+
+        .option-card-footer {
+            justify-content: stretch;
+        }
+
+        .option-delete-control {
+            width: 100%;
+        }
+
+        .option-form-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .option-form-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .option-save,
+        .option-return {
+            width: 100%;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .option-page *,
+        .option-page *::before,
+        .option-page *::after {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="option-page">
+
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
+
+    <div class="option-heading">
+
+        <a href="{% url 'encuestas:gestionar_preguntas' pregunta.encuesta_id %}"
+           class="option-back">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver a preguntas
+
+        </a>
+
+        <h1>Opciones de respuesta</h1>
+
+        <p>
+            Administra las alternativas disponibles
+            para esta pregunta.
         </p>
-        <p class="fw-semibold">{{ pregunta.enunciado }}</p>
+
     </div>
 
+    <!-- =============================================
+         PORTADA DE LA ENCUESTA Y PREGUNTA
+         ============================================= -->
+
+    <section class="option-cover"
+             aria-labelledby="option-cover-title">
+
+        <div class="option-cover-header">
+
+            <div class="option-cover-icon">
+
+                <i class="bi bi-list-check"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div class="option-cover-content">
+
+                <span class="option-cover-label">
+
+                    Encuesta seleccionada
+
+                </span>
+
+                <p class="option-cover-survey">
+
+                    {{ pregunta.encuesta.titulo }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <span class="option-cover-label">
+
+                Pregunta seleccionada
+
+            </span>
+
+            <h2 class="option-cover-question"
+                id="option-cover-title">
+
+                {{ pregunta.enunciado }}
+
+            </h2>
+
+        </div>
+
+    </section>
+
+    <!-- =============================================
+         ENCABEZADO DE ALTERNATIVAS
+         ============================================= -->
+
+    <div class="option-list-heading">
+
+        <div class="option-list-icon">
+
+            <i class="bi bi-ui-checks"
+               aria-hidden="true"></i>
+
+        </div>
+
+        <div>
+
+            <h2>Alternativas de respuesta</h2>
+
+            <p>
+                Completa o actualiza las opciones
+                correspondientes a esta pregunta.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =============================================
+         FORMSET ORIGINAL DE DJANGO
+         ============================================= -->
+
     <form method="POST">
+
         {% csrf_token %}
+
+        <!-- CONSERVAR MANAGEMENT FORM -->
+
         {{ formset.management_form }}
 
+        <!-- ERRORES GENERALES DEL FORMSET -->
+
+        {% if formset.non_form_errors %}
+
+            <div class="option-error-summary"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <h3>
+                        Revisa las alternativas de respuesta
+                    </h3>
+
+                    {{ formset.non_form_errors }}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+        {% if formset.management_form.errors %}
+
+            <div class="option-error-summary"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <h3>Error en el formulario de opciones</h3>
+
+                    {{ formset.management_form.errors }}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+        <!-- =========================================
+             OPCIONES DEL FORMSET
+             ========================================= -->
+
         {% for formulario in formset %}
-            <div class="card border-0 shadow-sm mb-3">
-                <div class="card-body">
 
-                    <h6 class="fw-bold">
-                        Opción {{ forloop.counter }}
-                    </h6>
+            <section class="option-card"
+                     data-option-card
+                     aria-labelledby="option-title-{{ forloop.counter }}">
 
-                    {% for campo in formulario %}
-                        {% if campo.name != 'DELETE' and campo.name != 'id' and campo.name != 'pregunta' %}
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold">
-                                    {{ campo.label }}
-                                </label>
+                <!-- ENCABEZADO DE LA OPCIÓN -->
 
-                                {{ campo }}
+                <div class="option-card-header">
 
-                                {% if campo.errors %}
-                                    <div class="text-danger small">
-                                        {{ campo.errors }}
-                                    </div>
-                                {% endif %}
-                            </div>
-                        {% endif %}
-                    {% endfor %}
+                    <div class="option-card-identity">
 
-                    {% for hidden in formulario.hidden_fields %}
-                        {{ hidden }}
-                    {% endfor %}
+                        <div class="option-number"
+                             aria-hidden="true">
+
+                            {{ forloop.counter|stringformat:"02d" }}
+
+                        </div>
+
+                        <div>
+
+                            <h3 id="option-title-{{ forloop.counter }}">
+
+                                Opción {{ forloop.counter }}
+
+                            </h3>
+
+                            <p>
+                                Configuración de la alternativa.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ESTADO DEL REGISTRO -->
 
                     {% if formulario.instance.pk %}
-                        <div class="form-check">
-                            {{ formulario.DELETE }}
-                            <label class="form-check-label text-danger">
-                                Eliminar opción
-                            </label>
-                        </div>
+
+                        <span class="option-status option-status-saved"
+                              data-option-status>
+
+                            <span class="option-status-dot"
+                                  aria-hidden="true"></span>
+
+                            <span data-option-status-text>
+
+                                Registrada
+
+                            </span>
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="option-status option-status-new">
+
+                            <span class="option-status-dot"
+                                  aria-hidden="true"></span>
+
+                            Nueva opción
+
+                        </span>
+
                     {% endif %}
 
                 </div>
+
+                <!-- =================================
+                     CAMPOS DE LA OPCIÓN
+                     ================================= -->
+
+                <div class="option-card-body">
+
+                    <!-- ERRORES GENERALES -->
+
+                    {% if formulario.non_field_errors %}
+
+                        <div class="option-error-summary"
+                             role="alert">
+
+                            <i class="bi bi-exclamation-circle"
+                               aria-hidden="true"></i>
+
+                            <div>
+
+                                <h3>Revisa esta alternativa</h3>
+
+                                {{ formulario.non_field_errors }}
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+                    <div class="option-fields">
+
+                        {% for campo in formulario.visible_fields %}
+
+                            {% if campo.name != 'DELETE' and campo.name != 'id' and campo.name != 'pregunta' %}
+
+                                <div class="option-field {% if campo.errors %}has-error{% endif %}"
+                                     data-option-field>
+
+                                    <!-- CASILLAS DE VERIFICACIÓN -->
+
+                                    {% if campo.field.widget.input_type == 'checkbox' %}
+
+                                        <div class="option-checkbox-panel">
+
+                                            {{ campo }}
+
+                                            <label for="{{ campo.id_for_label }}">
+
+                                                {{ campo.label }}
+
+                                                {% if campo.field.required %}
+
+                                                    <span class="option-required"
+                                                          aria-hidden="true">*</span>
+
+                                                {% endif %}
+
+                                            </label>
+
+                                        </div>
+
+                                    {% else %}
+
+                                        <!-- OTROS CONTROLES -->
+
+                                        <label class="form-label"
+                                               for="{{ campo.id_for_label }}">
+
+                                            {{ campo.label }}
+
+                                            {% if campo.field.required %}
+
+                                                <span class="option-required"
+                                                      aria-hidden="true">*</span>
+
+                                            {% endif %}
+
+                                        </label>
+
+                                        {{ campo }}
+
+                                    {% endif %}
+
+                                    <!-- TEXTOS DE AYUDA -->
+
+                                    {% if campo.help_text %}
+
+                                        <div class="option-help"
+                                             id="{{ campo.auto_id }}_helptext">
+
+                                            <i class="bi bi-info-circle"
+                                               aria-hidden="true"></i>
+
+                                            <span>{{ campo.help_text }}</span>
+
+                                        </div>
+
+                                    {% endif %}
+
+                                    <!-- ERRORES INDIVIDUALES -->
+
+                                    {% if campo.errors %}
+
+                                        <div id="{{ campo.auto_id }}_error">
+
+                                            {% for error in campo.errors %}
+
+                                                <div class="option-field-error">
+
+                                                    <i class="bi bi-exclamation-circle"
+                                                       aria-hidden="true"></i>
+
+                                                    <span>{{ error }}</span>
+
+                                                </div>
+
+                                            {% endfor %}
+
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- =================================
+                         CAMPOS OCULTOS ORIGINALES
+                         ================================= -->
+
+                    {% for hidden in formulario.hidden_fields %}
+
+                        {{ hidden }}
+
+                        {% for error in hidden.errors %}
+
+                            <div class="option-field-error">
+
+                                {{ hidden.label }}: {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- =================================
+                     ELIMINAR OPCIÓN REGISTRADA
+                     ================================= -->
+
+                {% if formulario.instance.pk %}
+
+                    <div class="option-card-footer">
+
+                        <div class="option-delete-control">
+
+                            {{ formulario.DELETE }}
+
+                            <label for="{{ formulario.DELETE.id_for_label }}">
+
+                                Eliminar opción
+
+                            </label>
+
+                        </div>
+
+                        {% if formulario.DELETE.errors %}
+
+                            <div class="option-field-error w-100">
+
+                                {{ formulario.DELETE.errors }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        {% empty %}
+
+            <!-- ESTADO VACÍO -->
+
+            <div class="option-empty">
+
+                <div class="option-empty-icon">
+
+                    <i class="bi bi-list-check"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <h3>No hay opciones para mostrar</h3>
+
+                <p>
+                    No se encontraron formularios
+                    de alternativas de respuesta.
+                </p>
+
             </div>
+
         {% endfor %}
 
-        <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary">
-                <i class="bi bi-save me-1"></i>
-                Guardar opciones
-            </button>
+        <!-- =========================================
+             NOTA INFORMATIVA
+             ========================================= -->
 
-            <a href="{% url 'encuestas:gestionar_preguntas' pregunta.encuesta_id %}"
-               class="btn btn-outline-secondary">
-                Volver a preguntas
-            </a>
+        <div class="option-information-note">
+
+            <i class="bi bi-info-circle"
+               aria-hidden="true"></i>
+
+            <div>
+
+                <h3>Gestión de alternativas</h3>
+
+                <p>
+                    Revisa las opciones antes de guardar.
+                    Utiliza alternativas claras y fáciles
+                    de comprender para los egresados.
+                    Comprueba las opciones marcadas para
+                    eliminación antes de confirmar los cambios.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- =========================================
+             ACCIONES GENERALES
+             ========================================= -->
+
+        <div class="option-form-footer">
+
+            <p class="option-required-note">
+
+                Los campos marcados con
+                <span>*</span>
+                son obligatorios cuando se completa la opción.
+
+            </p>
+
+            <div class="option-form-actions">
+
+                <!-- VOLVER A PREGUNTAS -->
+
+                <a href="{% url 'encuestas:gestionar_preguntas' pregunta.encuesta_id %}"
+                   class="option-return">
+
+                    <i class="bi bi-arrow-left"
+                       aria-hidden="true"></i>
+
+                    Volver a preguntas
+
+                </a>
+
+                <!-- GUARDAR OPCIONES -->
+
+                <button type="submit"
+                        class="btn btn-primary option-save">
+
+                    <i class="bi bi-save"
+                       aria-hidden="true"></i>
+
+                    Guardar opciones
+
+                </button>
+
+            </div>
+
         </div>
 
     </form>
 
 </div>
+
+<!-- =============================================
+     JAVASCRIPT EXCLUSIVAMENTE VISUAL
+
+     Conserva los valores, nombres, identificadores
+     y controles originales del FormSet.
+     ============================================= -->
+
+<script>
+
+    (function () {
+
+        const page = document.querySelector('.option-page');
+
+        if (!page) {
+            return;
+        }
+
+        const cards = page.querySelectorAll(
+            '[data-option-card]'
+        );
+
+        cards.forEach(function (card) {
+
+            // =====================================
+            // DISTRIBUCIÓN VISUAL DE LOS CAMPOS
+            // =====================================
+
+            const fields = card.querySelectorAll(
+                '[data-option-field]'
+            );
+
+            fields.forEach(function (field) {
+
+                const isTextField = field.querySelector(
+                    'input[type="text"], input:not([type]), textarea'
+                );
+
+                const isCheckbox = field.querySelector(
+                    '.option-checkbox-panel'
+                );
+
+                if (
+                    fields.length === 1 ||
+                    isTextField ||
+                    isCheckbox
+                ) {
+
+                    field.classList.add('option-field-full');
+
+                }
+
+            });
+
+            // =====================================
+            // RESALTAR OPCIONES MARCADAS
+            // PARA ELIMINACIÓN
+            // =====================================
+
+            const checkbox = card.querySelector(
+                '.option-delete-control input[type="checkbox"]'
+            );
+
+            const status = card.querySelector(
+                '[data-option-status]'
+            );
+
+            const statusText = card.querySelector(
+                '[data-option-status-text]'
+            );
+
+            if (!checkbox || !status || !statusText) {
+                return;
+            }
+
+            function updateDeleteAppearance() {
+
+                const marked = checkbox.checked;
+
+                card.classList.toggle(
+                    'is-marked-delete',
+                    marked
+                );
+
+                status.classList.toggle(
+                    'option-status-saved',
+                    !marked
+                );
+
+                status.classList.toggle(
+                    'option-status-delete',
+                    marked
+                );
+
+                statusText.textContent = marked
+                    ? 'Marcada para eliminar'
+                    : 'Registrada';
+
+            }
+
+            checkbox.addEventListener(
+                'change',
+                updateDeleteAppearance
+            );
+
+            updateDeleteAppearance();
+
+        });
+
+    })();
+
+</script>
 
 {% endblock %}

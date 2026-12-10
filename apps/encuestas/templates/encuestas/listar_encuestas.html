@@ -1,93 +1,1217 @@
-
 {% extends 'base.html' %}
+
+{% block title %}Encuestas disponibles | Egresado 360{% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
+<style>
+
+    /* =============================================
+       PORTAL DE ENCUESTAS - EGRESADO 360
+       ============================================= */
+
+    .graduate-survey-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* ENCABEZADO PRINCIPAL */
+
+    .graduate-survey-heading {
+        margin-bottom: 25px;
+    }
+
+    .graduate-survey-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .graduate-survey-heading p {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       MENSAJES ORIGINALES DE DJANGO
+       ============================================= */
+
+    .graduate-survey-messages .alert {
+        border-radius: 11px;
+        padding: 15px 45px 15px 18px;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 18px;
+    }
+
+    .graduate-survey-messages .alert-success {
+        background: #DCF5E7;
+        border: 1px solid #C9EBDD;
+        color: #246747;
+    }
+
+    .graduate-survey-messages .alert-danger {
+        background: #FCE3E7;
+        border: 1px solid #F4CDD5;
+        color: #A53C51;
+    }
+
+    .graduate-survey-messages .alert-warning {
+        background: #FFF0D5;
+        border: 1px solid #F5DFB5;
+        color: #805817;
+    }
+
+    .graduate-survey-messages .alert-info {
+        background: #DFEDFF;
+        border: 1px solid #CFE0F8;
+        color: #285C96;
+    }
+
+    /* =============================================
+       BANNER DE BIENVENIDA
+       ============================================= */
+
+    .graduate-survey-banner {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        min-height: 210px;
+        padding: 28px 36px;
+        margin-bottom: 30px;
+        background: linear-gradient(
+            115deg,
+            #5063DF 0%,
+            #6860EF 65%,
+            #8067EF 100%
+        );
+        border-radius: 18px;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    .graduate-survey-banner::before {
+        content: "";
+        position: absolute;
+        width: 340px;
+        height: 340px;
+        top: -175px;
+        right: -40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .08);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .graduate-survey-banner::after {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        right: 160px;
+        bottom: -175px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .06);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .graduate-survey-banner-content {
+        flex: 1;
+        min-width: 0;
+        max-width: 650px;
+    }
+
+    .graduate-survey-banner-label {
+        display: inline-block;
+        padding: 6px 11px;
+        margin-bottom: 13px;
+        background: rgba(255, 255, 255, .14);
+        border: 1px solid rgba(255, 255, 255, .17);
+        border-radius: 6px;
+        color: #FFFFFF;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: .8px;
+        text-transform: uppercase;
+    }
+
+    .graduate-survey-banner h2 {
+        color: #FFFFFF;
+        font-size: 28px;
+        font-weight: 500;
+        letter-spacing: -.6px;
+        line-height: 1.5;
+        margin-bottom: 10px;
+    }
+
+    .graduate-survey-banner p {
+        max-width: 520px;
+        color: #F0EDFC;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.9;
+        margin-bottom: 0;
+    }
+
+    /* ILUSTRACIÓN DECORATIVA */
+
+    .graduate-survey-illustration {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 200px;
+        height: 175px;
+        margin-right: 16px;
+    }
+
+    .graduate-survey-illustration svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* =============================================
+       ENCABEZADO DE ENCUESTAS
+       ============================================= */
+
+    .graduate-survey-list-heading {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 22px;
+    }
+
+    .graduate-survey-list-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        border-radius: 12px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 21px;
+    }
+
+    .graduate-survey-list-heading h2 {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .graduate-survey-list-heading p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       TARJETAS DE ENCUESTAS
+       ============================================= */
+
+    .graduate-survey-grid {
+        margin-bottom: 28px;
+    }
+
+    .graduate-survey-card {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        padding: 24px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        transition:
+            border-color .2s ease,
+            box-shadow .2s ease,
+            transform .2s ease;
+    }
+
+    .graduate-survey-card:hover {
+        border-color: #D9D3F4;
+        box-shadow: 0 6px 20px rgba(40, 35, 90, .06);
+        transform: translateY(-2px);
+    }
+
+    .graduate-survey-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .graduate-survey-card-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 54px;
+        height: 54px;
+        min-width: 54px;
+        border-radius: 14px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 25px;
+    }
+
+    .graduate-survey-card-completed .graduate-survey-card-icon {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    /* =============================================
+       ESTADOS DE PARTICIPACIÓN
+       ============================================= */
+
+    .graduate-survey-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 7px 10px;
+        border-radius: 7px;
+        font-size: 10px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .graduate-survey-status-dot {
+        width: 6px;
+        height: 6px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .graduate-survey-status-pending {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .graduate-survey-status-completed {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    /* =============================================
+       INFORMACIÓN DE LA ENCUESTA
+       ============================================= */
+
+    .graduate-survey-card-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .graduate-survey-type {
+        display: block;
+        color: #6860EF;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: .7px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .graduate-survey-title {
+        color: #192437;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        line-height: 1.6;
+        margin-bottom: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .graduate-survey-description {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.8;
+        margin-bottom: 20px;
+        overflow-wrap: anywhere;
+        white-space: pre-line;
+    }
+
+    /* =============================================
+       FECHA DE DISPONIBILIDAD
+       ============================================= */
+
+    .graduate-survey-date {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 14px;
+        background: #F5F4FC;
+        border: 1px solid #EFEDF5;
+        border-radius: 10px;
+        margin-bottom: 19px;
+    }
+
+    .graduate-survey-date-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+        border-radius: 9px;
+        background: #E5E1FA;
+        color: #6860EF;
+        font-size: 17px;
+    }
+
+    .graduate-survey-date-label {
+        display: block;
+        color: #69738A;
+        font-size: 10px;
+        font-weight: 400;
+        margin-bottom: 4px;
+    }
+
+    .graduate-survey-date-value {
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       ACCIONES DE PARTICIPACIÓN
+       ============================================= */
+
+    .graduate-survey-card-footer {
+        padding-top: 18px;
+        border-top: 1px solid #EFEDF5;
+    }
+
+    .graduate-survey-answer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        width: 100%;
+        min-height: 45px;
+        padding: 11px 14px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .graduate-survey-answer i {
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+
+    .graduate-survey-answer .bi-arrow-right {
+        margin-left: auto;
+        font-size: 15px;
+    }
+
+    /* ENCUESTA COMPLETADA */
+
+    .graduate-survey-completed-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 45px;
+        padding: 11px 12px;
+        background: #DCF5E7;
+        border: 1px solid #C9EBDD;
+        border-radius: 10px;
+        color: #246747;
+        font-size: 12px;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    .graduate-survey-completed-label i {
+        flex-shrink: 0;
+        font-size: 16px;
+    }
+
+    .graduate-survey-answer:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 3px;
+    }
+
+    /* =============================================
+       ESTADO SIN ENCUESTAS DISPONIBLES
+       ============================================= */
+
+    .graduate-survey-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 290px;
+        padding: 45px 25px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        text-align: center;
+    }
+
+    .graduate-survey-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 77px;
+        height: 77px;
+        margin-bottom: 20px;
+        border-radius: 22px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 35px;
+    }
+
+    .graduate-survey-empty h3 {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 9px;
+    }
+
+    .graduate-survey-empty p {
+        max-width: 400px;
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       NOTA INFORMATIVA
+       ============================================= */
+
+    .graduate-survey-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 17px 19px;
+        margin: 24px 0;
+        background: #F0EDFC;
+        border: 1px solid #E5E1FA;
+        border-radius: 12px;
+    }
+
+    .graduate-survey-note > i {
+        flex-shrink: 0;
+        color: #6860EF;
+        font-size: 20px;
+    }
+
+    .graduate-survey-note h3 {
+        color: #5063DF;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    .graduate-survey-note p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .graduate-survey-heading h1 {
+            font-size: 23px;
+        }
+
+        .graduate-survey-banner {
+            padding: 26px;
+            gap: 20px;
+        }
+
+        .graduate-survey-banner h2 {
+            font-size: 24px;
+        }
+
+        .graduate-survey-illustration {
+            width: 145px;
+            height: 145px;
+            margin-right: 0;
+        }
+
+        .graduate-survey-card {
+            padding: 21px;
+        }
+
+        .graduate-survey-title {
+            font-size: 17px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .graduate-survey-heading {
+            margin-bottom: 20px;
+        }
+
+        .graduate-survey-banner {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 23px;
+            gap: 13px;
+            border-radius: 15px;
+            margin-bottom: 24px;
+        }
+
+        .graduate-survey-banner h2 {
+            font-size: 22px;
+        }
+
+        .graduate-survey-banner p {
+            font-size: 12px;
+        }
+
+        .graduate-survey-banner-label {
+            font-size: 9px;
+            letter-spacing: .4px;
+        }
+
+        .graduate-survey-illustration {
+            align-self: center;
+            width: 125px;
+            height: 125px;
+        }
+
+        .graduate-survey-list-heading h2 {
+            font-size: 17px;
+        }
+
+        .graduate-survey-card {
+            padding: 19px;
+            border-radius: 14px;
+        }
+
+        .graduate-survey-card-icon {
+            width: 47px;
+            height: 47px;
+            min-width: 47px;
+            font-size: 22px;
+        }
+
+        .graduate-survey-description {
+            font-size: 12px;
+        }
+
+        .graduate-survey-empty {
+            min-height: 250px;
+            padding: 30px 20px;
+        }
+
+        .graduate-survey-empty h3 {
+            font-size: 17px;
+        }
+
+        .graduate-survey-note {
+            padding: 14px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .graduate-survey-card {
+            transition: none;
+        }
+
+        .graduate-survey-card:hover {
+            transform: none;
+        }
+
+    }
+
+</style>
+
+<div class="graduate-survey-page">
+
+    <!-- =============================================
+         MENSAJES ORIGINALES DE DJANGO
+         ============================================= -->
 
     {% if messages %}
-        {% for message in messages %}
-            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
-                {{ message }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-            </div>
-        {% endfor %}
+
+        <div class="graduate-survey-messages">
+
+            {% for message in messages %}
+
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show"
+                     role="alert">
+
+                    {% if message.tags == 'success' %}
+
+                        <i class="bi bi-check-circle me-2"
+                           aria-hidden="true"></i>
+
+                    {% elif message.tags == 'error' %}
+
+                        <i class="bi bi-exclamation-circle me-2"
+                           aria-hidden="true"></i>
+
+                    {% elif message.tags == 'warning' %}
+
+                        <i class="bi bi-exclamation-triangle me-2"
+                           aria-hidden="true"></i>
+
+                    {% else %}
+
+                        <i class="bi bi-info-circle me-2"
+                           aria-hidden="true"></i>
+
+                    {% endif %}
+
+                    {{ message }}
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
     {% endif %}
 
-    <div class="mb-4">
-        <h3 class="fw-bold">Encuestas disponibles</h3>
-        <p class="text-secondary">
-            Tu opinión nos ayuda a mejorar la formación profesional.
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
+
+    <div class="graduate-survey-heading">
+
+        <h1>Encuestas disponibles</h1>
+
+        <p>
+
+            Tu opinión nos ayuda a mejorar
+            la formación profesional.
+
         </p>
+
     </div>
 
-    <div class="row g-4">
+    <!-- =============================================
+         BANNER DE PARTICIPACIÓN
+         ============================================= -->
+
+    <section class="graduate-survey-banner"
+             aria-labelledby="graduate-survey-banner-title">
+
+        <div class="graduate-survey-banner-content">
+
+            <span class="graduate-survey-banner-label">
+
+                <i class="bi bi-mortarboard me-1"
+                   aria-hidden="true"></i>
+
+                Participación del egresado
+
+            </span>
+
+            <h2 id="graduate-survey-banner-title">
+
+                ¡Tu opinión es importante!
+
+            </h2>
+
+            <p>
+
+                Comparte tus experiencias y conocimientos
+                a través de nuestras encuestas.
+
+                Tu participación nos ayuda a conocer las
+                necesidades de nuestros egresados y a
+                mejorar continuamente la formación profesional.
+
+            </p>
+
+        </div>
+
+        <!-- ILUSTRACIÓN SVG DECORATIVA -->
+
+        <div class="graduate-survey-illustration"
+             aria-hidden="true">
+
+            <svg viewBox="0 0 220 200"
+                 xmlns="http://www.w3.org/2000/svg"
+                 focusable="false">
+
+                <!-- ELEMENTOS DECORATIVOS -->
+
+                <circle cx="112"
+                        cy="100"
+                        r="82"
+                        fill="#FFFFFF"
+                        opacity=".09"/>
+
+                <circle cx="24"
+                        cy="52"
+                        r="6"
+                        fill="#F5DF96"/>
+
+                <circle cx="194"
+                        cy="143"
+                        r="7"
+                        fill="#84B6EF"/>
+
+                <circle cx="40"
+                        cy="166"
+                        r="4"
+                        fill="#F4B8DB"/>
+
+                <path d="M190 30 V46 M182 38 H198"
+                      stroke="#F5DF96"
+                      stroke-width="3"
+                      stroke-linecap="round"/>
+
+                <path d="M20 110 V122 M14 116 H26"
+                      stroke="#FFFFFF"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      opacity=".65"/>
+
+                <!-- SOMBRA DEL PORTAPAPELES -->
+
+                <rect x="59"
+                      y="21"
+                      width="114"
+                      height="157"
+                      rx="15"
+                      fill="#E5E1FA"
+                      transform="rotate(8 116 100)"/>
+
+                <!-- PORTAPAPELES -->
+
+                <g transform="rotate(-5 110 100)">
+
+                    <rect x="48"
+                          y="18"
+                          width="114"
+                          height="157"
+                          rx="15"
+                          fill="#FFFFFF"/>
+
+                    <rect x="78"
+                          y="9"
+                          width="54"
+                          height="23"
+                          rx="8"
+                          fill="#F5DF96"/>
+
+                    <rect x="93"
+                          y="4"
+                          width="24"
+                          height="12"
+                          rx="6"
+                          fill="#F5DF96"/>
+
+                    <!-- PRIMERA RESPUESTA -->
+
+                    <rect x="64"
+                          y="49"
+                          width="19"
+                          height="19"
+                          rx="5"
+                          fill="#DCF5E7"/>
+
+                    <path d="M69 58 L73 62 L79 54"
+                          stroke="#246747"
+                          stroke-width="2"
+                          fill="none"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                    <rect x="93"
+                          y="50"
+                          width="50"
+                          height="6"
+                          rx="3"
+                          fill="#E5E1FA"/>
+
+                    <rect x="93"
+                          y="61"
+                          width="35"
+                          height="4"
+                          rx="2"
+                          fill="#DFEDFF"/>
+
+                    <!-- SEGUNDA RESPUESTA -->
+
+                    <rect x="64"
+                          y="83"
+                          width="19"
+                          height="19"
+                          rx="5"
+                          fill="#DFEDFF"/>
+
+                    <path d="M69 92 L73 96 L79 88"
+                          stroke="#285C96"
+                          stroke-width="2"
+                          fill="none"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                    <rect x="93"
+                          y="84"
+                          width="44"
+                          height="6"
+                          rx="3"
+                          fill="#E5E1FA"/>
+
+                    <rect x="93"
+                          y="95"
+                          width="35"
+                          height="4"
+                          rx="2"
+                          fill="#DFEDFF"/>
+
+                    <!-- TERCERA RESPUESTA -->
+
+                    <rect x="64"
+                          y="117"
+                          width="19"
+                          height="19"
+                          rx="5"
+                          fill="#FCE3E7"/>
+
+                    <path d="M69 126 L73 130 L79 122"
+                          stroke="#A53C51"
+                          stroke-width="2"
+                          fill="none"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                    <rect x="93"
+                          y="118"
+                          width="49"
+                          height="6"
+                          rx="3"
+                          fill="#E5E1FA"/>
+
+                    <rect x="93"
+                          y="129"
+                          width="29"
+                          height="4"
+                          rx="2"
+                          fill="#DFEDFF"/>
+
+                    <rect x="64"
+                          y="151"
+                          width="79"
+                          height="6"
+                          rx="3"
+                          fill="#E5E1FA"/>
+
+                </g>
+
+                <!-- ICONO DECORATIVO DE CONFIRMACIÓN -->
+
+                <circle cx="167"
+                        cy="153"
+                        r="25"
+                        fill="#65C8C4"/>
+
+                <path d="M155 153 L163 161 L178 145"
+                      stroke="#FFFFFF"
+                      stroke-width="4"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+            </svg>
+
+        </div>
+
+    </section>
+
+    <!-- =============================================
+         ENCABEZADO DEL LISTADO
+         ============================================= -->
+
+    <div class="graduate-survey-list-heading">
+
+        <div class="graduate-survey-list-icon">
+
+            <i class="bi bi-clipboard-check"
+               aria-hidden="true"></i>
+
+        </div>
+
+        <div>
+
+            <h2>Mis encuestas</h2>
+
+            <p>
+
+                Consulta las encuestas disponibles
+                y tu estado de participación.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =============================================
+         LISTADO ORIGINAL DE ENCUESTAS
+         ============================================= -->
+
+    <div class="row g-4 graduate-survey-grid">
 
         {% for encuesta in encuestas %}
 
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0 shadow-sm h-100">
-                    <div class="card-body p-4">
+            <div class="col-12 col-md-6 col-xl-4 d-flex">
 
-                        <div class="mb-3">
-                            <span class="badge bg-primary">
-                                <i class="bi bi-clipboard-check me-1"></i>
-                                Encuesta
-                            </span>
+                <article class="graduate-survey-card {% if encuesta.id in encuestas_completadas %}graduate-survey-card-completed{% endif %}"
+                         aria-labelledby="graduate-survey-title-{{ encuesta.id }}">
+
+                    <!-- ENCABEZADO DE LA TARJETA -->
+
+                    <div class="graduate-survey-card-header">
+
+                        <div class="graduate-survey-card-icon">
+
+                            {% if encuesta.id in encuestas_completadas %}
+
+                                <i class="bi bi-clipboard-check"
+                                   aria-hidden="true"></i>
+
+                            {% else %}
+
+                                <i class="bi bi-clipboard-data"
+                                   aria-hidden="true"></i>
+
+                            {% endif %}
+
                         </div>
 
-                        <h5 class="fw-bold">
-                            {{ encuesta.titulo }}
-                        </h5>
-
-                        <p class="text-secondary">
-                            {{ encuesta.descripcion|default:"Participa y comparte tu opinión." }}
-                        </p>
-
-                        <p class="small text-secondary">
-                            <i class="bi bi-calendar-event me-1"></i>
-                            Disponible hasta:
-                            {{ encuesta.fecha_fin|date:"d/m/Y" }}
-                        </p>
-
-                        <hr>
+                        <!-- ESTADO ORIGINAL DE PARTICIPACIÓN -->
 
                         {% if encuesta.id in encuestas_completadas %}
 
-                            <span class="badge bg-success p-2">
-                                <i class="bi bi-check-circle-fill me-1"></i>
-                                Encuesta completada
+                            <span class="graduate-survey-status graduate-survey-status-completed">
+
+                                <span class="graduate-survey-status-dot"
+                                      aria-hidden="true"></span>
+
+                                Completada
+
                             </span>
 
                         {% else %}
 
+                            <span class="graduate-survey-status graduate-survey-status-pending">
+
+                                <span class="graduate-survey-status-dot"
+                                      aria-hidden="true"></span>
+
+                                Pendiente
+
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <!-- =================================
+                         INFORMACIÓN DE LA ENCUESTA
+                         ================================= -->
+
+                    <div class="graduate-survey-card-content">
+
+                        <span class="graduate-survey-type">
+
+                            Encuesta
+
+                        </span>
+
+                        <h3 class="graduate-survey-title"
+                            id="graduate-survey-title-{{ encuesta.id }}">
+
+                            {{ encuesta.titulo }}
+
+                        </h3>
+
+                        <p class="graduate-survey-description">{{ encuesta.descripcion|default:"Participa y comparte tu opinión." }}</p>
+
+                    </div>
+
+                    <!-- =================================
+                         FECHA ORIGINAL DE DISPONIBILIDAD
+                         ================================= -->
+
+                    <div class="graduate-survey-date">
+
+                        <div class="graduate-survey-date-icon">
+
+                            <i class="bi bi-calendar-event"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span class="graduate-survey-date-label">
+
+                                Disponible hasta
+
+                            </span>
+
+                            <p class="graduate-survey-date-value">
+
+                                {{ encuesta.fecha_fin|date:"d/m/Y" }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =================================
+                         ACCIONES ORIGINALES
+                         ================================= -->
+
+                    <div class="graduate-survey-card-footer">
+
+                        {% if encuesta.id in encuestas_completadas %}
+
+                            <!-- ENCUESTA YA RESPONDIDA -->
+
+                            <div class="graduate-survey-completed-label">
+
+                                <i class="bi bi-check-circle-fill"
+                                   aria-hidden="true"></i>
+
+                                Encuesta completada
+
+                            </div>
+
+                        {% else %}
+
+                            <!-- RESPONDER ENCUESTA -->
+
                             <a href="{% url 'encuestas:responder_encuesta' encuesta.id %}"
-                               class="btn btn-primary">
-                                <i class="bi bi-pencil-square me-1"></i>
-                                Responder encuesta
+                               class="btn btn-primary graduate-survey-answer">
+
+                                <i class="bi bi-pencil-square"
+                                   aria-hidden="true"></i>
+
+                                <span>Responder encuesta</span>
+
+                                <i class="bi bi-arrow-right"
+                                   aria-hidden="true"></i>
+
                             </a>
 
                         {% endif %}
 
                     </div>
-                </div>
+
+                </article>
+
             </div>
 
         {% empty %}
 
+            <!-- =====================================
+                 ESTADO SIN ENCUESTAS
+                 ===================================== -->
+
             <div class="col-12">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body text-center py-5">
-                        <i class="bi bi-clipboard-x fs-1 text-secondary"></i>
-                        <h5 class="mt-3 fw-bold">No hay encuestas disponibles</h5>
-                        <p class="text-secondary mb-0">
-                            Actualmente no hay encuestas disponibles.
-                        </p>
+
+                <div class="graduate-survey-empty">
+
+                    <div class="graduate-survey-empty-icon">
+
+                        <i class="bi bi-clipboard-x"
+                           aria-hidden="true"></i>
+
                     </div>
+
+                    <h3>
+
+                        No hay encuestas disponibles
+
+                    </h3>
+
+                    <p>
+
+                        Actualmente no hay encuestas disponibles.
+
+                        Podrás consultar aquí las encuestas
+                        que la institución publique.
+
+                    </p>
+
                 </div>
+
             </div>
 
         {% endfor %}
+
+    </div>
+
+    <!-- =============================================
+         NOTA INFORMATIVA
+         ============================================= -->
+
+    <div class="graduate-survey-note">
+
+        <i class="bi bi-info-circle"
+           aria-hidden="true"></i>
+
+        <div>
+
+            <h3>Tu participación es valiosa</h3>
+
+            <p>
+
+                Las encuestas nos permiten conocer las
+                experiencias y necesidades de nuestros egresados.
+
+                Gracias por contribuir al fortalecimiento
+                de nuestra comunidad educativa.
+
+            </p>
+
+        </div>
 
     </div>
 

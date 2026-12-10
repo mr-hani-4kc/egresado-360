@@ -1,81 +1,937 @@
-
 {% extends 'base.html' %}
 
-{% block title %}Seguimiento de egresados{% endblock %}
+{% block title %}Seguimiento de egresados | Egresado 360{% endblock %}
 
 {% block content %}
-<div class="container-fluid">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<style>
+
+    /* =============================================
+       SEGUIMIENTO LABORAL - EGRESADO 360
+       ============================================= */
+
+    .tracking-page {
+        max-width: 1600px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    /* =============================================
+       ENCABEZADO PRINCIPAL
+       ============================================= */
+
+    .tracking-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 27px;
+    }
+
+    .tracking-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -.8px;
+        margin-bottom: 7px;
+    }
+
+    .tracking-heading p {
+        color: #69738A;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .tracking-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 12px 19px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .tracking-add i {
+        font-size: 17px;
+    }
+
+    /* =============================================
+       TARJETA PRINCIPAL
+       ============================================= */
+
+    .tracking-card {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        overflow: hidden;
+        margin-bottom: 25px;
+    }
+
+    .tracking-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 17px;
+        padding: 25px 26px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .tracking-card-identity {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+    }
+
+    .tracking-card-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        border-radius: 13px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 23px;
+    }
+
+    .tracking-card-header h2 {
+        color: #192437;
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -.3px;
+        margin-bottom: 6px;
+    }
+
+    .tracking-card-header p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* =============================================
+       TABLA DE SEGUIMIENTOS
+       ============================================= */
+
+    .tracking-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #DDD9ED transparent;
+    }
+
+    .tracking-table {
+        width: 100%;
+        min-width: 1080px;
+        margin-bottom: 0;
+        font-size: 13px;
+    }
+
+    .tracking-table thead th {
+        background: #F5F4FC;
+        color: #69738A;
+        padding: 17px 18px;
+        font-size: 12px;
+        font-weight: 500;
+        border-bottom: 1px solid #E8E6F0;
+        white-space: nowrap;
+    }
+
+    .tracking-table tbody td {
+        padding: 19px 18px;
+        color: #192437;
+        font-size: 13px;
+        font-weight: 400;
+        vertical-align: middle;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .tracking-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .tracking-table tbody tr:hover td {
+        background: #FAF9FD;
+    }
+
+    /* =============================================
+       IDENTIFICACIÓN DEL EGRESADO
+       ============================================= */
+
+    .tracking-graduate {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 185px;
+    }
+
+    .tracking-graduate-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        border-radius: 50%;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: .3px;
+    }
+
+    .tracking-graduate-name {
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    /* =============================================
+       FECHAS DE CONTACTO
+       ============================================= */
+
+    .tracking-date {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .tracking-date i {
+        color: #87909F;
+        font-size: 15px;
+    }
+
+    .tracking-next-date {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 10px;
+        background: #F0EDFC;
+        color: #6154B8;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .tracking-next-date i {
+        font-size: 14px;
+    }
+
+    /* =============================================
+       ESTADOS Y SITUACIONES LABORALES
+       ============================================= */
+
+    .tracking-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 10px;
+        border-radius: 7px;
+        background: #F0EFF5;
+        color: #626878;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    .tracking-status-dot {
+        width: 6px;
+        height: 6px;
+        min-width: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    /* VERDE PASTEL */
+
+    .tracking-status-green {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    /* AMARILLO PASTEL */
+
+    .tracking-status-yellow {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    /* VIOLETA PASTEL */
+
+    .tracking-status-purple {
+        background: #EDE3FC;
+        color: #6D43A8;
+    }
+
+    /* AZUL PASTEL */
+
+    .tracking-status-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    /* ROSADO PASTEL */
+
+    .tracking-status-pink {
+        background: #FCE3E7;
+        color: #A53C51;
+    }
+
+    /* GRIS NEUTRO */
+
+    .tracking-status-gray {
+        background: #EEEDF2;
+        color: #626878;
+    }
+
+    /* =============================================
+       MEDIO DE CONTACTO
+       ============================================= */
+
+    .tracking-medium {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .tracking-medium-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        border-radius: 8px;
+        background: #F5F4FC;
+        color: #6860EF;
+        font-size: 14px;
+    }
+
+    /* =============================================
+       EMPRESA VINCULADA
+       ============================================= */
+
+    .tracking-company {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 120px;
+        max-width: 240px;
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .tracking-company i {
+        flex-shrink: 0;
+        color: #6860EF;
+        font-size: 15px;
+    }
+
+    .tracking-company span {
+        overflow-wrap: anywhere;
+    }
+
+    .tracking-no-data {
+        color: #87909F;
+        font-size: 13px;
+        font-weight: 400;
+    }
+
+    /* =============================================
+       ESTADO SIN SEGUIMIENTOS
+       ============================================= */
+
+    .tracking-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: 280px;
+        padding: 40px 25px;
+    }
+
+    .tracking-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 70px;
+        height: 70px;
+        border-radius: 20px;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 32px;
+        margin-bottom: 17px;
+    }
+
+    .tracking-empty h3 {
+        color: #192437;
+        font-size: 17px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .tracking-empty p {
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.8;
+        max-width: 360px;
+        margin-bottom: 20px;
+    }
+
+    /* =============================================
+       PIE INFORMATIVO
+       ============================================= */
+
+    .tracking-card-footer {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 18px 26px;
+        border-top: 1px solid #EFEDF5;
+        color: #69738A;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.7;
+    }
+
+    .tracking-card-footer i {
+        color: #6860EF;
+        flex-shrink: 0;
+        font-size: 15px;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 768px) {
+
+        .tracking-heading {
+            margin-bottom: 22px;
+        }
+
+        .tracking-heading h1 {
+            font-size: 23px;
+        }
+
+        .tracking-card-header {
+            padding: 19px;
+        }
+
+        .tracking-card-header h2 {
+            font-size: 17px;
+        }
+
+        .tracking-card-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            font-size: 20px;
+        }
+
+        .tracking-table thead th,
+        .tracking-table tbody td {
+            padding: 15px;
+        }
+
+        .tracking-card-footer {
+            padding: 17px 19px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .tracking-heading > .tracking-add {
+            width: 100%;
+        }
+
+        .tracking-card {
+            border-radius: 14px;
+        }
+
+        .tracking-card-header {
+            padding: 17px;
+        }
+
+        .tracking-card-identity {
+            gap: 11px;
+        }
+
+        .tracking-card-header h2 {
+            font-size: 16px;
+        }
+
+        .tracking-empty {
+            min-height: 240px;
+            padding: 30px 17px;
+        }
+
+        .tracking-card-footer {
+            padding: 16px 17px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .tracking-add {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+<div class="tracking-page">
+
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
+
+    <div class="tracking-heading">
+
         <div>
-            <h2 class="fw-bold">Seguimiento de egresados</h2>
-            <p class="text-muted mb-0">
-                Registro y control de contactos realizados a los egresados.
+
+            <h1>Seguimiento de egresados</h1>
+
+            <p>
+
+                Registro y control de contactos
+                realizados a los egresados.
+
             </p>
+
         </div>
 
         <a href="{% url 'seguimiento:crear_seguimiento' %}"
-           class="btn btn-primary">
-            <i class="bi bi-plus-circle me-1"></i>
+           class="btn btn-primary tracking-add">
+
+            <i class="bi bi-plus-circle"
+               aria-hidden="true"></i>
+
             Nuevo seguimiento
+
         </a>
+
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body">
+    <!-- =============================================
+         HISTORIAL DE SEGUIMIENTOS
+         ============================================= -->
 
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead>
-                        <tr>
-                            <th>Egresado</th>
-                            <th>Fecha de contacto</th>
-                            <th>Estado</th>
-                            <th>Medio</th>
-                            <th>Situación laboral</th>
-                            <th>Empresa</th>
-                            <th>Próximo contacto</th>
-                        </tr>
-                    </thead>
+    <section class="tracking-card"
+             aria-labelledby="tracking-card-title">
 
-                    <tbody>
-                        {% for seguimiento in seguimientos %}
-                        <tr>
-                            <td>{{ seguimiento.egresado }}</td>
-                            <td>{{ seguimiento.fecha_contacto|date:"d/m/Y" }}</td>
-                            <td>{{ seguimiento.get_estado_contacto_display }}</td>
-                            <td>{{ seguimiento.get_medio_contacto_display }}</td>
-                            <td>{{ seguimiento.get_situacion_laboral_display }}</td>
-                            <td>
-                                {% if seguimiento.empresa_registrada %}
-                                    {{ seguimiento.empresa_registrada }}
-                                {% elif seguimiento.empresa %}
-                                    {{ seguimiento.empresa }}
-                                {% else %}
-                                    —
-                                {% endif %}
-                            </td>
-                            <td>
-                                {% if seguimiento.proxima_fecha %}
-                                    {{ seguimiento.proxima_fecha|date:"d/m/Y" }}
-                                {% else %}
-                                    —
-                                {% endif %}
-                            </td>
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td colspan="7" class="text-center text-muted py-4">
-                                Todavía no hay seguimientos registrados.
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+        <div class="tracking-card-header">
+
+            <div class="tracking-card-identity">
+
+                <div class="tracking-card-icon">
+
+                    <i class="bi bi-clipboard-data"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="tracking-card-title">
+
+                        Historial de seguimientos
+
+                    </h2>
+
+                    <p>
+
+                        Consulta los contactos y la situación
+                        laboral de los egresados.
+
+                    </p>
+
+                </div>
+
             </div>
 
         </div>
-    </div>
+
+        {% if seguimientos %}
+
+        <!-- =========================================
+             TABLA ORIGINAL DE SEGUIMIENTOS
+             ========================================= -->
+
+        <div class="tracking-table-wrapper">
+
+            <table class="table align-middle tracking-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">
+                            Egresado
+                        </th>
+
+                        <th scope="col">
+                            Fecha de contacto
+                        </th>
+
+                        <th scope="col">
+                            Estado
+                        </th>
+
+                        <th scope="col">
+                            Medio
+                        </th>
+
+                        <th scope="col">
+                            Situación laboral
+                        </th>
+
+                        <th scope="col">
+                            Empresa
+                        </th>
+
+                        <th scope="col">
+                            Próximo contacto
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for seguimiento in seguimientos %}
+
+                        <tr>
+
+                            <!-- EGRESADO -->
+
+                            <td>
+
+                                <div class="tracking-graduate">
+
+                                    <div class="tracking-graduate-avatar"
+                                         aria-hidden="true">
+
+                                        {% if seguimiento.egresado.nombres and seguimiento.egresado.apellidos %}
+
+                                            {{ seguimiento.egresado.nombres|first|upper }}{{ seguimiento.egresado.apellidos|first|upper }}
+
+                                        {% else %}
+
+                                            <i class="bi bi-person"></i>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                    <span class="tracking-graduate-name">
+
+                                        {{ seguimiento.egresado }}
+
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+                            <!-- FECHA DE CONTACTO -->
+
+                            <td>
+
+                                <span class="tracking-date">
+
+                                    <i class="bi bi-calendar-event"
+                                       aria-hidden="true"></i>
+
+                                    {{ seguimiento.fecha_contacto|date:"d/m/Y" }}
+
+                                </span>
+
+                            </td>
+
+                            <!-- ESTADO DE CONTACTO -->
+
+                            <td>
+
+                                {% with estado=seguimiento.get_estado_contacto_display|lower %}
+
+                                    <span class="tracking-status
+                                        {% if estado == 'contactado' or estado == 'contacto exitoso' or estado == 'efectivo' %}
+                                            tracking-status-green
+                                        {% elif estado == 'pendiente' or estado == 'por contactar' %}
+                                            tracking-status-yellow
+                                        {% elif estado == 'no contactado' or estado == 'no responde' or estado == 'sin respuesta' %}
+                                            tracking-status-pink
+                                        {% else %}
+                                            tracking-status-gray
+                                        {% endif %}">
+
+                                        <span class="tracking-status-dot"
+                                              aria-hidden="true"></span>
+
+                                        {{ seguimiento.get_estado_contacto_display }}
+
+                                    </span>
+
+                                {% endwith %}
+
+                            </td>
+
+                            <!-- MEDIO DE CONTACTO -->
+
+                            <td>
+
+                                {% with medio=seguimiento.get_medio_contacto_display|lower %}
+
+                                    <span class="tracking-medium">
+
+                                        <span class="tracking-medium-icon">
+
+                                            {% if medio == 'whatsapp' %}
+
+                                                <i class="bi bi-whatsapp"
+                                                   aria-hidden="true"></i>
+
+                                            {% elif medio == 'llamada' or medio == 'llamada telefónica' or medio == 'teléfono' %}
+
+                                                <i class="bi bi-telephone"
+                                                   aria-hidden="true"></i>
+
+                                            {% elif medio == 'correo' or medio == 'correo electrónico' or medio == 'email' %}
+
+                                                <i class="bi bi-envelope"
+                                                   aria-hidden="true"></i>
+
+                                            {% elif medio == 'presencial' %}
+
+                                                <i class="bi bi-person"
+                                                   aria-hidden="true"></i>
+
+                                            {% else %}
+
+                                                <i class="bi bi-chat-dots"
+                                                   aria-hidden="true"></i>
+
+                                            {% endif %}
+
+                                        </span>
+
+                                        {{ seguimiento.get_medio_contacto_display }}
+
+                                    </span>
+
+                                {% endwith %}
+
+                            </td>
+
+                            <!-- SITUACIÓN LABORAL -->
+
+                            <td>
+
+                                {% with situacion=seguimiento.get_situacion_laboral_display|lower %}
+
+                                    <span class="tracking-status
+                                        {% if situacion == 'trabajando' or situacion == 'empleado' or situacion == 'actualmente trabaja' or situacion == 'dependiente' %}
+                                            tracking-status-green
+                                        {% elif situacion == 'buscando empleo' or situacion == 'en búsqueda de empleo' %}
+                                            tracking-status-yellow
+                                        {% elif situacion == 'emprendimiento' or situacion == 'emprendedor' or situacion == 'independiente' or situacion == 'trabajador independiente' %}
+                                            tracking-status-purple
+                                        {% elif situacion == 'estudiando' or situacion == 'continúa estudios' %}
+                                            tracking-status-blue
+                                        {% elif situacion == 'desempleado' or situacion == 'no trabaja' or situacion == 'sin empleo' %}
+                                            tracking-status-pink
+                                        {% else %}
+                                            tracking-status-gray
+                                        {% endif %}">
+
+                                        <span class="tracking-status-dot"
+                                              aria-hidden="true"></span>
+
+                                        {{ seguimiento.get_situacion_laboral_display }}
+
+                                    </span>
+
+                                {% endwith %}
+
+                            </td>
+
+                            <!-- EMPRESA -->
+
+                            <td>
+
+                                {% if seguimiento.empresa_registrada %}
+
+                                    <div class="tracking-company">
+
+                                        <i class="bi bi-building"
+                                           aria-hidden="true"></i>
+
+                                        <span>
+
+                                            {{ seguimiento.empresa_registrada }}
+
+                                        </span>
+
+                                    </div>
+
+                                {% elif seguimiento.empresa %}
+
+                                    <div class="tracking-company">
+
+                                        <i class="bi bi-building"
+                                           aria-hidden="true"></i>
+
+                                        <span>
+
+                                            {{ seguimiento.empresa }}
+
+                                        </span>
+
+                                    </div>
+
+                                {% else %}
+
+                                    <span class="tracking-no-data">
+
+                                        —
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- PRÓXIMO CONTACTO -->
+
+                            <td>
+
+                                {% if seguimiento.proxima_fecha %}
+
+                                    <span class="tracking-next-date">
+
+                                        <i class="bi bi-calendar-check"
+                                           aria-hidden="true"></i>
+
+                                        {{ seguimiento.proxima_fecha|date:"d/m/Y" }}
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="tracking-no-data">
+
+                                        —
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+            <!-- =====================================
+                 ESTADO SIN SEGUIMIENTOS
+                 ===================================== -->
+
+            <div class="tracking-empty">
+
+                <div class="tracking-empty-icon">
+
+                    <i class="bi bi-clipboard-data"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <h3>
+
+                    Todavía no hay seguimientos registrados
+
+                </h3>
+
+                <p>
+
+                    Registra un nuevo seguimiento para
+                    documentar los contactos realizados
+                    y conocer la situación laboral
+                    de los egresados.
+
+                </p>
+
+                <a href="{% url 'seguimiento:crear_seguimiento' %}"
+                   class="btn btn-primary tracking-add">
+
+                    <i class="bi bi-plus-circle"
+                       aria-hidden="true"></i>
+
+                    Nuevo seguimiento
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+        <!-- PIE INFORMATIVO -->
+
+        <div class="tracking-card-footer">
+
+            <i class="bi bi-info-circle"
+               aria-hidden="true"></i>
+
+            <span>
+
+                Registro institucional de seguimiento
+                de egresados.
+
+            </span>
+
+        </div>
+
+    </section>
 
 </div>
+
 {% endblock %}

@@ -1,188 +1,1794 @@
-
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Mi Dashboard | Egresado 360{% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
+<style>
 
-    <div class="mb-4">
-        <h2 class="fw-bold" style="color:#102747;">
-            ¡Bienvenido, {{ egresado.nombres }}!
-        </h2>
-        <p class="text-muted">
-            Este es tu espacio personal de seguimiento como egresado.
-        </p>
+    /* =============================================
+       DASHBOARD DEL EGRESADO - EGRESADO 360
+       ============================================= */
+
+    .graduate-dashboard {
+        max-width: 1600px;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    .graduate-dashboard h1,
+    .graduate-dashboard h2,
+    .graduate-dashboard h3,
+    .graduate-dashboard h4 {
+        font-weight: 500;
+    }
+
+    /* ENCABEZADO */
+
+    .gd-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 23px;
+    }
+
+    .gd-heading h1 {
+        color: #192437;
+        font-size: 27px;
+        letter-spacing: -.8px;
+        margin-bottom: 6px;
+    }
+
+    .gd-heading p {
+        color: #69738A;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .gd-portal-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 13px;
+        background: #E5E1FA;
+        color: #5063DF;
+        border-radius: 8px;
+        font-size: 11px;
+    }
+
+    /* =============================================
+       BANNER DE BIENVENIDA
+       ============================================= */
+
+    .gd-banner {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: 210px;
+        padding: 24px 32px;
+        margin-bottom: 25px;
+        background: linear-gradient(
+            110deg,
+            #5063DF 0%,
+            #6860EF 100%
+        );
+        border-radius: 18px;
+        overflow: hidden;
+        color: #FFFFFF;
+    }
+
+    .gd-banner-content {
+        position: relative;
+        z-index: 2;
+        width: 62%;
+        min-width: 0;
+    }
+
+    .gd-banner-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 10px;
+        margin-bottom: 12px;
+        background: rgba(255, 255, 255, .13);
+        border: 1px solid rgba(255, 255, 255, .18);
+        border-radius: 7px;
+        color: #FFFFFF;
+        font-size: 11px;
+    }
+
+    .gd-banner h2 {
+        color: #FFFFFF;
+        font-size: 30px;
+        letter-spacing: -.7px;
+        line-height: 1.4;
+        margin-bottom: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .gd-banner p {
+        max-width: 520px;
+        color: rgba(255, 255, 255, .9);
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 18px;
+    }
+
+    .gd-banner-institution {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #FFFFFF;
+        font-size: 12px;
+    }
+
+    .gd-banner-institution i {
+        font-size: 18px;
+    }
+
+    .gd-banner-image {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 38%;
+        height: 100%;
+        max-height: 240px;
+        object-fit: contain;
+        object-position: right bottom;
+        z-index: 1;
+
+        -webkit-mask-image: linear-gradient(
+            to right,
+            transparent 0%,
+            #000 20%
+        );
+
+        mask-image: linear-gradient(
+            to right,
+            transparent 0%,
+            #000 20%
+        );
+    }
+
+    .gd-banner::before {
+        content: "";
+        position: absolute;
+        right: -65px;
+        top: -130px;
+        width: 350px;
+        height: 350px;
+        border: 1px solid rgba(255, 255, 255, .12);
+        border-radius: 50%;
+    }
+
+    /* =============================================
+       TARJETAS DE INDICADORES
+       ============================================= */
+
+    .gd-stat-card {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        height: 100%;
+        min-height: 112px;
+        padding: 20px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 15px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+    }
+
+    .gd-stat-icon,
+    .gd-section-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 47px;
+        height: 47px;
+        min-width: 47px;
+        border-radius: 12px;
+        font-size: 22px;
+    }
+
+    .gd-purple {
+        background: #E5E1FA;
+        color: #5063DF;
+    }
+
+    .gd-blue {
+        background: #DFEDFF;
+        color: #285C96;
+    }
+
+    .gd-green {
+        background: #DCF5E7;
+        color: #246747;
+    }
+
+    .gd-yellow {
+        background: #FFF0D5;
+        color: #805817;
+    }
+
+    .gd-gray {
+        background: #EEEDF2;
+        color: #626878;
+    }
+
+    .gd-stat-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .gd-stat-number {
+        display: block;
+        color: #192437;
+        font-size: 29px;
+        font-weight: 500;
+        line-height: 1.3;
+        margin-bottom: 5px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .gd-stat-label {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    /* =============================================
+       TARJETAS GENERALES
+       ============================================= */
+
+    .gd-card {
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 17px;
+        box-shadow: 0 3px 14px rgba(40, 35, 90, .03);
+        overflow: hidden;
+        min-width: 0;
+    }
+
+    .gd-card-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 21px 23px;
+        border-bottom: 1px solid #EFEDF5;
+    }
+
+    .gd-card-header h2 {
+        color: #192437;
+        font-size: 17px;
+        letter-spacing: -.3px;
+        margin-bottom: 5px;
+    }
+
+    .gd-card-header p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .gd-card-body {
+        padding: 23px;
+    }
+
+    /* =============================================
+       IDENTIFICACIÓN DEL EGRESADO
+       ============================================= */
+
+    .gd-profile-header {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        padding: 25px;
+        background: linear-gradient(
+            115deg,
+            #F0EDFC,
+            #FAF9FF
+        );
+        border-bottom: 1px solid #E8E6F0;
+    }
+
+    .gd-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 72px;
+        height: 72px;
+        min-width: 72px;
+        border: 3px solid #FFFFFF;
+        border-radius: 50%;
+        background: #E5E1FA;
+        color: #5063DF;
+        font-size: 24px;
+        font-weight: 500;
+    }
+
+    .gd-profile-identity {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .gd-profile-label {
+        display: block;
+        color: #69738A;
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+
+    .gd-profile-name {
+        color: #192437;
+        font-size: 21px;
+        line-height: 1.5;
+        margin-bottom: 5px;
+        overflow-wrap: anywhere;
+    }
+
+    .gd-profile-program {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* =============================================
+       INFORMACIÓN PERSONAL Y ACADÉMICA
+       ============================================= */
+
+    .gd-info-section + .gd-info-section {
+        padding-top: 22px;
+        margin-top: 22px;
+        border-top: 1px solid #EFEDF5;
+    }
+
+    .gd-info-heading {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 20px;
+    }
+
+    .gd-info-heading i {
+        color: #6860EF;
+        font-size: 19px;
+    }
+
+    .gd-info-heading h3 {
+        color: #192437;
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .gd-info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        min-width: 0;
+    }
+
+    .gd-info-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+        background: #F5F4FC;
+        color: #6860EF;
+        border-radius: 9px;
+        font-size: 16px;
+    }
+
+    .gd-info-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .gd-info-label {
+        display: block;
+        color: #69738A;
+        font-size: 11px;
+        line-height: 1.6;
+        margin-bottom: 5px;
+    }
+
+    .gd-info-value {
+        color: #192437;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.7;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* =============================================
+       SITUACIÓN LABORAL
+       ============================================= */
+
+    .gd-work-number {
+        display: block;
+        color: #192437;
+        font-size: 34px;
+        font-weight: 500;
+        line-height: 1.3;
+        margin-bottom: 4px;
+    }
+
+    .gd-work-label {
+        color: #69738A;
+        font-size: 12px;
+    }
+
+    .gd-work-status {
+        margin-top: 18px;
+    }
+
+    .gd-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 11px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.6;
+    }
+
+    .gd-status-dot {
+        width: 6px;
+        height: 6px;
+        flex-shrink: 0;
+        background: currentColor;
+        border-radius: 50%;
+    }
+
+    .gd-followup {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px;
+        margin-top: 19px;
+        background: #F5F4FC;
+        border: 1px solid #EAE6F9;
+        border-radius: 10px;
+    }
+
+    .gd-followup > i {
+        color: #6860EF;
+        font-size: 17px;
+        flex-shrink: 0;
+    }
+
+    .gd-followup-label {
+        color: #69738A;
+        font-size: 11px;
+        margin-bottom: 5px;
+    }
+
+    .gd-followup-value {
+        color: #192437;
+        font-size: 13px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    /* =============================================
+       PARTICIPACIÓN EN ENCUESTAS
+       ============================================= */
+
+    .gd-survey-stat {
+        height: 100%;
+        padding: 15px 5px;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    .gd-survey-number {
+        display: block;
+        font-size: 26px;
+        font-weight: 500;
+        line-height: 1.4;
+        margin-bottom: 4px;
+    }
+
+    .gd-survey-label {
+        display: block;
+        font-size: 10px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .gd-survey-description {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        margin: 17px 0;
+    }
+
+    .gd-survey-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 41px;
+        padding: 10px 15px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    /* =============================================
+       ACCESOS RÁPIDOS
+       ============================================= */
+
+    .gd-quick-heading {
+        margin: 28px 0 17px;
+    }
+
+    .gd-quick-heading h2 {
+        color: #192437;
+        font-size: 19px;
+        margin-bottom: 6px;
+    }
+
+    .gd-quick-heading p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .gd-quick-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        height: 100%;
+        min-height: 126px;
+        padding: 21px;
+        background: #FFFFFF;
+        border: 1px solid #E8E6F0;
+        border-radius: 14px;
+        text-decoration: none;
+        transition: background-color .2s ease,
+                    border-color .2s ease,
+                    box-shadow .2s ease;
+    }
+
+    .gd-quick-card:hover {
+        background: #FAF9FF;
+        border-color: #DAD4F6;
+        box-shadow: 0 5px 15px rgba(80, 99, 223, .06);
+    }
+
+    .gd-quick-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+        border-radius: 11px;
+        font-size: 20px;
+    }
+
+    .gd-quick-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .gd-quick-content h3 {
+        color: #192437;
+        font-size: 15px;
+        margin-bottom: 6px;
+    }
+
+    .gd-quick-content p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 10px;
+    }
+
+    .gd-quick-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #5063DF;
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    .gd-quick-card:focus-visible,
+    .gd-survey-button:focus-visible {
+        outline: 2px solid #5063DF;
+        outline-offset: 3px;
+    }
+
+    /* =============================================
+       MENSAJE INSTITUCIONAL
+       ============================================= */
+
+    .gd-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 17px 20px;
+        margin: 25px 0;
+        background: #F0EDFC;
+        border: 1px solid #E5E1FA;
+        border-radius: 12px;
+    }
+
+    .gd-note > i {
+        color: #6860EF;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .gd-note h3 {
+        color: #5063DF;
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+
+    .gd-note p {
+        color: #69738A;
+        font-size: 12px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    /* =============================================
+       DISEÑO RESPONSIVE
+       ============================================= */
+
+    @media (max-width: 991px) {
+
+        .gd-banner-content {
+            width: 66%;
+        }
+
+        .gd-banner-image {
+            width: 34%;
+        }
+
+        .gd-banner h2 {
+            font-size: 26px;
+        }
+
+    }
+
+    @media (max-width: 768px) {
+
+        .gd-heading h1 {
+            font-size: 23px;
+        }
+
+        .gd-banner {
+            min-height: 190px;
+            padding: 23px;
+        }
+
+        .gd-banner h2 {
+            font-size: 23px;
+        }
+
+        .gd-banner p {
+            font-size: 12px;
+        }
+
+        .gd-stat-card {
+            padding: 17px;
+            min-height: 98px;
+        }
+
+        .gd-stat-number {
+            font-size: 25px;
+        }
+
+        .gd-profile-header {
+            padding: 20px;
+        }
+
+        .gd-profile-name {
+            font-size: 19px;
+        }
+
+        .gd-card-header {
+            padding: 19px;
+        }
+
+        .gd-card-body {
+            padding: 20px;
+        }
+
+    }
+
+    @media (max-width: 575px) {
+
+        .gd-banner-content {
+            width: 100%;
+        }
+
+        .gd-banner-image {
+            display: none;
+        }
+
+        .gd-banner {
+            padding: 21px;
+            border-radius: 14px;
+        }
+
+        .gd-banner h2 {
+            font-size: 22px;
+        }
+
+        .gd-avatar {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+            font-size: 19px;
+        }
+
+        .gd-profile-header {
+            padding: 18px;
+            gap: 12px;
+        }
+
+        .gd-profile-name {
+            font-size: 17px;
+        }
+
+        .gd-card-body {
+            padding: 18px;
+        }
+
+        .gd-card-header {
+            padding: 17px;
+        }
+
+        .gd-stat-icon,
+        .gd-section-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            font-size: 19px;
+        }
+
+        .gd-quick-card {
+            min-height: 110px;
+            padding: 17px;
+        }
+
+        .gd-note {
+            padding: 14px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .gd-quick-card {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+
+<div class="graduate-dashboard">
+
+    <!-- =============================================
+         ENCABEZADO PRINCIPAL
+         ============================================= -->
+
+    <div class="gd-heading">
+
+        <div>
+
+            <h1>Mi Dashboard</h1>
+
+            <p>
+                Consulta tu información y participación
+                en Egresado 360.
+            </p>
+
+        </div>
+
+        <span class="gd-portal-label">
+
+            <i class="bi bi-mortarboard"
+               aria-hidden="true"></i>
+
+            Portal del egresado
+
+        </span>
+
     </div>
+
+
+    <!-- =============================================
+         BANNER DE BIENVENIDA PERSONALIZADO
+         ============================================= -->
+
+    <section class="gd-banner"
+             aria-labelledby="gd-welcome-title">
+
+        <div class="gd-banner-content">
+
+            <span class="gd-banner-label">
+
+                <i class="bi bi-stars"
+                   aria-hidden="true"></i>
+
+                Tu comunidad institucional
+
+            </span>
+
+            <h2 id="gd-welcome-title">
+
+                ¡Bienvenido, {{ egresado.nombres }}!
+
+            </h2>
+
+            <p>
+
+                Este es tu espacio personal de seguimiento
+                como egresado. Sigue creciendo
+                profesionalmente y mantente conectado
+                con nuestra comunidad.
+
+            </p>
+
+            <div class="gd-banner-institution">
+
+                <i class="bi bi-mortarboard"
+                   aria-hidden="true"></i>
+
+                IES Público Chancay
+
+            </div>
+
+        </div>
+
+        <img src="{% static 'img/bienvenida.webp' %}"
+             class="gd-banner-image"
+             alt="">
+
+    </section>
+
+
+    <!-- =============================================
+         INDICADORES PERSONALES REALES
+         ============================================= -->
+
+    <div class="row g-3 mb-4">
+
+        <!-- EXPERIENCIAS LABORALES -->
+
+        <div class="col-12 col-md-4">
+
+            <div class="gd-stat-card">
+
+                <div class="gd-stat-icon gd-purple">
+
+                    <i class="bi bi-briefcase"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div class="gd-stat-content">
+
+                    <span class="gd-stat-number">
+
+                        {{ total_experiencias }}
+
+                    </span>
+
+                    <span class="gd-stat-label">
+
+                        Experiencias laborales
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ENCUESTAS COMPLETADAS -->
+
+        <div class="col-12 col-md-4">
+
+            <div class="gd-stat-card">
+
+                <div class="gd-stat-icon gd-green">
+
+                    <i class="bi bi-clipboard-check"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div class="gd-stat-content">
+
+                    <span class="gd-stat-number">
+
+                        {{ total_completadas }}
+
+                    </span>
+
+                    <span class="gd-stat-label">
+
+                        Encuestas completadas
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ENCUESTAS PENDIENTES -->
+
+        <div class="col-12 col-md-4">
+
+            <div class="gd-stat-card">
+
+                <div class="gd-stat-icon gd-yellow">
+
+                    <i class="bi bi-clock-history"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div class="gd-stat-content">
+
+                    <span class="gd-stat-number">
+
+                        {{ total_pendientes }}
+
+                    </span>
+
+                    <span class="gd-stat-label">
+
+                        Encuestas pendientes
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =============================================
+         CONTENIDO PRINCIPAL DEL DASHBOARD
+         ============================================= -->
 
     <div class="row g-4">
 
-        <div class="col-md-6 col-xl-4">
-        <div class="card border-0 shadow-sm mt-4">
-            <div class="card-body p-4">
 
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="fw-bold mb-0" style="color:#102747;">
-                        Mi información personal
-                    </h5>
-                </div>
+        <!-- =========================================
+             COLUMNA DE INFORMACIÓN PERSONAL
+             ========================================= -->
 
-                <div class="row g-4">
+        <div class="col-12 col-xl-7">
 
-                    <div class="col-md-6">
-                        <small class="text-muted">Nombres y apellidos</small>
-                        <p class="fw-semibold mb-0">
-                            {{ egresado.nombres }} {{ egresado.apellidos }}
-                        </p>
-                    </div>
+            <section class="gd-card h-100"
+                     aria-label="Mi perfil">
 
-                    <div class="col-md-6">
-                        <small class="text-muted">Documento</small>
-                        <p class="fw-semibold mb-0">
-                            {{ egresado.numero_documento }}
-                        </p>
-                    </div>
 
-                    <div class="col-md-6">
-                        <small class="text-muted">Correo electrónico</small>
-                        <p class="fw-semibold mb-0">
-                            {{ egresado.correo_electronico|default:"No registrado" }}
-                        </p>
-                    </div>
+                <!-- IDENTIFICACIÓN DEL EGRESADO -->
 
-                    <div class="col-md-6">
-                        <small class="text-muted">Teléfono</small>
-                        <p class="fw-semibold mb-0">
-                            {{ egresado.telefono|default:"No registrado" }}
-                        </p>
-                    </div>
+                <div class="gd-profile-header">
 
-                    <div class="col-md-6">
-                        <small class="text-muted">Programa de estudios</small>
-                        <p class="fw-semibold mb-0">
-                            {{ programa|default:"No registrado" }}
-                        </p>
-                    </div>
+                    <div class="gd-avatar"
+                         aria-hidden="true">
 
-                    <div class="col-md-6">
-                        <small class="text-muted">Promoción</small>
-                        <p class="fw-semibold mb-0">
-                            {{ promocion|default:"No registrada" }}
-                        </p>
-                    </div>
+                        {% if egresado.nombres and egresado.apellidos %}
 
-                    <div class="col-md-6">
-                        <small class="text-muted">Fecha de egreso</small>
-                        <p class="fw-semibold mb-0">
-                            {{ egresado.fecha_egreso|date:"d/m/Y"|default:"No registrada" }}
-                        </p>
-                    </div>
+                            {{ egresado.nombres|first|upper }}{{ egresado.apellidos|first|upper }}
 
-                </div>
-
-            </div>
-        </div>
-
-        </div>
-
-        
-        <div class="col-md-6 col-xl-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body p-4">
-
-                    <div class="d-flex align-items-center gap-3">
-                        <div class="rounded-3 p-3"
-                            style="background:#E5F5EF;color:#239B78;">
-                            <i class="bi bi-briefcase-fill fs-3"></i>
-                        </div>
-                        <div>
-                            <small class="text-muted">Situación laboral</small>
-                            <h5 class="fw-bold mb-0">Mi experiencia</h5>
-                        </div>
-                    </div>
-
-                    <div class="mt-4">
-                        <h3 class="fw-bold text-primary">
-                            {{ total_experiencias }}
-                        </h3>
-                        <small class="text-muted">Experiencias registradas</small>
-                    </div>
-
-                    <div class="mt-3">
-                        {% if trabaja_actualmente %}
-                            <span class="badge bg-success">
-                                Actualmente trabajando
-                            </span>
-                        {% elif total_experiencias > 0 %}
-                            <span class="badge bg-secondary">
-                                Sin empleo actual registrado
-                            </span>
                         {% else %}
-                            <span class="badge bg-warning text-dark">
-                                Sin experiencias registradas
-                            </span>
+
+                            <i class="bi bi-person"></i>
+
                         {% endif %}
+
                     </div>
 
-                    {% if ultimo_seguimiento %}
-                        <p class="text-muted small mt-3 mb-0">
-                            Último seguimiento:
-                            {{ ultimo_seguimiento.get_situacion_laboral_display }}
+                    <div class="gd-profile-identity">
+
+                        <span class="gd-profile-label">
+
+                            Mi perfil
+
+                        </span>
+
+                        <h2 class="gd-profile-name">
+
+                            {{ egresado.nombres }}
+                            {{ egresado.apellidos }}
+
+                        </h2>
+
+                        <p class="gd-profile-program">
+
+                            {{ programa|default:"No registrado" }}
+
                         </p>
-                    {% endif %}
+
+                    </div>
 
                 </div>
-            </div>
+
+
+                <div class="gd-card-body">
+
+
+                    <!-- =================================
+                         INFORMACIÓN PERSONAL
+                         ================================= -->
+
+                    <div class="gd-info-section">
+
+                        <div class="gd-info-heading">
+
+                            <i class="bi bi-person-vcard"
+                               aria-hidden="true"></i>
+
+                            <h3>Mi información personal</h3>
+
+                        </div>
+
+                        <div class="row g-4">
+
+
+                            <!-- NOMBRES Y APELLIDOS -->
+
+                            <div class="col-12">
+
+                                <div class="gd-info-item">
+
+                                    <div class="gd-info-icon">
+
+                                        <i class="bi bi-person"
+                                           aria-hidden="true"></i>
+
+                                    </div>
+
+                                    <div class="gd-info-content">
+
+                                        <span class="gd-info-label">
+
+                                            Nombres y apellidos
+
+                                        </span>
+
+                                        <p class="gd-info-value">
+
+                                            {{ egresado.nombres }}
+                                            {{ egresado.apellidos }}
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- DOCUMENTO -->
+
+                            <div class="col-12 col-md-6">
+
+                                <div class="gd-info-item">
+
+                                    <div class="gd-info-icon">
+
+                                        <i class="bi bi-card-text"
+                                           aria-hidden="true"></i>
+
+                                    </div>
+
+                                    <div class="gd-info-content">
+
+                                        <span class="gd-info-label">
+
+                                            Documento
+
+                                        </span>
+
+                                        <p class="gd-info-value">
+
+                                            {{ egresado.numero_documento }}
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- TELÉFONO -->
+
+                            <div class="col-12 col-md-6">
+
+                                <div class="gd-info-item">
+
+                                    <div class="gd-info-icon">
+
+                                        <i class="bi bi-telephone"
+                                           aria-hidden="true"></i>
+
+                                    </div>
+
+                                    <div class="gd-info-content">
+
+                                        <span class="gd-info-label">
+
+                                            Teléfono
+
+                                        </span>
+
+                                        <p class="gd-info-value">
+
+                                            {{ egresado.telefono|default:"No registrado" }}
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- CORREO ELECTRÓNICO -->
+
+                            <div class="col-12">
+
+                                <div class="gd-info-item">
+
+                                    <div class="gd-info-icon">
+
+                                        <i class="bi bi-envelope"
+                                           aria-hidden="true"></i>
+
+                                    </div>
+
+                                    <div class="gd-info-content">
+
+                                        <span class="gd-info-label">
+
+                                            Correo electrónico
+
+                                        </span>
+
+                                        <p class="gd-info-value">
+
+                                            {{ egresado.correo_electronico|default:"No registrado" }}
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================
+                         INFORMACIÓN ACADÉMICA
+                         ================================= -->
+
+                    <div class="gd-info-section">
+
+                        <div class="gd-info-heading">
+
+                            <i class="bi bi-mortarboard"
+                               aria-hidden="true"></i>
+
+                            <h3>Mi información académica</h3>
+
+                        </div>
+
+                        <div class="row g-4">
+
+
+                            <!-- PROGRAMA DE ESTUDIOS -->
+
+                            <div class="col-12">
+
+                                <div class="gd-info-item">
+
+                                    <div class="gd-info-icon">
+
+                                        <i class="bi bi-journal-bookmark"
+                                           aria-hidden="true"></i>
+
+                                    </div>
+
+                                    <div class="gd-info-content">
+
+                                        <span class="gd-info-label">
+
+                                            Programa de estudios
+
+                                        </span>
+
+                                        <p class="gd-info-value">
+
+                                            {{ programa|default:"No registrado" }}
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PROMOCIÓN -->
+
+                            <div class="col-12 col-md-6">
+
+                                <div class="gd-info-item">
+
+                                    <div class="gd-info-icon">
+
+                                        <i class="bi bi-people"
+                                           aria-hidden="true"></i>
+
+                                    </div>
+
+                                    <div class="gd-info-content">
+
+                                        <span class="gd-info-label">
+
+                                            Promoción
+
+                                        </span>
+
+                                        <p class="gd-info-value">
+
+                                            {{ promocion|default:"No registrada" }}
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- FECHA DE EGRESO -->
+
+                            <div class="col-12 col-md-6">
+
+                                <div class="gd-info-item">
+
+                                    <div class="gd-info-icon">
+
+                                        <i class="bi bi-calendar-check"
+                                           aria-hidden="true"></i>
+
+                                    </div>
+
+                                    <div class="gd-info-content">
+
+                                        <span class="gd-info-label">
+
+                                            Fecha de egreso
+
+                                        </span>
+
+                                        <p class="gd-info-value">
+
+                                            {{ egresado.fecha_egreso|date:"d/m/Y"|default:"No registrada" }}
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
         </div>
 
 
-        
-        <div class="col-md-6 col-xl-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body p-4">
+        <!-- =========================================
+             COLUMNA DE SITUACIÓN LABORAL Y ENCUESTAS
+             ========================================= -->
 
-                    <div class="d-flex align-items-center gap-3">
-                        <div class="rounded-3 p-3"
-                            style="background:#FFF3DD;color:#D9A441;">
-                            <i class="bi bi-ui-checks fs-3"></i>
+        <div class="col-12 col-xl-5">
+
+            <div class="d-flex flex-column gap-4 h-100">
+
+
+                <!-- =====================================
+                     SITUACIÓN LABORAL
+                     ===================================== -->
+
+                <section class="gd-card flex-fill"
+                         aria-labelledby="gd-work-title">
+
+                    <div class="gd-card-header">
+
+                        <div class="gd-section-icon gd-green">
+
+                            <i class="bi bi-briefcase"
+                               aria-hidden="true"></i>
+
                         </div>
+
                         <div>
-                            <small class="text-muted">Participación</small>
-                            <h5 class="fw-bold mb-0">Mis encuestas</h5>
+
+                            <h2 id="gd-work-title">
+
+                                Mi experiencia laboral
+
+                            </h2>
+
+                            <p>
+
+                                Consulta tu situación laboral
+                                registrada.
+
+                            </p>
+
                         </div>
+
                     </div>
 
-                    <div class="row text-center mt-4">
-                        <div class="col-4">
-                            <h4 class="fw-bold text-primary">{{ total_encuestas }}</h4>
-                            <small class="text-muted">Disponibles</small>
+                    <div class="gd-card-body">
+
+                        <span class="gd-work-number">
+
+                            {{ total_experiencias }}
+
+                        </span>
+
+                        <span class="gd-work-label">
+
+                            Experiencias registradas
+
+                        </span>
+
+
+                        <!-- CONDICIONES ORIGINALES -->
+
+                        <div class="gd-work-status">
+
+                            {% if trabaja_actualmente %}
+
+                                <span class="gd-status gd-green">
+
+                                    <span class="gd-status-dot"
+                                          aria-hidden="true"></span>
+
+                                    Actualmente trabajando
+
+                                </span>
+
+                            {% elif total_experiencias > 0 %}
+
+                                <span class="gd-status gd-gray">
+
+                                    <span class="gd-status-dot"
+                                          aria-hidden="true"></span>
+
+                                    Sin empleo actual registrado
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="gd-status gd-yellow">
+
+                                    <span class="gd-status-dot"
+                                          aria-hidden="true"></span>
+
+                                    Sin experiencias registradas
+
+                                </span>
+
+                            {% endif %}
+
                         </div>
 
-                        <div class="col-4">
-                            <h4 class="fw-bold text-success">{{ total_completadas }}</h4>
-                            <small class="text-muted">Completadas</small>
-                        </div>
 
-                        <div class="col-4">
-                            <h4 class="fw-bold text-warning">{{ total_pendientes }}</h4>
-                            <small class="text-muted">Pendientes</small>
-                        </div>
+                        <!-- ÚLTIMO SEGUIMIENTO ORIGINAL -->
+
+                        {% if ultimo_seguimiento %}
+
+                            <div class="gd-followup">
+
+                                <i class="bi bi-clipboard-data"
+                                   aria-hidden="true"></i>
+
+                                <div>
+
+                                    <div class="gd-followup-label">
+
+                                        Último seguimiento
+
+                                    </div>
+
+                                    <p class="gd-followup-value">
+
+                                        {{ ultimo_seguimiento.get_situacion_laboral_display }}
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        {% endif %}
+
                     </div>
 
-                    <a href="{% url 'encuestas:listar_encuestas' %}"
-                    class="btn btn-sm btn-outline-primary mt-4">
-                        Ver encuestas
-                    </a>
+                </section>
 
-                </div>
+
+                <!-- =====================================
+                     PARTICIPACIÓN EN ENCUESTAS
+                     ===================================== -->
+
+                <section class="gd-card flex-fill"
+                         aria-labelledby="gd-survey-title">
+
+                    <div class="gd-card-header">
+
+                        <div class="gd-section-icon gd-blue">
+
+                            <i class="bi bi-ui-checks"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2 id="gd-survey-title">
+
+                                Mis encuestas
+
+                            </h2>
+
+                            <p>
+
+                                Consulta tu participación
+                                institucional.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="gd-card-body">
+
+                        <div class="row g-2">
+
+
+                            <!-- DISPONIBLES -->
+
+                            <div class="col-4">
+
+                                <div class="gd-survey-stat gd-purple">
+
+                                    <span class="gd-survey-number">
+
+                                        {{ total_encuestas }}
+
+                                    </span>
+
+                                    <span class="gd-survey-label">
+
+                                        Disponibles
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- COMPLETADAS -->
+
+                            <div class="col-4">
+
+                                <div class="gd-survey-stat gd-green">
+
+                                    <span class="gd-survey-number">
+
+                                        {{ total_completadas }}
+
+                                    </span>
+
+                                    <span class="gd-survey-label">
+
+                                        Completadas
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PENDIENTES -->
+
+                            <div class="col-4">
+
+                                <div class="gd-survey-stat gd-yellow">
+
+                                    <span class="gd-survey-number">
+
+                                        {{ total_pendientes }}
+
+                                    </span>
+
+                                    <span class="gd-survey-label">
+
+                                        Pendientes
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <p class="gd-survey-description">
+
+                            Tu participación nos ayuda a conocer
+                            la experiencia profesional de nuestros
+                            egresados y mejorar la formación
+                            institucional.
+
+                        </p>
+
+
+                        <!-- RUTA ORIGINAL -->
+
+                        <a href="{% url 'encuestas:listar_encuestas' %}"
+                           class="btn btn-primary gd-survey-button">
+
+                            <i class="bi bi-clipboard-check"
+                               aria-hidden="true"></i>
+
+                            Ver encuestas
+
+                            <i class="bi bi-arrow-right"
+                               aria-hidden="true"></i>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
             </div>
-        </div>
 
+        </div>
 
     </div>
 
-    
+
+    <!-- =============================================
+         ACCESOS RÁPIDOS
+
+         Se utilizan rutas existentes del portal.
+         ============================================= -->
+
+    <div class="gd-quick-heading">
+
+        <h2>Accesos rápidos</h2>
+
+        <p>
+
+            Explora las funcionalidades disponibles
+            para tu perfil de egresado.
+
+        </p>
+
+    </div>
+
+    <div class="row g-3">
+
+
+        <!-- ENCUESTAS -->
+
+        <div class="col-12 col-md-6 col-xl-4">
+
+            <a href="{% url 'encuestas:listar_encuestas' %}"
+               class="gd-quick-card">
+
+                <div class="gd-quick-icon gd-purple">
+
+                    <i class="bi bi-clipboard-check"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div class="gd-quick-content">
+
+                    <h3>Encuestas</h3>
+
+                    <p>
+
+                        Participa y comparte
+                        tu experiencia como egresado.
+
+                    </p>
+
+                    <span class="gd-quick-link">
+
+                        Ingresar
+
+                        <i class="bi bi-arrow-right"
+                           aria-hidden="true"></i>
+
+                    </span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- OPORTUNIDADES -->
+
+        <div class="col-12 col-md-6 col-xl-4">
+
+            <a href="{% url 'oportunidades:listar' %}"
+               class="gd-quick-card">
+
+                <div class="gd-quick-icon gd-blue">
+
+                    <i class="bi bi-briefcase"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div class="gd-quick-content">
+
+                    <h3>Oportunidades</h3>
+
+                    <p>
+
+                        Explora ofertas laborales,
+                        capacitaciones y convocatorias.
+
+                    </p>
+
+                    <span class="gd-quick-link">
+
+                        Ingresar
+
+                        <i class="bi bi-arrow-right"
+                           aria-hidden="true"></i>
+
+                    </span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- NOTIFICACIONES -->
+
+        <div class="col-12 col-md-6 col-xl-4">
+
+            <a href="{% url 'notificaciones:listar_notificaciones' %}"
+               class="gd-quick-card">
+
+                <div class="gd-quick-icon gd-yellow">
+
+                    <i class="bi bi-bell"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div class="gd-quick-content">
+
+                    <h3>Notificaciones</h3>
+
+                    <p>
+
+                        Revisa los comunicados
+                        y las novedades institucionales.
+
+                    </p>
+
+                    <span class="gd-quick-link">
+
+                        Ingresar
+
+                        <i class="bi bi-arrow-right"
+                           aria-hidden="true"></i>
+
+                    </span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =============================================
+         MENSAJE INSTITUCIONAL
+         ============================================= -->
+
+    <div class="gd-note">
+
+        <i class="bi bi-info-circle"
+           aria-hidden="true"></i>
+
+        <div>
+
+            <h3>Seguimos conectados contigo</h3>
+
+            <p>
+
+                Egresado 360 fortalece el vínculo entre
+                nuestra institución y sus egresados.
+
+                Si necesitas actualizar tu información
+                personal o académica, comunícate con
+                el personal responsable del seguimiento
+                de egresados.
+
+            </p>
+
+        </div>
+
+    </div>
 
 </div>
 
